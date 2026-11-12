@@ -1,97 +1,99 @@
 ---
-tema: Sesión 1 de extracción — Modelo de confianza, trusted lists y firma
+tema: Sesión 1 de extracción — Modelo de confianza, roles y ciclo de vida (conceptual)
 estado: borrador
 fuente: proyecto
 actualizado: 2026-11-12
 responsable: (tú)
-tags: [extraccion, sesion, trust, trusted-lists, firma-mdoc, status-list]
+tags: [extraccion, sesion, trust, roles, rpac, rprc, qtsp, revocacion, conceptual]
 capa: interno
 ---
 
-# Sesión 1 — Modelo de confianza, trusted lists y firma (≈60 min)
+# Sesión 1 — Modelo de confianza, roles y ciclo de vida de la EUDI Wallet (≈60 min)
 
-Primera sesión con el compañero. Es el **Bloque A** del [temario](temario-prioritario.md): lo de
-mayor riesgo de pérdida. Método: [guía de entrevista](guia-entrevista.md) — **él habla y enseña en
-pantalla, tú grabas y capturas**. No le pidas que escriba.
+Primera sesión. **Nivel conceptual/normativo, NO debugging de CEBSI.** El objetivo es extraer cómo
+entiende el compañero la **arquitectura de confianza del marco EUDI** (roles, obligaciones, qué se
+verifica, qué pasa cuando algo se compromete). Lo específico del proyecto (CEBSI/FNMT) ya está en los
+HANDOFF; lo que se va con él es su criterio experto para interpretar las normas.
 
-> Objetivo de la sesión: dejar por escrito el **modelo de confianza end-to-end** tal como está
-> montado de verdad (no la teoría), y cerrar las preguntas abiertas que la ingesta de normas ha
-> dejado marcadas. Cada pregunta de abajo sale de un hueco real del corpus o de una incidencia que
-> él vivió: están pensadas para desbloquear lo que tiene en la cabeza.
+> Doble valor: sus respuestas se **contrastan contra el corpus** (`10-normas/05-confianza-pki/`,
+> `02-arf/`). Si difieren, o él sabe algo que la norma no dice (oro) o hay un error que corregir.
+> Método: conversación con pizarra; que razone en voz alta. No hace falta que mire código.
 
-## Antes de la sesión (tú, 10 min)
-- Prepara la grabación (con su permiso) y pídele compartir pantalla con los entornos abiertos.
-- Ten a mano, por si hace falta enseñarlos: `config-rpac-rprc-trustlist-cebsi.md`,
-  `HANDOFF-wallet-RPRC-statuslist-TLS-block.md`, `verifier-mdoc-x5chain-fix/`,
-  `HANDOFF-FNMT-attestation-mdoc-signer.md`, `INTEROP-WIA-statuslist-trust.md`.
-- Deja abiertas las fichas destino para volcar luego: `30-interno/trust-trusted-lists-registros-rp.md`,
-  `firma-mdoc-certs-x5c.md`, `status-lists-revocacion.md`.
+## Antes (tú, 5 min)
+- Ten el corpus a mano para contrastar: `modelo-confianza-eudi.md`, `etsi-119-411-8-rpac.md`,
+  `etsi-119-475-rp-registration.md`, `etsi-119-472-1-atestacion-general.md`, `arf-modelo-confianza.md`,
+  y el tracker legal (2024/2979 Art.7, 2025/847 brechas).
+- Volcado luego a `30-interno/trust-trusted-lists-registros-rp.md`.
 
-## Bloque 1 (10 min) — El mapa, en una servilleta
-Pídele que **dibuje** el modelo de confianza end-to-end y lo explique. Foto → ficha.
-- "Dibújame quién confía en quién: wallet, issuer (PID/EAA), verifier, trusted lists, CAs. ¿Dónde
-  está cada ancla de confianza y quién la publica?"
-- "¿Qué listas consumimos de verdad hoy y de dónde? (RPRC del emisor en `wrprc.dev.credenciales.fnmt.es`,
-  WIA en `issuer.eudiw.dev`, listas DEV de la CE…). ¿Cuáles son nuestras y cuáles de terceros?"
+## Bloque 1 (12 min) — Roles y quién los habilita
+- "Enumérame los **roles** del ecosistema y, por cada uno, **quién lo designa/certifica**: Wallet
+  Provider, PID Provider, (Q)EAA Provider, PuB-EAA Provider, Relying Party, proveedor de RPAC,
+  proveedor de RPRC, Access CA, operador de trusted list, CAB, QTSP."
+- "¿Qué roles **tienen que ser un QTSP** (prestador cualificado) y cuáles no? En concreto:
+  **¿tiene el proveedor de RPAC que ser un QTSP?** ¿Y el de RPRC? ¿Y un PID Provider?"
+- "**¿Una PuB-EAA (de organismo público) tiene que firmarse con un certificado cualificado?** ¿Qué la
+  distingue de una QEAA y de una EAA no cualificada en cuanto a quién la emite y con qué certificado?"
+- "¿Qué nivel de garantía (LoA) y qué régimen de supervisión/responsabilidad aplica a cada rol?"
 
-## Bloque 2 (20 min) — Recorrido guiado por las incidencias reales (aquí sale el oro)
-Que **enseñe en pantalla** y vaya respondiendo el "¿y esto por qué?". Preguntas concretas:
+## Bloque 2 (12 min) — Certificados y formatos
+- "Diferencia **RPAC vs RPRC**: qué es cada uno, **qué formato** tiene (RPAC = certificado X.509 de
+  acceso; RPRC = objeto de registro, ¿JWT/CWT?), quién lo emite, qué contiene y para qué sirve cada uno."
+- "¿Qué **perfil de certificado** aplica a cada actor (issuer de PID/EAA, wallet, verifier)? ¿Qué
+  cambia entre persona física y jurídica, y qué añaden los perfiles EUDI (QcStatements, OID de rol)?"
+- "El **access certificate** del verifier: ¿qué garantiza y cómo lo valida la wallet? ¿Dónde encaja el
+  `registration certificate` (RPRC) y el control de **over-asking** (que el RP no pida de más)?"
+- "¿Cómo se expresa que un certificado/servicio es **cualificado**? (trusted list, QcStatements…)"
 
-**Trusted lists / registros**
-- "El `trust_lists shape` que rompía el verifier-mdoc en CEBSI: ¿qué forma esperaba y qué llegaba?
-  ¿Es un bug nuestro, de Kaytrust o de la propia lista? ¿Cómo lo diagnosticaste?"
-- "La rotación de la CA de FNMT a «G2R» tumbó el TLS de la RPRC y dio `REVOCATION_STATUS_UNKNOWN`.
-  ¿Qué había que confiar exactamente y dónde se configura? ¿Se arregló o sigue con workaround?"
-- "El bug de `LoTELegalNotice` (string vs multilingüe) que tumbaba PID/POR/mDL: ¿está parcheado en
-  la lib de la wallet o seguimos con variante conforme? ¿Es upstream (Kaytrust)?"
-- "WRPAC sin `ServiceUniqueIdentifier` daba x5c «Untrusted». ¿Qué campos del registro RP son
-  imprescindibles y cuáles se nos olvidan siempre?"
+## Bloque 3 (10 min) — Anclas de confianza y listas
+- "Mapa de **trusted lists / registros** del ecosistema: LOTL, listas nacionales de TSP, lista de
+  **wallets certificadas**, lista de **wallet providers / PID providers** (notificaciones), **registros
+  de relying parties**. ¿Qué publica cada una, quién la mantiene y para qué se consulta?"
+- "¿De dónde saca la wallet sus **trust anchors**? ¿Cómo encadena desde un artefacto (credencial, request
+  del verifier) hasta un ancla de confianza publicada?"
 
-**Firma mdoc / certificados**
-- "Cada credencial firma con su propio cert (`pid-provider-chained`, `mdl-provider-chained`,
-  `pubeaa-corpme-chained`…). Dame el **inventario completo** de alias ↔ credencial ↔ entorno. ¿Cuáles
-  faltan por confirmar (POR, otros)?"
-- "El descasado cert↔clave tras un redeploy del signer: ¿por qué pasa y cómo se realinea (JSON_TRANSFORM
-  en BD vs reimportar keystore)? ¿Qué NO hay que tocar nunca?"
-- "El `x5chain` como array rompía `_extract_cert_der`. ¿El verifier debe validar la cadena completa
-  hasta el trust anchor o solo la hoja? ¿Quedó decidido?"
-- "La norma dice que la firma del PID mdoc es **CB-AdES** (no solo COSE_Sign1). ¿Sabes a qué nivel
-  (B-B/B-T/B-LT) tendríamos que llegar y si hoy lo cumplimos?"
+## Bloque 4 (14 min) — Qué se verifica en oferta y emisión (el núcleo)
+Pregunta central: **"¿Qué relaciones de confianza y verificaciones se comprueban desde la wallet y
+desde el provider en una oferta y en la emisión de una credencial?"** Desglósalo:
+- "En la **oferta**: ¿qué comprueba la wallet sobre el emisor antes de aceptarla? (access cert del
+  emisor, metadata firmada del issuer, cadena hasta el ancla…)"
+- "En la **emisión**: ¿qué verifica el **provider** sobre la wallet? (Wallet Unit Attestation / WIA,
+  Key Attestation, que la wallet **no esté revocada/suspendida**, binding de clave al WSCD…)."
+- "¿Qué verifica la **wallet** sobre la credencial recibida? (firma del emisor, validez, status)."
+- "¿Qué es **autenticación mutua** aquí y en qué puntos ocurre (PAR, token endpoint, credential endpoint)?"
+- "Cuéntame el **holder/device binding**: ¿cuándo es obligatorio y cómo se prueba?"
+- (Cierre del bloque) "Si tuvieras que dar una **checklist de confianza** de emisión a alguien nuevo,
+  ¿cuáles son los 6-8 puntos que SIEMPRE hay que comprobar?"
 
-**Status lists / revocación**
-- "El corpus tiene una discrepancia que hay que resolver: HAIP fija **Token Status List draft-14** y
-  el acto 2026/1731 fija **draft-20**. ¿Cuál implementa nuestro stack hoy?"
-- "El bloqueo de la status list por el header `Accept` por defecto (debía ser `application/statuslist+jwt`)
-  y el plan-B con nginx: ¿sigue el proxy en pie? ¿se revierte en cada redeploy?"
-- "El «inbox P-384 1.0» como plan B: ¿es el mismo workaround de status-list u otra cosa? (quedó sin
-  confirmar en las fichas)."
-- "Pregunta de interop sin cerrar: **¿quién debe firmar la revocación de la WIA**? ¿Se aclaró en algún
-  evento o sigue abierto?"
+## Bloque 5 (12 min) — Ciclo de vida: compromiso, cancelación y revocación
+Pregunta central: **"Si se compromete un Wallet Provider y hay que cancelar su rol, ¿qué pasa?
+¿Se revoca todo? ¿Qué se revoca exactamente? ¿Cómo se notifica y a quién?"** Desglósalo:
+- "¿Qué se **revoca/suspende** y qué NO: las Wallet Unit Attestations, la solución entera, los PID/EAA
+  ya emitidos, los certificados? ¿Se pueden seguir usando las credenciales ya en la wallet?"
+- "¿Cuál es la **diferencia entre suspensión y retirada** de una wallet solution, y los **plazos**
+  (p.ej. la ventana de 3 meses, notificación en 24 h)?"
+- "¿**Cómo se notifica** y a quién: usuarios, relying parties, puntos de contacto únicos (SPOC), la
+  Comisión? ¿Qué papel juega la **lista de wallets certificadas** (dar de baja) y CIRAS/ENISA?"
+- "Mismo ejercicio para otros compromisos: **¿y si se compromete un PID Provider, o un emisor de EAA,
+  o una Access CA / trusted list?** ¿Qué se revoca y cómo se propaga la pérdida de confianza?"
+- "¿Cómo se **restablece** el servicio tras remediar (reemisión de WUA, nueva versión de la wallet)?"
 
-## Bloque 3 (15 min) — Los cadáveres (las 4 transversales)
-1. "De todo esto, ¿qué es lo que **nadie más** sabe?"
-2. "¿Qué te preguntarías a ti mismo dentro de 6 meses y no sabrías responder sin mirar?"
-3. "¿Qué parte está «bien» solo porque tú la vigilas? ¿Qué se rompe si nadie la toca?"
-4. "Si esto falla un viernes a las 18:00, ¿a quién llamas y qué miras primero?"
-
-## Bloque 4 (10 min) — Accesos y contactos (no las credenciales, dónde están)
-- "¿Dónde están las credenciales/kubeconfig/Jenkins/Nexus de cada entorno (dev/staging/prod)? (ubicación,
-  no el valor)."
-- "Contactos clave por tema: FNMT (certs/TLS/onboarding), CORPME (datasource POR), Kaytrust (verifier/
-  issuer), CE/EUDI (interop). Nombre + de qué responde cada uno."
-- "¿Qué está **a medias** ahora mismo en trust/firma y cuál es el siguiente paso?"
+## Cierre (5 min) — Las transversales
+1. "¿Qué parte de este modelo de confianza crees que **el equipo entiende peor** y más se nos escapa?"
+2. "¿Dónde la **norma es ambigua** o deja margen, y qué criterio aplicamos nosotros?"
+3. "Si viene un auditor de conformidad, ¿por dónde nos **cogería** en trust/roles?"
+4. (Opcional, si da tiempo) "Y aterrizando: ¿en qué de todo esto **nuestra implementación se desvía**
+   del marco y por qué?" → esto enlaza con las sesiones técnicas, no lo agotes aquí.
 
 ## Después (tú, 15 min)
-- Vuelca la grabación/notas a `30-interno/sesion-20261112-modelo-confianza.md`.
-- Lleva cada respuesta a su ficha: trust → `trust-trusted-lists-registros-rp.md`; firma →
-  `firma-mdoc-certs-x5c.md` + `etsi-119-152-1-cb-ades.md`; status → `status-lists-revocacion.md`.
-- Resuelve en las fichas los "(sin confirmar)" que haya cerrado y marca en el [temario](temario-prioritario.md)
-  lo cubierto del Bloque A. Commit + push.
-- Apunta las preguntas que surjan para la **sesión 2** (emisión OID4VCI / PID / FNMT).
+- Vuelca a `30-interno/sesion-YYYYMMDD-modelo-confianza.md`.
+- **Contrasta cada respuesta con el corpus** y anota: (a) lo que confirma, (b) lo que añade (→ ficha
+  nueva o nota), (c) lo que contradice (→ revisar norma o su criterio). Lleva lo bueno a
+  `05-confianza-pki/` y a `trust-trusted-lists-registros-rp.md`.
+- Marca el Bloque A del [temario](temario-prioritario.md). Commit + push.
 
-## Checklist de cierre de la sesión
-- [ ] Diagrama del modelo de confianza capturado (foto).
-- [ ] Inventario alias cert↔credencial↔entorno completo.
-- [ ] Resuelto: draft-14 vs draft-20 de status list; nivel CB-AdES; quién firma revocación WIA.
-- [ ] Estado real de los workarounds (proxy Accept, TLS G2R, LoTELegalNotice) tras el último redeploy.
-- [ ] Ubicación de accesos + lista de contactos por tema.
+## Checklist de cierre
+- [ ] Tabla de roles ↔ quién los habilita ↔ QTSP sí/no.
+- [ ] Resuelto: PuB-EAA con cert cualificado (sí/no y por qué); RPAC Provider = QTSP (sí/no).
+- [ ] RPAC vs RPRC (formato, emisor, contenido, uso) claro.
+- [ ] Checklist de verificaciones de confianza en oferta + emisión (6-8 puntos).
+- [ ] Qué se revoca y cómo se notifica si se compromete un Wallet Provider (y otros roles).
