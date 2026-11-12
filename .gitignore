@@ -1,0 +1,4 @@
+.DS_Store
+_bundle-claude-project/*.md
+_bundle-claude-project/*.zip
+norm-txt/
