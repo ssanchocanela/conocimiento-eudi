@@ -69,7 +69,7 @@ AVISO de fuente: los literales de anexo se han contrastado contra resúmenes est
 
 ## Qué dice la norma vs qué hacemos nosotros
 - **El "stack moderno" (SD-JWT VC + mdoc + OpenID4VP/HAIP + Token Status List) no está en el texto de noviembre-2024; lo fija la enmienda 2026/1731 (15-jul-2026).** Cuando el proyecto dice "cumplimos OpenID4VP", la base legal es el **2024/2982 enmendado**, no el original. Importante al citar fechas de obligación.
-- Lo que **ya implementamos y casa directo**: ISO 18013-5 (mdoc), SD-JWT VC, JAdES (ETSI TS 119 182-1), Token Status List para revocación, y los certificados de acceso/registro de RP (RPAC/RPRC) alineados con 2025/848 + ETSI EN 319 411-1. Ver notas internas de trust y firma mdoc.
+- Lo que **ya implementamos y casa directo**: ISO 18013-5 (mdoc), SD-JWT VC, JAdES (ETSI TS 119 182-1), Token Status List para revocación, y los certificados de acceso/registro de RP (WRPAC/WRPRC) alineados con 2025/848 + ETSI EN 319 411-1. Ver notas internas de trust y firma mdoc.
 - **Trusted Lists**: en nuestro stack (CEBSI/AEAD) manejamos formatos LoTE/LoTL y ETSI TS 119 612 / 119 602; esa exigencia viene por la vía 2024/2980 + 2025/2164 y la ARF, pero **el número ETSI exacto no está verificado en el articulado del acto** (sí en la ARF). Ver [[../../30-interno/trust-trusted-lists-registros-rp]].
 
 ## Gotchas / cadáveres (lo que no está escrito en ningún sitio)

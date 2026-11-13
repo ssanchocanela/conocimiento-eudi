@@ -45,10 +45,10 @@ Ambas sostienen los certificados que aparecen en las trusted lists
   versión concreta**.
 - **Parte 2**: requisitos adicionales para TSP que emiten **certificados cualificados** (QCP),
   v2.6.1 (2025-06). Se evalúa junto con la Parte 1.
-- CIR (UE) 2025/848 exigía originalmente, para los certificados de acceso (RPAC), políticas
+- CIR (UE) 2025/848 exigía originalmente, para los certificados de acceso (WRPAC), políticas
   **NCP de EN 319 411-1 v1.4.1 (2023-10)** (Anexos IV/V); la **enmienda 2026/1730** actualiza
-  los anclajes (RPAC → TS 119 411-8 v1.1.1; RPRC → TS 119 475 v1.2.1) y la emisión automática
-  del RPRC. Detalle en [[access-certificates-y-registros]].
+  los anclajes (WRPAC → TS 119 411-8 v1.1.1; WRPRC → TS 119 475 v1.2.1) y la emisión automática
+  del WRPRC. Detalle en [[access-certificates-y-registros]].
 
 ## Uso en EUDI / qué acto las referencia
 - Los perfiles **-2 (física)** y **-3 (jurídica)** son el perfilado X.509 común reutilizado por

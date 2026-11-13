@@ -15,7 +15,7 @@ capa: curado
 Define cómo firmar (o MAC) un contenido y empaquetar firma + cabecera + payload en una estructura compacta `BASE64URL(header).BASE64URL(payload).BASE64URL(firma)`; es la base de todo JWT firmado y de SD-JWT.
 
 ## Contexto / dónde encaja
-Es el contenedor de firma sobre el que se construyen [[jwt-rfc7519]] (JWT), [[sd-jwt-rfc9901]] (SD-JWT) y por tanto [[sd-jwt-vc]]. La cabecera JOSE referencia la clave de verificación (ver [[jwk-rfc7517]]) y el algoritmo (ver [[jwa-rfc7518]]). En EUDI firma la Wallet Unit Attestation (WUA/WIA), el Key Attestation y las credenciales en formato SD-JWT VC.
+Es el contenedor de firma sobre el que se construyen [[jwt-rfc7519]] (JWT), [[sd-jwt-rfc9901]] (SD-JWT) y por tanto [[sd-jwt-vc]]. La cabecera JOSE referencia la clave de verificación (ver [[jwk-rfc7517]]) y el algoritmo (ver [[jwa-rfc7518]]). En EUDI firma la WIA (Wallet Instance Attestation) y la Key Attestation —que juntas forman la WUA (Wallet Unit Attestation)—, y las credenciales en formato SD-JWT VC.
 
 ## Cómo funciona (lo real, no la teoría)
 - Serialización compacta (§3.1, §7.1): tres segmentos base64url separados por puntos. Es la que usamos en EUDI (tokens compactos en URLs/headers).

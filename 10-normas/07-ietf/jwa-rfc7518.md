@@ -15,7 +15,7 @@ capa: curado
 Registra los valores de los parámetros `alg`/`enc` de JOSE (algoritmos de firma, gestión de clave y cifrado) y los parámetros de clave por tipo (EC, RSA, oct).
 
 ## Contexto / dónde encaja
-Es la tabla de algoritmos que usan [[jose-jws-rfc7515]] (firma), [[jose-jwe-rfc7516]] (cifrado) y los JWK de [[jwk-rfc7517]]. Fija qué significa `ES256`, `RS256`, etc. En EUDI determina los `alg` admitidos para firmar/verificar WUA, Key Attestation y [[sd-jwt-vc]] (típicamente ECDSA sobre P-256).
+Es la tabla de algoritmos que usan [[jose-jws-rfc7515]] (firma), [[jose-jwe-rfc7516]] (cifrado) y los JWK de [[jwk-rfc7517]]. Fija qué significa `ES256`, `RS256`, etc. En EUDI determina los `alg` admitidos para firmar/verificar la WIA y la Key Attestation (componentes de la WUA) y [[sd-jwt-vc]] (típicamente ECDSA sobre P-256).
 
 ## Cómo funciona (lo real, no la teoría)
 - Firmas/MAC (§3): `HS256/384/512` (HMAC), `RS256/...` (RSASSA-PKCS1-v1_5), `ES256/384/512` (ECDSA), `PS256/...` (RSASSA-PSS), y `none` (§3.6, sin firma).

@@ -15,7 +15,7 @@ capa: curado
 Define cómo representar una clave criptográfica (y conjuntos de claves, JWK Set) como objeto JSON, para publicar/transportar claves públicas de verificación.
 
 ## Contexto / dónde encaja
-Es el formato de clave de toda la familia JOSE: lo referencian las cabeceras de [[jose-jws-rfc7515]] (`jwk`, `jku`) y [[jose-jwe-rfc7516]], y el miembro `jwk` de [[cnf-rfc7800]] para el holder binding. Los parámetros concretos por tipo de clave (EC, RSA) los define [[jwa-rfc7518]] §6. En EUDI se usa para distribuir las claves públicas de verificación de WUA/SD-JWT VC y como clave del holder dentro de `cnf`.
+Es el formato de clave de toda la familia JOSE: lo referencian las cabeceras de [[jose-jws-rfc7515]] (`jwk`, `jku`) y [[jose-jwe-rfc7516]], y el miembro `jwk` de [[cnf-rfc7800]] para el holder binding. Los parámetros concretos por tipo de clave (EC, RSA) los define [[jwa-rfc7518]] §6. En EUDI se usa para distribuir las claves públicas de verificación de la WIA/KA (componentes de la WUA) y de SD-JWT VC y como clave del holder dentro de `cnf`.
 
 ## Cómo funciona (lo real, no la teoría)
 - Objeto JWK (§4): miembros comunes:

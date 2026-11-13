@@ -12,7 +12,7 @@ capa: curado
 # JWT — JSON Web Token (RFC 7519)
 
 ## En una frase
-Define un token compacto cuyo payload es un conjunto de claims JSON, protegido como [[jose-jws-rfc7515]] (firmado) o [[jose-jwe-rfc7516]] (cifrado); es el formato de base de WUA, Key Attestation, access tokens y SD-JWT.
+Define un token compacto cuyo payload es un conjunto de claims JSON, protegido como [[jose-jws-rfc7515]] (firmado) o [[jose-jwe-rfc7516]] (cifrado); es el formato de base de la WIA y la Key Attestation (que juntas componen la WUA), de los access tokens y de SD-JWT.
 
 ## Contexto / dónde encaja
 Un JWT firmado es un JWS cuyo payload es un JWT Claims Set. [[sd-jwt-rfc9901]] extiende el JWT para divulgación selectiva, y [[sd-jwt-vc]] lo perfila como credencial. Los claims de confirmación de holder (`cnf`) los añade [[cnf-rfc7800]]. En EUDI casi todo token (atestaciones, tokens OAuth, KB-JWT) es un JWT.

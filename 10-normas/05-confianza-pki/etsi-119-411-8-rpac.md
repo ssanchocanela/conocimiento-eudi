@@ -1,5 +1,5 @@
 ---
-tema: ETSI TS 119 411-8 — Access Certificate Policy para relying parties del wallet EUDI (RPAC)
+tema: ETSI TS 119 411-8 — Access Certificate Policy para relying parties del wallet EUDI (WRPAC)
 estado: revisado
 fuente: norma
 version_norma: ETSI TS 119 411-8 v1.1.1 (2025-10)
@@ -9,11 +9,11 @@ tags: [trust, rpac, relying-party, access-certificate, etsi, 119411-8, eudi, eid
 capa: curado
 ---
 
-# ETSI TS 119 411-8 — Políticas de certificado de acceso de relying parties EUDI (RPAC)
+# ETSI TS 119 411-8 — Políticas de certificado de acceso de relying parties EUDI (WRPAC)
 
 ## En una frase
 Define las **políticas de certificado y los requisitos de contenido** para los
-**certificados de acceso de wallet-relying parties** (RPAC): los certificados que, emitidos
+**certificados de acceso de wallet-relying parties** (WRPAC): los certificados que, emitidos
 por un proveedor designado y supervisado por un Estado miembro, autentican a una relying
 party ante el wallet EUDI cuando solicita atributos.
 
@@ -35,7 +35,7 @@ No impone requisitos sobre el funcionamiento de las Autoridades Competentes que 
 supervisan a las relying parties (eso es el acto de registro + TS 119 475).
 
 ## Estructura: las cuatro políticas (cláusula 5.5 y 5.3)
-Un RPAC puede emitirse bajo una de cuatro políticas, con OID bajo el arco nuevo
+Un WRPAC puede emitirse bajo una de cuatro políticas, con OID bajo el arco nuevo
 `...etsi(0) eudiwrp(194118) policy-identifiers(1) ...`:
 - **NCP-n-eudiwrp** — no cualificado, persona física, para **firma** electrónica avanzada
   (OID `...ncp-natural(1)`). "based on NCP".
@@ -62,7 +62,7 @@ Un RPAC puede emitirse bajo una de cuatro políticas, con OID bajo el arco nuevo
   `uniformResourceIdentifier`, `otherName` (id-at-telephoneNumber) o `rfc822Name`.
 - **Trazabilidad al registro** (6.6.1): `GEN-6.6.1-10`: "The wallet relying party access
   certificates attributes shall be derived from the information held in the register as
-  specified in clause 5.1.2 of ETSI TS 119 475" → los datos del RPAC vienen del registro,
+  specified in clause 5.1.2 of ETSI TS 119 475" → los datos del WRPAC vienen del registro,
   no los inventa el emisor.
 - **Identidad del suscriptor** (6.2.2): `REG-6.2.2-01` aplica los requisitos de 319 411-1
   cláusula 6.2.2 (o prácticas confirmadas como equivalentes) para verificar a la RP.
@@ -71,30 +71,30 @@ Un RPAC puede emitirse bajo una de cuatro políticas, con OID bajo el arco nuevo
 - Para un **verifier/wallet** es la norma que dice **cómo luce y qué garantiza** el
   certificado que presenta una relying party: policy OID eudiwrp, organizationIdentifier,
   contacto en SAN, cpsURI y atributos derivados del registro nacional.
-- En nuestros despliegues (CEBSI/EUDIPLO) el RPAC es el certificado de cliente/verifier que
+- En nuestros despliegues (CEBSI/EUDIPLO) el WRPAC es el certificado de cliente/verifier que
   el wallet valida; los mocks de trust-chain deben respetar estos campos para que la
   validación no falle (ver gotchas CEBSI sobre trust_lists/chain).
 
 ## Qué acto/ARF la referencia
 - Implementa **CIR (UE) 2025/848** (registro y certificados de acceso de wallet-relying
   parties), complementada por **CIR (UE) 2026/1730**. Es la norma ETSI de referencia para
-  RPAC en el ARF (modelo de confianza de relying parties). Depende de
+  WRPAC en el ARF (modelo de confianza de relying parties). Depende de
   [[etsi-119-475-rp-registration]] (TS 119 475) para los atributos de registro y de EN 319
-  412-1 para el perfil. Los trust anchors de los proveedores de RPAC se publican vía
+  412-1 para el perfil. Los trust anchors de los proveedores de WRPAC se publican vía
   Trusted Lists (TS 119 612, ver [[etsi-119-612-trusted-lists]]).
 
 ## Gotchas / cadáveres
 - OID nuevo y poco difundido: el arco **`eudiwrp(194118)`** es específico de esta parte;
-  si un parser no lo reconoce como policy OID válido, el RPAC puede rechazarse por política.
+  si un parser no lo reconoce como policy OID válido, el WRPAC puede rechazarse por política.
 - El **contacto va en el SAN**, no en el subject DN: buscarlo en el sitio equivocado es
   causa de falso negativo en validación/over-asking.
-- `organizationIdentifier` es **obligatorio** (`GEN-6.6.1-05`): un RPAC sin él no es
+- `organizationIdentifier` es **obligatorio** (`GEN-6.6.1-05`): un WRPAC sin él no es
   conforme; cuidado con los mocks que lo omiten.
-- Dos niveles de aseguramiento conviven (NCP vs QCP eudiwrp): no asumir que todo RPAC es
+- Dos niveles de aseguramiento conviven (NCP vs QCP eudiwrp): no asumir que todo WRPAC es
   cualificado — la mayoría en piloto serán NCP-*-eudiwrp.
 
 ## Preguntas abiertas / sin confirmar
-- Qué política eudiwrp usará el/los proveedor(es) de RPAC de nuestro Estado miembro en
+- Qué política eudiwrp usará el/los proveedor(es) de WRPAC de nuestro Estado miembro en
   producción (NCP vs QCP) y cómo se cablea su trust anchor en nuestros verifiers.
 - Fecha efectiva del despliegue del AS de presentación / supervisión de RP (ver nota PDI
   POR: ~2026-10).

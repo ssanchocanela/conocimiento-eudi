@@ -56,7 +56,7 @@ Nota de base jurídica: casi todos se adoptan "en virtud del Reglamento (UE) nº
 - Actualización del registro de RP (PLAN/2025/2854, art. 5b(11)) → modifica 2025/848.
 
 ## Qué dice la norma vs qué hacemos nosotros
-- Los que **más nos atan** en el stack actual: **2024/2979** (formatos de atributo y firma), **2024/2982** (protocolos: ISO 18013-5/7 y, tras 2026/1731, OpenID4VP/HAIP), **2025/848 + 2026/1730** (registro y certificados de RP, que tocan directamente RPAC/RPRC del trust) y **2024/2980 / 2025/2164** (listas de confianza).
+- Los que **más nos atan** en el stack actual: **2024/2979** (formatos de atributo y firma), **2024/2982** (protocolos: ISO 18013-5/7 y, tras 2026/1731, OpenID4VP/HAIP), **2025/848 + 2026/1730** (registro y certificados de RP, que tocan directamente WRPAC/WRPRC del trust) y **2024/2980 / 2025/2164** (listas de confianza).
 - **2026/1731 es el acto que "pone fecha" al stack técnico moderno**: mueve los anexos de estándares (añade SD-JWT VC, mdoc ISO, OpenID4VP/HAIP, Token Status List; retira el W3C VC Data Model 1.1 del texto operativo). Lo que el proyecto implementa hoy refleja el texto **enmendado**, no el de noviembre 2024.
 - La certificación (**2024/2981**) todavía no nos toca operativamente (se basa en EUCC / ISO 17065 y familia), pero condiciona qué significa una wallet "certificada" en 2025/849.
 

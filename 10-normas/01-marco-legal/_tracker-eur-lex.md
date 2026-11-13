@@ -55,16 +55,16 @@ Estado: `✅ verificado` · `◐ por referencia`
 - **2024/2982**: Annex ORIGINAL = solo ISO 18013-5:2021 + ISO TS 18013-7:2024; **OpenID4VP/HAIP entró por
   2026/1731** (Annex XI → aplica **TS 119 472-3 V1.1.1 (2026-03)**, con GEN-REQ-4.1-05 y su NOTE = Void).
   → el PID/EAA Provider soporta **al menos un** grant (TS 119 472-3 GEN-REQ-4.1-04); la Wallet, ambos.
-- **2024/2980**: único estándar por número = **IETF RFC 3647** (certs de registradores/wallet/PID/RPAC).
+- **2024/2980**: único estándar por número = **IETF RFC 3647** (certs de registradores/wallet/PID/WRPAC).
   No cita TS 119 612 por número; el formato de lista lo fija **CID 2025/2164** (→ TS 119 612 **v2.4.1**,
   interpretación QC vía **EN 319 412-5**; aplica desde 29-abr-2026).
 - **2024/2977**: PID atributos (ISO 3166-1/-2:2020, ISO/IEC 5218, ISO 19794-5/39794, RFC 5322); persona
   jurídica EUID/LEI/EORI. Encoding original ISO 18013-5 + VCDM 1.1 → 1731. Enrolamiento LoA alto (2015/1502).
 - **2024/2981**: certificación — EN ISO/IEC 17065:2012, ISO/IEC 17021-1:2015, EN ISO/IEC 15408-3:2022 @
   AVA_VAN.5, EN ISO/IEC 27001:2022, EUCC (Reg. 2024/482), Reg. 2019/881 (CSA), SOG-IS.
-- **2025/848 (+ 2026/1730)**: RFC 7519/8392 (RPRC), OpenAPI v3, ISO 3166-1. Certs: original EN 319 411-1
-  v1.4.1 NCP → **2026/1730**: RPAC = **TS 119 411-8 v1.1.1 (2025-10)**, RPRC = **TS 119 475 v1.2.1
-  (2026-03)**, RPRC emitido automáticamente.
+- **2025/848 (+ 2026/1730)**: RFC 7519/8392 (WRPRC), OpenAPI v3, ISO 3166-1. Certs: original EN 319 411-1
+  v1.4.1 NCP → **2026/1730**: WRPAC = **TS 119 411-8 v1.1.1 (2025-10)**, WRPRC = **TS 119 475 v1.2.1
+  (2026-03)**, WRPRC emitido automáticamente.
 - **2025/1569 (+ 2026/1735)**: Annex I = **ETSI EN 319 401 v3.1.1** → **2026/1735** sube a **TS 119 471
   v1.1.1** + **EN 319 401 v3.2.1**, ECCG crypto, FIPS 140-3, ISO/IEC 15408:2022, EUCC; verificación de
   fuentes auténticas = **ETSI TS 119 478 v1.1.1**. Annex II formato = Annex II de 2024/2979.

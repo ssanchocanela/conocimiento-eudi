@@ -43,8 +43,8 @@ El Annex 1 es el diccionario del ARF: fija qué significan exactamente "wallet u
 
 ### Relying Parties y certificados
 - **Relying Party (RP)**: proveedor de servicio que interactúa con una Wallet Unit para solicitar y recibir atributos del usuario.
-- **RPAC (Wallet-relying party Access Certificate)**: certificado de sello/firma electrónica que autentica y valida a una RP; lo emite un proveedor de certificados de acceso (Access CA). *(El Annex 1 no usa la sigla "RPAC" literal; es el "access certificate".)* Ver [[etsi-119-475-rp-registration]], [[access-certificates-y-registros]].
-- **RPRC (Wallet-relying party Registration Certificate)**: objeto de datos que declara **qué atributos** una RP está registrada para solicitar.
+- **WRPAC (Wallet-relying party Access Certificate)**: certificado de sello/firma electrónica que autentica y valida a una RP; lo emite un proveedor de certificados de acceso (Access CA). *(El Annex 1 lo llama "access certificate"; la sigla **WRPAC** es la de ETSI TS 119 411-8.)* Ver [[etsi-119-475-rp-registration]], [[access-certificates-y-registros]].
+- **WRPRC (Wallet-relying party Registration Certificate)**: objeto de datos que declara **qué atributos** una RP está registrada para solicitar.
 - **Access Certificate Authority (Access CA)**: entidad mandatada por un Estado miembro para emitir access certificates a las RP registradas en ese Estado.
 
 ### Confianza / PKI
@@ -59,13 +59,13 @@ El Annex 1 es el diccionario del ARF: fija qué significan exactamente "wallet u
 
 ## Gotchas / cadáveres
 - **"Wallet Unit" ≠ "Wallet Instance"**: la Unit es la configuración completa por-usuario (incluye WSCA/WSCD y keystores); la Instance es solo la app. Los HLR distinguen cuidadosamente ambos.
-- **RPAC vs RPRC**: el *access* certificate autentica **quién** es la RP (ETSI TS 119 475 / 119 411-8); el *registration* certificate declara **qué puede pedir**. No confundir.
-- El Annex 1 define el término como **"access certificate"**; las siglas RPAC/RPRC son de uso del equipo, no literales del documento.
+- **WRPAC vs WRPRC**: el *access* certificate autentica **quién** es la RP (ETSI TS 119 475 / 119 411-8); el *registration* certificate declara **qué puede pedir**. No confundir.
+- El Annex 1 define el término como **"access certificate"** y no usa el acrónimo; las siglas **WRPAC/WRPRC** son las literales de ETSI (TS 119 411-8 / TS 119 475).
 - "Provider Information" y "Wallet Trust Evidence" **no** aparecen definidos en este Annex 1 (sin confirmar si migraron al documento principal o a otro anexo).
 
 ## Preguntas abiertas / sin confirmar
 - Ubicación actual de "Provider Information" y "Wallet Trust Evidence" (no en Annex 1).
-- Si la terminología RPAC/RPRC se formaliza en algún subdocumento (posible en Annex 2 Topic 27/44).
+- Si la terminología WRPAC/WRPRC se formaliza en algún subdocumento (posible en Annex 2 Topic 27/44).
 
 ## Referencias
 - Fuente oficial: https://eudi.dev/3.0.0/annexes/annex-1/annex-1-definitions/

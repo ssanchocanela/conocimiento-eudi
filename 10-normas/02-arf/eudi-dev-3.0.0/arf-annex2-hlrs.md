@@ -59,7 +59,7 @@ Desde ARF 2.7.0 **la fuente canónica de los HLR es un CSV** (ordenable/filtrabl
 - **RPA_02**: los access certificates siguen **ETSI TS 119 475** y **ETSI TS 119 411-8**. Ver [[etsi-119-475-rp-registration]].
 - **RPA_07**: la Wallet obtiene aprobación del usuario antes de presentar cualquier atributo (y el usuario puede negarse).
 - **Reg_03 / Reg_11 / Reg_33** (Topic 27): publicar entradas de registro firmadas/selladas y legibles por máquina según Technical Specification 5; las Access CA siguen ETSI TS 119 411-8; el access cert incluye un identificador único de servicio de RP. Ver [[access-certificates-y-registros]].
-- **RPRC_01 / RPRC_17** (Topic 44): los proveedores de registration certificates cumplen ETSI (TS 119 475); la wallet verifica formato, autenticidad y validez del RPRC.
+- **RPRC_01 / RPRC_17** (Topic 44): los proveedores de registration certificates cumplen ETSI (TS 119 475); la wallet verifica formato, autenticidad y validez del WRPRC.
 - **RPI_01 / RPI_10** (Topic 52): los intermediarios de RP se registran como tales y borran los PID/atestaciones recibidos tras reenviarlos o fallar la verificación.
 - **CT_01 / CT_04** (Topic 55, Certificate Transparency): las Access CA registran los access cert en un log CT según **RFC 9162** (donde exista); cada cert incluye ≥1 Signed Certificate Timestamp.
 

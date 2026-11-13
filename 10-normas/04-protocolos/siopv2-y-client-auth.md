@@ -17,7 +17,7 @@ Conjunto de piezas que resuelven **quién es el cliente/emisor-verificador y có
 ## Contexto / dónde encaja
 Agrupa cuatro especificaciones que aparecen alrededor de [[openid4vci]] y [[openid4vp]]:
 - **SIOPv2** (Self-Issued OpenID Provider v2, OIDF): permite que la **wallet actúe como su propio OpenID Provider**, emitiendo un ID Token auto-emitido sobre una clave controlada por el usuario. Da la capa de "login con la wallet".
-- **OAuth 2.0 Attestation-Based Client Authentication** (IETF): el cliente (p.ej. la wallet) se autentica ante el AS presentando una **atestación firmada** por un "Client Attester" + una prueba de posesión (client attestation JWT + PoP). Base de la "WUA/Wallet Unit Attestation" en el ecosistema EUDI.
+- **OAuth 2.0 Attestation-Based Client Authentication** (IETF): el cliente (p.ej. la wallet) se autentica ante el AS presentando una **atestación firmada** por un "Client Attester" + una prueba de posesión (client attestation JWT + PoP). Base de la WIA (Wallet Instance Attestation), que junto con la Key Attestation forma la WUA, en el ecosistema EUDI.
 - **RFC 8707 Resource Indicators**: el parámetro `resource` acota para qué recurso/audiencia se pide el token (evita tokens demasiado amplios).
 - **RFC 9126 PAR (Pushed Authorization Requests)**: la petición de autorización se envía primero por canal servidor-a-servidor y luego se referencia con `request_uri`; endurece integridad y confidencialidad de la request.
 
@@ -27,7 +27,7 @@ Agrupa cuatro especificaciones que aparecen alrededor de [[openid4vci]] y [[open
 - **Attestation-based client auth**: en el token request el cliente aporta `OAuth-Client-Attestation` (JWT del attester) + `OAuth-Client-Attestation-PoP` (prueba de posesión). Reemplaza secretos de cliente estáticos, encaja con wallets sin registro previo.
 - **SIOPv2**: ID Token auto-emitido con `sub` = thumbprint de la clave (`sub_jwk`); el verificador valida la firma contra la propia clave presentada.
 
-> Pendiente: confirmar cuáles de estas piezas están realmente activas en el stack (p.ej. si se usa WUA/attestation-based client auth hoy o está pospuesto).
+> Pendiente: confirmar cuáles de estas piezas están realmente activas en el stack (p.ej. si se usa WIA/attestation-based client auth hoy o está pospuesto).
 
 ## Qué dice la norma vs qué hacemos nosotros
 - (Por completar). Nota: el AS de presentación necesario para ciertos flujos (PDI) aún no está desplegado — ver nota interna "PDI POR".

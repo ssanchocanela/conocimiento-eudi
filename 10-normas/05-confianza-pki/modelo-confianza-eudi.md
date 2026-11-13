@@ -25,8 +25,8 @@ El modelo de confianza es la base sobre la que se apoyan los flujos de emisión
 - **Wallet → Verifier**: el verificador valida la autenticidad del wallet/dispositivo
   (Wallet Trust Anchor) y de la credencial (cadena hasta el trust anchor del emisor).
 - **Verifier → Wallet**: antes de entregar datos, el wallet autentica al verificador
-  mediante su **certificado de acceso (RPAC)** y comprueba su **registro** y su
-  **certificado de registro (RPRC)** para detectar over-asking.
+  mediante su **certificado de acceso (WRPAC)** y comprueba su **registro** y su
+  **certificado de registro (WRPRC)** para detectar over-asking.
 
 Fichas relacionadas: [[etsi-119-612-trusted-lists]], [[perfiles-certificado-etsi]],
 [[etsi-119-475-rp-registration]], [[access-certificates-y-registros]].
@@ -40,16 +40,26 @@ Piezas del modelo:
 2. **Trusted Lists (TL)** y **List of Trusted Lists (LOTL)**: listas firmadas, formato
    ETSI TS 119 612, que publican qué TSP/servicios son cualificados y sus trust anchors.
    En eIDAS clásico la Comisión mantiene la LOTL que apunta a las TL de cada Estado
-   miembro. EUDI reutiliza este patrón y lo extiende con listas específicas (p.ej. de
-   providers de wallet, de emisores de PID, de CAs de RPAC).
+   miembro. **Importante — reparto TL vs LoTE en EUDI** (ver [[arf-roles-ecosistema]]:58 y
+   [[etsi-119-602-trusted-list-datamodel]]): en el modelo EUDI **solo los QTSP/QEAA
+   Providers** aparecen en las **Trusted Lists** clásicas (TS 119 612). El resto de actores
+   del ecosistema se publican en **LoTEs** (Lists of Trusted Entities) mantenidas por la
+   Comisión, con tipos de entidad diferenciados:
+   - Wallet Providers (WUA/WIA trust anchors),
+   - PID Providers,
+   - **PuB-EAA bodies (PSBEAA)** — organismos del sector público que emiten PuB-EAA,
+   - Access CAs (emisoras de **WRPAC**),
+   - **providers of registration certificates** (emisoras de **WRPRC**).
+   Las **Relying Parties** no tienen lista propia: su confianza se ancla en el Registrar
+   nacional y en la cadena del WRPAC/WRPRC (punto 3).
 3. **Registros de relying party (Registrars nacionales)**: cada Estado miembro mantiene
    un registro público de verificadores (CIR (UE) 2025/848). De él cuelgan las CA que
-   emiten los certificados de acceso (RPAC) y, opcionalmente, de registro (RPRC).
+   emiten los certificados de acceso (WRPAC) y, opcionalmente, de registro (WRPRC).
 4. **Mecanismo de verificación por el wallet** (RP authentication):
-   - valida la cadena del RPAC hasta un trust anchor de CA reconocida;
+   - valida la cadena del WRPAC hasta un trust anchor de CA reconocida;
    - comprueba revocación (CRL / status list);
    - confirma que el RP está en un Registrar reconocido;
-   - si hay RPRC, compara atributos solicitados vs. uso declarado (subset check);
+   - si hay WRPRC, compara atributos solicitados vs. uso declarado (subset check);
    - muestra identidad + propósito al usuario y pide consentimiento.
 
 ## Qué dice la norma vs qué hacemos nosotros
@@ -64,14 +74,22 @@ Piezas del modelo:
 - El `shape` esperado de `trust_lists` por el verificador (p.ej. verifier-mdoc) es una
   fuente recurrente de errores de arranque/validación (ver nota interna CEBSI). No basta
   con "tener" el trust anchor: tiene que estar en el formato/estructura que el motor espera.
-- "Confianza" ≠ "no revocado": hay que comprobar explícitamente revocación del RPAC/RPRC
+- "Confianza" ≠ "no revocado": hay que comprobar explícitamente revocación del WRPAC/WRPRC
   (publicación en 24 h según los Implementing Acts), no solo la cadena.
-- Separar **identidad** (RPAC) de **uso declarado** (RPRC) es intencional: limita lo que
+- Separar **identidad** (WRPAC) de **uso declarado** (WRPRC) es intencional: limita lo que
   el Registrar puede inferir de las interacciones del usuario (privacidad por diseño).
 
 ## Preguntas abiertas / sin confirmar
+- **Laguna documental (pendiente de cubrir):** distinguir **suspensión de la solución** (del
+  wallet/servicio) frente a **cancelación del rol** (p.ej. de un Wallet Provider), que son
+  eventos distintos con **plazos propios** (publicación, notificación, retirada) y efectos
+  distintos sobre las wallets y los certificados emitidos. El corpus hoy solo describe el
+  *efecto* agregado (suspensión/cancelación revoca los access certs). Falta documentar qué
+  se revoca exactamente, cómo se notifica y en qué plazos, citando el acto aplicable
+  (2025/847 brechas, 2025/849 lista de wallets certificadas) — material a extraer en la
+  sesión técnica con el compañero.
 - Qué trusted lists concretas (y su URL/formato) consume nuestro despliegue para cada rol.
-- Si en nuestro entorno los RPRC son obligatorios u opcionales (los IA los dejan "may"
+- Si en nuestro entorno los WRPRC son obligatorios u opcionales (los IA los dejan "may"
   por Estado miembro; ver [[access-certificates-y-registros]]).
 - Estado del AS de presentación / trust-chain mocks pendientes (ver notas internas PDI/CEBSI).
 

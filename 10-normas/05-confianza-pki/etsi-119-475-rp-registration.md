@@ -80,7 +80,7 @@ y el acto de ejecución correspondiente.
 
 ## Gotchas / cadáveres (lo que no está escrito en ningún sitio)
 - **Cambio de terminología desde v1.1.1**: en V1.2.1 los términos son **WRPRC** y **WRPAC**
-  (antes "RPRC"/"RPAC"). Al leer actos/ARF antiguos, mapear mentalmente.
+  (antes "WRPRC"/"WRPAC"). Al leer actos/ARF antiguos, mapear mentalmente.
 - **Transporte del WRPRC — ya confirmado**: viaja en el parámetro `verifier_info` de la petición
   OpenID4VP, con `format: "registration_cert"` y `data` = base64url del certificado serializado.
   Lo fija TS 119 472-2 (`OIDFVP-HAIP-COMMON-REQ-RO-13..16`, ver [[etsi-119-472-2-presentacion]]).
