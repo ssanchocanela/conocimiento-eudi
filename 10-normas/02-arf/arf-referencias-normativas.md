@@ -7,6 +7,12 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, iso18013, openid4vci, openid4vp, sd-jwt-vc, etsi, trusted-lists, status-list, estandares]
 capa: curado             # interno | curado
+id: arf-referencias-normativas
+node_type: Lista
+in_force: true
+provenance: { instrumento: "ARF v3.0.0 (2026-07-23)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: arf-vision-general }
 ---
 
 # ARF — Estándares técnicos referenciados como normativos

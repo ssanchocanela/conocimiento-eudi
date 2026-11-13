@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [jose, jwa, algoritmos, firma, cifrado]
 capa: curado
+id: jwa-rfc7518
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 7518", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: jose-jws-rfc7515 }
+  - { tipo: referencia, destino: jose-jwe-rfc7516 }
+  - { tipo: referencia, destino: jwk-rfc7517 }
+  - { tipo: referencia, destino: sd-jwt-vc }
 ---
 
 # JWA — JSON Web Algorithms (RFC 7518)

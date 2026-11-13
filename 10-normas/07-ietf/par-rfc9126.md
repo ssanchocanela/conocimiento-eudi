@@ -7,6 +7,18 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [par, request-uri, oauth, front-channel, integridad, ietf]
 capa: curado             # interno | curado
+id: par-rfc9126
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 9126 (sept 2021, Proposed Standard)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: haip }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: jar-rfc9101 }
+  - { tipo: referencia, destino: pkce-rfc7636 }
+  - { tipo: referencia, destino: dpop-rfc9449 }
+  - { tipo: referencia, destino: oauth2-familia }
+  - { tipo: referencia, destino: attestation-based-client-auth-draft }
 ---
 
 # PAR (RFC 9126) — Pushed Authorization Requests

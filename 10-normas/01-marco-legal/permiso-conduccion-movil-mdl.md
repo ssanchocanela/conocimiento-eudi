@@ -7,6 +7,12 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [mdl, permiso-conduccion, iso-18013-5, mdoc, eudi-wallet, 2025-2205, 2026-2266, marco-legal]
 capa: curado             # interno | curado
+id: permiso-conduccion-movil-mdl
+node_type: InstrumentoLegal
+in_force: true
+provenance: { instrumento: "Dir. (UE) 2025/2205 de 22-10-2025 (DOUE L 05-11-2025); CIR (UE) 2026/2266 de 13-10-2026 (DOUE L 14-10-2026)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: eidas2-reglamento }
 ---
 
 # Permiso de conducción móvil (mDL) — Dir. (UE) 2025/2205 + CIR (UE) 2026/2266

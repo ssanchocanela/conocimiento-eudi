@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [pki, certificados, etsi, 319412-5, qcstatements, qctype, qcsscd, eidas2, art24, eudi]
 capa: curado
+id: etsi-319-412-5-qcstatements
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI EN 319 412-5 V2.6.1 (2026-05)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-412-6-perfil-cert-eudi }
+  - { tipo: referencia, destino: etsi-319-412-2 }
+  - { tipo: referencia, destino: etsi-319-412-3 }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
 ---
 
 # ETSI EN 319 412-5 V2.6.1 — QCStatements

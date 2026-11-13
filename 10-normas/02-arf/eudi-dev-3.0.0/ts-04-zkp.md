@@ -7,6 +7,13 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts4, zkp, bbs, selective-disclosure, privacidad, criptografia]
 capa: curado
+id: ts-04-zkp
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS4)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
 ---
 
 # TS4 - Specification of Zero-Knowledge Proof (ZKP) Implementation in EUDI Wallet

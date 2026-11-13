@@ -7,6 +7,19 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, erds, semantica, metadatos, evidencia, identidad, csi, servicios-confianza]
 capa: curado
+id: etsi-319-522-2-erds-semantica
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI EN 319 522-2 V1.2.1 (2024-01)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-522-1-erds-framework }
+  - { tipo: referencia, destino: etsi-319-522-3-erds-formatos }
+  - { tipo: referencia, destino: etsi-319-521-erds-provider }
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: xades-en-319-132 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: etsi-319-522-erds-serie }
+  - { tipo: referencia, destino: etsi-319-522-4-erds-bindings }
 ---
 
 # ERDS — ETSI EN 319 522-2 (contenido semántico)

@@ -7,6 +7,14 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts1, trust-mark, wia, certificacion, confianza]
 capa: curado
+id: ts-01-trust-mark
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS1)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: ts-03-wallet-unit-attestation }
+  - { tipo: referencia, destino: eidas2-reglamento }
+  - { tipo: referencia, destino: openid4vci }
 ---
 
 # TS1 - Specification of EUDI Wallet Trust Mark

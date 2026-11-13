@@ -6,6 +6,10 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [indice, mapa, referencias-normativas, eidas2, implementing-acts, arf, etsi, iso, ietf, openid]
 capa: curado
+id: 00-indice-y-mapa-referencias
+node_type: Lista
+in_force: true
+provenance: { instrumento: "norma", fecha_consulta: 2026-11-13 }
 ---
 
 # Corpus de normas EUDI — índice y mapa de referencias

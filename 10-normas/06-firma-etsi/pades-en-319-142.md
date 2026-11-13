@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, etsi, ades, pades, pdf, qes, eudi]
 capa: curado
+id: pades-en-319-142
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "EN 319 142-1 V1.2.1 (2024-01) · EN 319 142-2 V1.2.1 (2025-07) · TS 119 142-3 (PAdES-DTS) V1.1.1", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: xades-en-319-132 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: firma-remota-qes }
 ---
 
 > Ficha enriquecida a partir del **texto real** de ETSI EN 319 142-1 V1.2.1 (2024-01). Las citas entre

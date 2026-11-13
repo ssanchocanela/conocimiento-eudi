@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [jose, jwk, claves, firma]
 capa: curado
+id: jwk-rfc7517
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 7517", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: jose-jws-rfc7515 }
+  - { tipo: referencia, destino: jose-jwe-rfc7516 }
+  - { tipo: referencia, destino: cnf-rfc7800 }
+  - { tipo: referencia, destino: jwa-rfc7518 }
+  - { tipo: referencia, destino: jwk-thumbprint-rfc7638 }
 ---
 
 # JWK — JSON Web Key (RFC 7517)

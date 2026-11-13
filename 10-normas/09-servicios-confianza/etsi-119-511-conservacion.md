@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, tsp, etsi, 119511, conservacion, preservation, firma, evidencia, eidas, servicios-confianza]
 capa: curado
+id: etsi-119-511-conservacion
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 511 v1.1.1 (2019-06)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-401 }
+  - { tipo: referencia, destino: etsi-319-422-timestamp-protocolo }
+  - { tipo: referencia, destino: etsi-319-421-timestamp-tsp }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: etsi-119-441-validacion-tsp }
 ---
 
 # ETSI TS 119 511 — Requisitos de política para TSP que prestan conservación a largo plazo de firmas/datos

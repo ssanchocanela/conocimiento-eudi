@@ -7,6 +7,17 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [arf, rulebook, mdl, mdoc, iso-18013-5, iso-18013-7, atributos, driving-licence]
 capa: curado
+id: arf-rulebook-mdl
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: arf-rulebook-pid }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: cbor-cose-base }
+  - { tipo: referencia, destino: iso-18013-7-presentacion-online }
+  - { tipo: referencia, destino: arf-vision-general }
+  - { tipo: referencia, destino: arf-referencias-normativas }
 ---
 
 # ARF Annex 3.02 — mDL Rulebook

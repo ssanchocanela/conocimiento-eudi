@@ -7,6 +7,17 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [pki, certificados, etsi, 119412-6, pid, wallet, eaa, qeaa, psbeaa, qcstatement, eudi]
 capa: curado
+id: etsi-119-412-6-perfil-cert-eudi
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ETSI TS 119 412-6 V1.2.1 (2026-04)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-412-2 }
+  - { tipo: referencia, destino: etsi-319-412-3 }
+  - { tipo: referencia, destino: etsi-319-412-5-qcstatements }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: etsi-119-602-trusted-list-datamodel }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
 ---
 
 # ETSI TS 119 412-6 V1.2.1 — Perfil de certificado para proveedores EUDI

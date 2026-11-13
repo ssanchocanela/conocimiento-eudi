@@ -7,6 +7,10 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [arf, eudi-dev, technical-specifications, indice]
 capa: curado
+id: README
+node_type: Lista
+in_force: true
+provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
 ---
 
 # ARF v3.0.0 — barrido de eudi.dev/3.0.0

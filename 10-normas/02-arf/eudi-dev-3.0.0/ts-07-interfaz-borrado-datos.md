@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts7, gdpr, borrado, relying-party, mailto, support-uri]
 capa: curado
+id: ts-07-interfaz-borrado-datos
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS7)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: ts-05-formatos-api-registro-rp }
+  - { tipo: referencia, destino: ts-06-conjunto-comun-info-rp }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
 ---
 
 # TS7 - Specification of Common Interface for Data Deletion Requests to Relying Parties

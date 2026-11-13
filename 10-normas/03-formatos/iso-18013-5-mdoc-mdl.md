@@ -7,6 +7,14 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [mdoc, mdl, mso_mdoc, iso18013-5, formatos, cbor, cose]
 capa: curado             # interno | curado
+id: iso-18013-5-mdoc-mdl
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ISO/IEC 18013-5:2021", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: cbor-cose-base }
+  - { tipo: referencia, destino: iso-18013-7-presentacion-online }
 ---
 
 # ISO/IEC 18013-5 — mdoc / mDL (mso_mdoc)

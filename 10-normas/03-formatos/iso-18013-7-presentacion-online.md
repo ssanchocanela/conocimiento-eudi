@@ -7,6 +7,13 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [mdoc, iso18013-7, openid4vp, presentacion, online, formatos]
 capa: curado             # interno | curado
+id: iso-18013-7-presentacion-online
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ISO/IEC TS 18013-7:2025 (2ª ed.; cancela y sustituye a 2024)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: openid4vp }
 ---
 
 # ISO/IEC TS 18013-7 — presentación online de mdoc

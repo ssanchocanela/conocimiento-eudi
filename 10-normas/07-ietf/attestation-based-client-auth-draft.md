@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [attestation, wallet-attestation, client-auth, oauth, jwt, pop, ietf, draft]
 capa: curado             # interno | curado
+id: attestation-based-client-auth-draft
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "draft-ietf-oauth-attestation-based-client-auth-12 (expira 16 abr 2027; Standards Track)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: haip }
+  - { tipo: referencia, destino: oauth2-familia }
+  - { tipo: referencia, destino: par-rfc9126 }
+  - { tipo: referencia, destino: dpop-rfc9449 }
 ---
 
 # Attestation-Based Client Auth (draft IETF) — Wallet Attestation

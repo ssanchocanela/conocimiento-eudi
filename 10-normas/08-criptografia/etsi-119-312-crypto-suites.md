@@ -7,6 +7,22 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [criptografia, etsi, hash, firma, ecdsa, rsa, pqc, curvas, eudi]
 capa: curado
+id: etsi-119-312-crypto-suites
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 312 V2.1.1 (2026-06)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: eccg-agreed-crypto-mechanisms-v2 }
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: xades-en-319-132 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: etsi-119-152-1-cb-ades }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: etsi-119-102-2-validation-report }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: arf-rulebook-pid }
+  - { tipo: referencia, destino: arf-rulebook-mdl }
 ---
 
 # ETSI TS 119 312 — Cryptographic Suites

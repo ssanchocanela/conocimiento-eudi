@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [erds, qerds, eidas, servicios-confianza, indice, etsi, as4, trusted-list]
 capa: curado
+id: etsi-319-522-erds-serie
+node_type: Lista
+in_force: true
+provenance: { instrumento: "EN 319 522-1 v1.1.1; -2 v1.2.1; -3 v1.2.1; -4-1 v1.2.1; -4-2 v1.1.1; -4-3 v1.1.1", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-522-1-erds-framework }
+  - { tipo: referencia, destino: etsi-319-522-2-erds-semantica }
+  - { tipo: referencia, destino: etsi-319-522-3-erds-formatos }
+  - { tipo: referencia, destino: etsi-319-522-4-erds-bindings }
 ---
 
 # Serie ETSI EN 319 522 — ERDS / QERDS (índice)

@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trusted-lists, lote, data-model, xml, json, cbor, pid, wallet, psbeaa, etsi, eudi]
 capa: curado
+id: etsi-119-602-trusted-list-datamodel
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 602 V1.1.1 (2025-11)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: etsi-119-615-trusted-lists-procedures }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: etsi-119-412-6-perfil-cert-eudi }
 ---
 
 # ETSI TS 119 602 V1.1.1 — Modelo de datos de Trusted Lists (LoTE)

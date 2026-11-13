@@ -7,6 +7,19 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [oauth, oauth2, bearer, revocation, introspection, metadata, token-exchange, ietf]
 capa: curado             # interno | curado
+id: oauth2-familia
+node_type: Concepto
+in_force: true
+provenance: { instrumento: "RFC 6749, 6750, 7009, 7521, 7523, 7662, 8414, 8693", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: haip }
+  - { tipo: referencia, destino: pkce-rfc7636 }
+  - { tipo: referencia, destino: par-rfc9126 }
+  - { tipo: referencia, destino: dpop-rfc9449 }
+  - { tipo: referencia, destino: jar-rfc9101 }
+  - { tipo: referencia, destino: attestation-based-client-auth-draft }
+  - { tipo: referencia, destino: token-status-list }
 ---
 
 # Familia OAuth 2.0 (IETF) — base de los protocolos EUDI

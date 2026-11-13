@@ -7,6 +7,17 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [pki, certificados, etsi, 319412, perfiles, indice, eudi]
 capa: curado
+id: perfiles-certificado-etsi
+node_type: Concepto
+in_force: true
+provenance: { instrumento: "EN 319 412-1 v1.6.1; EN 319 412-2 v2.4.1; EN 319 412-3 v1.3.1", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-412-1 }
+  - { tipo: referencia, destino: etsi-319-412-2 }
+  - { tipo: referencia, destino: etsi-319-412-3 }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
 ---
 
 # Perfiles de certificado ETSI (EN 319 412-x) — índice

@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, etsi, ades, validacion, politica-firma, qes, eudi]
 capa: curado
+id: creacion-validacion-en-319-102-1
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "EN 319 102-1 V1.4.1 (2024-06) '(V1.3.1 2021-11 superada; V1.4.0 2024-03 fue solo el texto de aprobación EN)' · TS 119 172 serie (Parts 1-4)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: xades-en-319-132 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: firma-remota-qes }
 ---
 
 > Ficha verificada contra el **texto real** de ETSI EN 319 102-1 **V1.4.1 (2024-06)** (versión vigente). El

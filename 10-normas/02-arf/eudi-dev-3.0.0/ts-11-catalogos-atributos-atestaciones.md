@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts11, catalogo, atributos, atestaciones, rulebook, api, etsi]
 capa: curado             # interno | curado
+id: ts-11-catalogos-atributos-atestaciones
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS11)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: openid4vp }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: arf-referencias-normativas }
 ---
 
 # ARF TS11 — Catálogo de atributos y catálogo de atestaciones

@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts6, relying-party, registro, identificadores, entitlements]
 capa: curado
+id: ts-06-conjunto-comun-info-rp
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS6)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: ts-05-formatos-api-registro-rp }
+  - { tipo: referencia, destino: ts-07-interfaz-borrado-datos }
+  - { tipo: referencia, destino: eidas2-reglamento }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
 ---
 
 # TS6 - Common Set of Relying Party Information to be Registered

@@ -7,6 +7,18 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, roles, actores, wallet-provider, pid-provider, relying-party, trust, registrar]
 capa: curado             # interno | curado
+id: arf-roles-ecosistema
+node_type: Concepto
+in_force: true
+provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: arf-modelo-confianza }
+  - { tipo: referencia, destino: arf-flujos-emision-presentacion }
+  - { tipo: referencia, destino: arf-main-document }
+  - { tipo: referencia, destino: eidas2-reglamento }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
 ---
 
 # ARF v3.0.0 — Roles del ecosistema EUDI Wallet (Sección 3)

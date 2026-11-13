@@ -7,6 +7,19 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [arf, rulebook, pid, sd-jwt-vc, mdoc, iso-18013-5, atributos, device-binding, revocacion]
 capa: curado
+id: arf-rulebook-pid
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: cbor-cose-base }
+  - { tipo: referencia, destino: 00-indice-y-mapa-referencias }
+  - { tipo: referencia, destino: arf-referencias-normativas }
+  - { tipo: referencia, destino: arf-rulebook-mdl }
+  - { tipo: referencia, destino: token-status-list }
+  - { tipo: referencia, destino: arf-vision-general }
 ---
 
 # ARF Annex 3.01 — PID Rulebook

@@ -7,6 +7,14 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts9, wallet-to-wallet, mdoc, iso18013-5, proximity, ble]
 capa: curado             # interno | curado
+id: ts-09-wallet-a-wallet
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS9)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: cbor-cose-base }
+  - { tipo: referencia, destino: arf-vision-general }
 ---
 
 # ARF TS9 — Interacciones Wallet a Wallet (W2W)

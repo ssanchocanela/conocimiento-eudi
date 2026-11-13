@@ -124,7 +124,10 @@ requisitos:
   (no se reescribe el requisito viejo); nuevos roles/artefactos amplían los tipos de nodo.
 
 ## Hoja de ruta (contexto; cada fase = ADR propio)
-- **Fase 0 (este ADR)**: tipar front-matter. Piloto en `04-protocolos/` + tracker.
+- **Fase 0 (este ADR)**: tipar front-matter. Piloto en `04-protocolos/` + tracker, y
+  **extendida (2026-11-13) a todas las familias de `10-normas/`**: 112 nodos tipados, 551
+  aristas (las generadas en masa son `referencia` desde los wikilinks que resuelven, a refinar),
+  0 rotas. Verificable con `_tooling/validate_graph.py`.
 - **Fase 1**: script front-matter → grafo (RDF Turtle o carga Neo4j); elegir store.
   Prerrequisito **ya resuelto** (2026-11-13): se entrecomillaron los valores con dos puntos sin
   comillas en todo el corpus — `fuente: norma: …` (50 fichas) y `tema:`/`version_norma:` con colon

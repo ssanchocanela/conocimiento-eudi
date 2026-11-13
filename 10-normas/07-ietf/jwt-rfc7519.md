@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [jose, jwt, claims, token]
 capa: curado
+id: jwt-rfc7519
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 7519", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: jose-jws-rfc7515 }
+  - { tipo: referencia, destino: jose-jwe-rfc7516 }
+  - { tipo: referencia, destino: sd-jwt-rfc9901 }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: cnf-rfc7800 }
 ---
 
 # JWT — JSON Web Token (RFC 7519)

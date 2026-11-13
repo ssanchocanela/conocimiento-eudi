@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, politica-firma, signature-policy, bsp, building-blocks, etsi, 119172-1]
 capa: curado
+id: etsi-119-172-1-signature-policies
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 172-1 V1.1.1 (2015-07)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-172-4-validation-policy }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: etsi-119-101-sig-app-policy }
+  - { tipo: referencia, destino: pades-en-319-142 }
 ---
 
 # ETSI TS 119 172-1 — Políticas de firma: bloques de construcción y ToC

@@ -7,6 +7,26 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [arf, hlr, requisitos, emision, presentacion, confianza, cripto, privacidad, revocacion, logging]
 capa: curado
+id: arf-annex2-hlrs
+node_type: Lista
+in_force: true
+provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: arf-annex1-glosario }
+  - { tipo: referencia, destino: 00-indice-y-mapa-referencias }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: openid4vp }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: token-status-list }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: firma-remota-qes }
+  - { tipo: referencia, destino: arf-referencias-normativas }
 ---
 
 # ARF Annex 2 — High-Level Requirements, resumen por área

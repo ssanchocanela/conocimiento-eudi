@@ -7,6 +7,17 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, erds, qerds, eidas, entrega-registrada, tsp, servicios-confianza]
 capa: curado
+id: etsi-319-521-erds-provider
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI EN 319 521 V1.1.1 (2019-02)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-401 }
+  - { tipo: referencia, destino: etsi-319-411-1 }
+  - { tipo: referencia, destino: etsi-319-522-1-erds-framework }
+  - { tipo: referencia, destino: etsi-319-522-2-erds-semantica }
+  - { tipo: referencia, destino: etsi-319-522-erds-serie }
+  - { tipo: referencia, destino: etsi-319-522-3-erds-formatos }
 ---
 
 # ERDS/QERDS — ETSI EN 319 521 (requisitos del proveedor)

@@ -7,6 +7,13 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [eidas2, marco-legal, eudi-wallet, reglamento, 2024-1183, articulo-5a, implementing-acts]
 capa: curado             # interno | curado
+id: eidas2-reglamento
+node_type: InstrumentoLegal
+in_force: true
+provenance: { instrumento: "Reglamento (UE) 2024/1183, de 11 de abril de 2024 (DOUE 30-04-2024, serie L)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: implementing-acts-mapa }
+  - { tipo: referencia, destino: referencias-normativas-desde-ias }
 ---
 
 # Reglamento (UE) 2024/1183 (eIDAS 2) — marco base de la EUDI Wallet

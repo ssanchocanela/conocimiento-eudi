@@ -7,6 +7,13 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, annex5, design-guide, ux, accesibilidad, data-sharing, flujos]
 capa: curado             # interno | curado
+id: arf-annex5-design-guides
+node_type: Concepto
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (Annex 5)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: arf-vision-general }
 ---
 
 # ARF Annex 5 — Design Guides

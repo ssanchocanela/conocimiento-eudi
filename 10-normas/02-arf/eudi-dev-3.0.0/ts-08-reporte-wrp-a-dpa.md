@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts8, dpa, reporting, wrp, gdpr, etsi]
 capa: curado             # interno | curado
+id: ts-08-reporte-wrp-a-dpa
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS8)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: ts-07-interfaz-borrado-datos }
+  - { tipo: referencia, destino: ts-10-portabilidad-exportacion }
+  - { tipo: referencia, destino: arf-referencias-normativas }
+  - { tipo: referencia, destino: arf-vision-general }
 ---
 
 # ARF TS8 — Reporte de Relying Parties a la DPA

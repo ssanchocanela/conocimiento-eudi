@@ -7,6 +7,17 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, pki, trusted-list, lotl, trust-anchor, eudi, confianza]
 capa: curado
+id: modelo-confianza-eudi
+node_type: Concepto
+in_force: true
+provenance: { instrumento: "CIR (UE) 2025/848; ETSI TS 119 612 v2.4.1; TS 119 411-8 v1.1.1", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: arf-roles-ecosistema }
+  - { tipo: referencia, destino: etsi-119-602-trusted-list-datamodel }
 ---
 
 # Modelo de confianza EUDI (visión general)

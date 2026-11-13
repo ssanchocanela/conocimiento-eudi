@@ -7,6 +7,14 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, relying-party, wrpac, wrprc, registro, access-certificate, eudi, etsi]
 capa: curado
+id: access-certificates-y-registros
+node_type: Concepto
+in_force: true
+provenance: { instrumento: "CIR (UE) 2025/848; ETSI TS 119 411-8 v1.1.1 (2025-10); TS 119 475 v1.x", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
 ---
 
 # Certificados de acceso (WRPAC) y de registro (WRPRC) + registros nacionales

@@ -7,6 +7,18 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [eaa, qeaa, pub-eaa, atestacion-atributos, semantica, sd-jwt-vc, mdoc, w3c-vc, x509-ac, etsi, 119472-1, eudi]
 capa: curado
+id: etsi-119-472-1-atestacion-general
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ETSI TS 119 472-1 V1.2.1 (2026-02)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-472-2-presentacion }
+  - { tipo: referencia, destino: etsi-119-472-3-emision }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: etsi-119-471-eaasp }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
 ---
 
 # ETSI TS 119 472-1 — Atestación Electrónica de Atributos, Parte 1: requisitos generales

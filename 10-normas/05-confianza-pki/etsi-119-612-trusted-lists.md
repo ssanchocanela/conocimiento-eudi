@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, trusted-list, lotl, etsi, 119612, eidas, xades]
 capa: curado
+id: etsi-119-612-trusted-lists
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 612 v2.4.1 (2025-08)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: etsi-319-401 }
+  - { tipo: referencia, destino: etsi-319-411-1 }
+  - { tipo: referencia, destino: etsi-319-411-2 }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
 ---
 
 # ETSI TS 119 612 — Trusted Lists

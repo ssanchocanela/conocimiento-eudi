@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [cbor, cose, rfc8949, rfc9052, rfc9053, rfc9360, mdoc, formatos, firma]
 capa: curado             # interno | curado
+id: cbor-cose-base
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 8949 (CBOR, STD 94); RFC 9052 (COSE estructuras, STD 96) + RFC 9053 (COSE algoritmos); RFC 9360 (certificados X.509 en COSE)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: cbor-rfc8949 }
+  - { tipo: referencia, destino: cose-rfc9052-9053 }
+  - { tipo: referencia, destino: cwt-rfc8392 }
 ---
 
 # Bases CBOR (RFC 8949) y COSE (RFC 9052/9053) para mdoc

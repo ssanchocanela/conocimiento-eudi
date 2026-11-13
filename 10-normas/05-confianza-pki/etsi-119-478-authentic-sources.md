@@ -7,6 +7,12 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, authentic-sources, eaa, qtsp, oauth, oots, etsi, 119478, eudi]
 capa: curado
+id: etsi-119-478-authentic-sources
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 478 V1.1.1 (2026-01)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-471-eaasp }
 ---
 
 # ETSI TS 119 478 — Interfaces con fuentes auténticas (Authentic Sources)

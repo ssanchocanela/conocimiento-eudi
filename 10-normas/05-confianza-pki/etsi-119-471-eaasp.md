@@ -7,6 +7,19 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, eaa, eaasp, qeaasp, politica, wallet-binding, wua, etsi, 119471, eudi]
 capa: curado
+id: etsi-119-471-eaasp
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 471 V1.1.1 (2025-05)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-478-authentic-sources }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: etsi-119-472-2-presentacion }
+  - { tipo: referencia, destino: etsi-119-472-3-emision }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: access-certificates-y-registros }
 ---
 
 # ETSI TS 119 471 — Política y seguridad para proveedores de EAA (EAASP)

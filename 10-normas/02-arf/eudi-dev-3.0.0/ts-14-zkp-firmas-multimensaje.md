@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts14, zkp, mms, bbs, privacidad, exploratorio, etsi]
 capa: curado             # interno | curado
+id: ts-14-zkp-firmas-multimensaje
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS14)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: cbor-cose-base }
+  - { tipo: referencia, destino: ts-13-zkp-circuitos-aritmeticos }
 ---
 
 # ARF TS14 — ZKP basados en firmas multi-mensaje (MMS / BBS)

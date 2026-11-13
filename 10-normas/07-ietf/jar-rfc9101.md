@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [jar, request-object, jwt, oauth, integridad, ietf]
 capa: curado             # interno | curado
+id: jar-rfc9101
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 9101 (ago 2021, Proposed Standard)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: par-rfc9126 }
+  - { tipo: referencia, destino: oauth2-familia }
+  - { tipo: referencia, destino: haip }
 ---
 
 # JAR (RFC 9101) — JWT-Secured Authorization Request

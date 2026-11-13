@@ -7,6 +7,20 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, trust, pki, trusted-lists, lotes, access-certificate, registration-certificate, wia, ka, revocacion]
 capa: curado             # interno | curado
+id: arf-modelo-confianza
+node_type: Concepto
+in_force: true
+provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: arf-roles-ecosistema }
+  - { tipo: referencia, destino: arf-flujos-emision-presentacion }
+  - { tipo: referencia, destino: arf-main-document }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
+  - { tipo: referencia, destino: token-status-list }
 ---
 
 # ARF v3.0.0 — Modelo de confianza (Sección 6)

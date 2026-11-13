@@ -7,6 +7,19 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [arf, glosario, definiciones, wallet, pid, eaa, trust, pki]
 capa: curado
+id: arf-annex1-glosario
+node_type: Concepto
+in_force: true
+provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: arf-annex2-hlrs }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: arf-vision-general }
 ---
 
 # ARF Annex 1 — Glosario de términos del ecosistema EUDI

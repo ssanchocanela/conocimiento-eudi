@@ -7,6 +7,22 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, etsi, ades, cb-ades, cbor, cose, mdoc, pid, x5chain, eudi]
 capa: curado
+id: etsi-119-152-1-cb-ades
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 152-1 V1.1.1 (2026-03)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: xades-en-319-132 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: cbor-cose-base }
+  - { tipo: referencia, destino: cbor-rfc8949 }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: arf-rulebook-pid }
+  - { tipo: referencia, destino: etsi-119-312-crypto-suites }
+  - { tipo: referencia, destino: eccg-agreed-crypto-mechanisms-v2 }
 ---
 
 # CB-AdES — ETSI TS 119 152-1 (CBOR Advanced Electronic Signatures)

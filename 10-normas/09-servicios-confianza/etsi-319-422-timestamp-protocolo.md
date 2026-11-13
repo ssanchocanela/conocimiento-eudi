@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, etsi, 319422, timestamp, tsa, tsu, rfc3161, rfc5816, protocolo, eidas, servicios-confianza]
 capa: curado
+id: etsi-319-422-timestamp-protocolo
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI EN 319 422 v1.1.1 (2016-03)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-421-timestamp-tsp }
+  - { tipo: referencia, destino: etsi-119-511-conservacion }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: etsi-319-401 }
 ---
 
 # ETSI EN 319 422 — Perfil del protocolo de sellado de tiempo y del token

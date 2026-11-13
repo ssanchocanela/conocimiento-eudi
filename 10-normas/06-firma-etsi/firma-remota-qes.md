@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, etsi, qes, firma-remota, csc, qscd, qtsp, indice, eudi]
 capa: curado
+id: firma-remota-qes
+node_type: Concepto
+in_force: true
+provenance: { instrumento: "TS 119 431-1 V1.3.1 (2024-12) · TS 119 431-2 '(sin confirmar)' · TS 119 432 V1.2.1 (2020-10) · CSC API v2.0.0.2 (2023) '(2.1/2.2 posteriores)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-431-1-firma-remota-tsp }
+  - { tipo: referencia, destino: etsi-119-432-firma-remota-protocolo }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
 ---
 
 # Firma remota / QES — índice

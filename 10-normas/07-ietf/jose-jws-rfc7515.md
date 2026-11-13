@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [jose, jws, firma, jwt, sd-jwt]
 capa: curado
+id: jose-jws-rfc7515
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 7515", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: jwt-rfc7519 }
+  - { tipo: referencia, destino: sd-jwt-rfc9901 }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: jwk-rfc7517 }
+  - { tipo: referencia, destino: jwa-rfc7518 }
 ---
 
 # JWS — JSON Web Signature (RFC 7515)

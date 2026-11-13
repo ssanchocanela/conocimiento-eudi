@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [identity-proofing, loip, eidas2, pid, qeaa, onboarding, trust-services, etsi, eudi]
 capa: curado
+id: etsi-119-461-identity-proofing
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 461 V2.1.1 (2025-02)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-411-1 }
+  - { tipo: referencia, destino: etsi-319-411-2 }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: etsi-119-412-6-perfil-cert-eudi }
 ---
 
 # ETSI TS 119 461 V2.1.1 — Identity proofing / componente de confianza

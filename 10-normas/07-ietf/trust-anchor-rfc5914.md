@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust-anchor, rfc5914, pki, x509, confianza, taf]
 capa: curado             # interno | curado
+id: trust-anchor-rfc5914
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 5914 (Standards Track, junio 2010)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: x509-rfc5280 }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: access-certificates-y-registros }
 ---
 
 # Trust Anchor Format (RFC 5914) — representación de anclas de confianza

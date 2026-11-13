@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts10, portabilidad, export, transaction-log, backup, migration]
 capa: curado             # interno | curado
+id: ts-10-portabilidad-exportacion
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS10)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: ts-08-reporte-wrp-a-dpa }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: openid4vp }
 ---
 
 # ARF TS10 — Portabilidad y descarga de datos (Export)

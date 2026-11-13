@@ -7,6 +7,12 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, eidas2, wallet, trust, overview]
 capa: curado             # interno | curado
+id: arf-vision-general
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF v3.0.0 (2026-07-23)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: arf-referencias-normativas }
 ---
 
 # ARF — Architecture and Reference Framework (visión general)

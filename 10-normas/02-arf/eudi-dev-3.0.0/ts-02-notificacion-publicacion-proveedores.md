@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts2, proveedores, notificacion, api, trusted-lists, etsi]
 capa: curado
+id: ts-02-notificacion-publicacion-proveedores
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS2)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: ts-05-formatos-api-registro-rp }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: eidas2-reglamento }
+  - { tipo: referencia, destino: implementing-acts-mapa }
 ---
 
 # TS2 - Specification of systems enabling the notification and subsequent publication of Provider information

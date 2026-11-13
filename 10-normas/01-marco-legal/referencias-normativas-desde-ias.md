@@ -7,6 +7,13 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [eidas2, implementing-acts, estandares, iso-18013, etsi, openid4vp, sd-jwt-vc, token-status-list, mapa-ley-tecnica]
 capa: curado             # interno | curado
+id: referencias-normativas-desde-ias
+node_type: Lista
+in_force: true
+provenance: { instrumento: "Anexos de 2024/2977, 2024/2979, 2024/2981, 2024/2982, 2025/848 (texto enmendado por 2026/1731/1730)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: implementing-acts-mapa }
+  - { tipo: referencia, destino: eidas2-reglamento }
 ---
 
 # Referencias normativas — qué estándar técnico referencia cada Implementing Act

@@ -7,6 +7,17 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [jose, jwt, cnf, pop, holder-binding]
 capa: curado
+id: cnf-rfc7800
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 7800", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: jwt-rfc7519 }
+  - { tipo: referencia, destino: jwk-rfc7517 }
+  - { tipo: referencia, destino: jwk-thumbprint-rfc7638 }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: sd-jwt-rfc9901 }
+  - { tipo: referencia, destino: jose-jwe-rfc7516 }
 ---
 
 # cnf — Confirmation / Proof-of-Possession Key (RFC 7800)

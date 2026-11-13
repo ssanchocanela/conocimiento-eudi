@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [jose, jwe, cifrado, confidencialidad]
 capa: curado
+id: jose-jwe-rfc7516
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 7516", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: jose-jws-rfc7515 }
+  - { tipo: referencia, destino: jwa-rfc7518 }
+  - { tipo: referencia, destino: jwk-rfc7517 }
+  - { tipo: referencia, destino: cnf-rfc7800 }
+  - { tipo: referencia, destino: jwt-rfc7519 }
 ---
 
 # JWE — JSON Web Encryption (RFC 7516)

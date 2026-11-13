@@ -7,6 +7,12 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [sd-jwt-vc, sd-jwt, selective-disclosure, ietf, formatos, jwt]
 capa: curado             # interno | curado
+id: sd-jwt-vc
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "draft-ietf-oauth-sd-jwt-vc-26 (base: SD-JWT = RFC 9901)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
 ---
 
 # SD-JWT VC (IETF) — credencial verificable basada en SD-JWT

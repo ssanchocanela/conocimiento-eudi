@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [jose, jwk, thumbprint, identificador-clave]
 capa: curado
+id: jwk-thumbprint-rfc7638
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 7638", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: jwk-rfc7517 }
+  - { tipo: referencia, destino: cnf-rfc7800 }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: sd-jwt-rfc9901 }
 ---
 
 # JWK Thumbprint (RFC 7638)

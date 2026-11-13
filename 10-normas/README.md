@@ -4,6 +4,10 @@ estado: revisado
 actualizado: 2026-11-12
 tags: [normas, estandares, fuentes]
 capa: curado
+id: README
+node_type: Lista
+in_force: true
+provenance: { instrumento: "(ver ficha)", fecha_consulta: 2026-11-13 }
 ---
 
 # 10 · Corpus de normas EUDI

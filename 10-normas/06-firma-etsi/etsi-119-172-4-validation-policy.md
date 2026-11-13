@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, validacion, signature-policy, applicability-rules, qes, qeseal, trusted-lists, oid, etsi, 119172-4]
 capa: curado
+id: etsi-119-172-4-validation-policy
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 172-4 V1.2.1 (2026-02)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-172-1-signature-policies }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: firma-remota-qes }
 ---
 
 # ETSI TS 119 172-4 — Reglas de aplicabilidad (política de validación) de QES/QeSeal con trusted lists

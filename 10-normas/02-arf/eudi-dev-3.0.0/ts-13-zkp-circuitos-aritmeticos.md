@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts13, zkp, zksnark, circuitos, privacidad, mdoc, sd-jwt]
 capa: curado             # interno | curado
+id: ts-13-zkp-circuitos-aritmeticos
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS13)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: dcql }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: cbor-cose-base }
 ---
 
 # ARF TS13 — ZKP basados en circuitos aritméticos

@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [sd-jwt, divulgacion-selectiva, holder-binding, credenciales]
 capa: curado
+id: sd-jwt-rfc9901
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 9901", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: jwt-rfc7519 }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: jose-jws-rfc7515 }
+  - { tipo: referencia, destino: cnf-rfc7800 }
+  - { tipo: referencia, destino: jwk-thumbprint-rfc7638 }
 ---
 
 # SD-JWT — Selective Disclosure for JWTs (RFC 9901)

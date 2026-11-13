@@ -7,6 +7,13 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [eidas2, implementing-acts, marco-legal, mapa, certificacion, trust, registro-rp, protocolos]
 capa: curado             # interno | curado
+id: implementing-acts-mapa
+node_type: Lista
+in_force: true
+provenance: { instrumento: "1er paquete 2024/2977–2982; paquete 2025 (846–849, 1569...); enmiendas 2026/1730–1731, 2026/1735", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: eidas2-reglamento }
+  - { tipo: referencia, destino: referencias-normativas-desde-ias }
 ---
 
 # Implementing/Delegated Acts de eIDAS 2 — mapa

@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [pkce, oauth, code-exchange, s256, code-interception, ietf]
 capa: curado             # interno | curado
+id: pkce-rfc7636
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 7636 (sept 2015, Proposed Standard)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: haip }
+  - { tipo: referencia, destino: par-rfc9126 }
+  - { tipo: referencia, destino: dpop-rfc9449 }
+  - { tipo: referencia, destino: oauth2-familia }
 ---
 
 # PKCE (RFC 7636) — Proof Key for Code Exchange

@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [cbor, rfc8949, formatos, mdoc, serializacion, deterministic-encoding]
 capa: curado             # interno | curado
+id: cbor-rfc8949
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 8949 (STD 94, diciembre 2020; obsoleta RFC 7049)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: cbor-cose-base }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: cose-rfc9052-9053 }
+  - { tipo: referencia, destino: cwt-rfc8392 }
+  - { tipo: referencia, destino: sd-jwt-vc }
 ---
 
 # CBOR (RFC 8949) — codificación binaria base de mdoc

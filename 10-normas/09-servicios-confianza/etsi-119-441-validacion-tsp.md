@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, tsp, etsi, 119441, validacion, firma, svs, svsp, eidas, servicios-confianza]
 capa: curado
+id: etsi-119-441-validacion-tsp
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 441 v1.2.1 (2023-10)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-401 }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: etsi-119-172-4-validation-policy }
+  - { tipo: referencia, destino: etsi-119-511-conservacion }
 ---
 
 # ETSI TS 119 441 — Requisitos de política para TSP que prestan servicios de validación de firma

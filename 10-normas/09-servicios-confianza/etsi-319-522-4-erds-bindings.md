@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [erds, qerds, as4, ebms, bdxl, smp, trusted-list, eidas, servicios-confianza, bindings]
 capa: curado
+id: etsi-319-522-4-erds-bindings
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "EN 319 522-4-1 v1.2.1 (2019-01); EN 319 522-4-2 v1.1.1 (2018-09); EN 319 522-4-3 v1.1.1 (2018-09)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-522-erds-serie }
+  - { tipo: referencia, destino: etsi-319-522-1-erds-framework }
+  - { tipo: referencia, destino: etsi-319-522-2-erds-semantica }
+  - { tipo: referencia, destino: etsi-319-522-3-erds-formatos }
 ---
 
 # ETSI EN 319 522-4 — Bindings de interoperabilidad ERDS

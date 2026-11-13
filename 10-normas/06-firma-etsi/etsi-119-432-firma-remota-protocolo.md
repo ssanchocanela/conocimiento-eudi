@@ -7,6 +7,18 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, etsi, qes, firma-remota, protocolo, csc, dss-x, ssasc, scasc, eudi]
 capa: curado
+id: etsi-119-432-firma-remota-protocolo
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 432 V1.2.1 (2020-10)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-431-1-firma-remota-tsp }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: xades-en-319-132 }
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: firma-remota-qes }
 ---
 
 # ETSI TS 119 432 — Protocolo para la creación de firma digital remota

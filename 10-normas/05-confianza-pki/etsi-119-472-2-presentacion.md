@@ -7,6 +7,18 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [presentacion, eaap, openid4vp, haip, mdoc, sd-jwt, verifier-info, etsi, 119472-2, eudi]
 capa: curado
+id: etsi-119-472-2-presentacion
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ETSI TS 119 472-2 V1.3.1 (2026-07)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-472-3-emision }
+  - { tipo: referencia, destino: openid4vp }
+  - { tipo: referencia, destino: haip }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
 ---
 
 # ETSI TS 119 472-2 — Perfiles de presentación de EAA/PID al Relying Party

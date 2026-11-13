@@ -7,6 +7,23 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, eidas2, wallet, roles, trust, openid4vci, openid4vp, mdoc, overview]
 capa: curado             # interno | curado
+id: arf-main-document
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: arf-vision-general }
+  - { tipo: referencia, destino: arf-referencias-normativas }
+  - { tipo: referencia, destino: eidas2-reglamento }
+  - { tipo: referencia, destino: implementing-acts-mapa }
+  - { tipo: referencia, destino: arf-roles-ecosistema }
+  - { tipo: referencia, destino: arf-modelo-confianza }
+  - { tipo: referencia, destino: arf-flujos-emision-presentacion }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: openid4vp }
+  - { tipo: referencia, destino: dcql }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: iso-18013-7-presentacion-online }
 ---
 
 # ARF v3.0.0 — Main Document (documento principal)

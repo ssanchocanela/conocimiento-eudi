@@ -7,6 +7,14 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts3, wua, wia, key-attestation, openid4vci, revocacion, status-list]
 capa: curado
+id: ts-03-wallet-unit-attestation
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS3)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: token-status-list }
+  - { tipo: referencia, destino: ts-01-trust-mark }
 ---
 
 # TS3 - Specification of Wallet Unit Attestations (WUA) used in issuance of PID and Attestations

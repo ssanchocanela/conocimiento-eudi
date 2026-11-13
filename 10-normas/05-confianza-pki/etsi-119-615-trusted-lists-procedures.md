@@ -7,6 +7,14 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trusted-lists, lotl, procedures, validacion, qualified, qscd, etsi, eudi]
 capa: curado
+id: etsi-119-615-trusted-lists-procedures
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 615 V1.4.1 (2026-05)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: etsi-119-602-trusted-list-datamodel }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
 ---
 
 # ETSI TS 119 615 V1.4.1 — Procedimientos de uso e interpretación de Trusted Lists

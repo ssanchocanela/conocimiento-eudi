@@ -7,6 +7,19 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, rpac, relying-party, access-certificate, etsi, 119411-8, eudi, eidas2]
 capa: curado
+id: etsi-119-411-8-rpac
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 411-8 v1.1.1 (2025-10)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-411-1 }
+  - { tipo: referencia, destino: etsi-319-411-2 }
+  - { tipo: referencia, destino: etsi-319-401 }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
 ---
 
 # ETSI TS 119 411-8 — Políticas de certificado de acceso de relying parties EUDI (WRPAC)

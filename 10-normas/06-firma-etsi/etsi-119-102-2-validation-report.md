@@ -7,6 +7,18 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, etsi, ades, validacion, validation-report, xml, svr, eudi]
 capa: curado
+id: etsi-119-102-2-validation-report
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 102-2 V1.4.1 (2023-06)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: xades-en-319-132 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: etsi-119-312-crypto-suites }
+  - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: etsi-119-152-1-cb-ades }
 ---
 
 # ETSI TS 119 102-2 — Signature Validation Report

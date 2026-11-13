@@ -7,6 +7,14 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [cwt, rfc8392, cbor, cose, claims, jwt, status-list]
 capa: curado             # interno | curado
+id: cwt-rfc8392
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 8392 (Standards Track, mayo 2018)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: cbor-rfc8949 }
+  - { tipo: referencia, destino: cose-rfc9052-9053 }
+  - { tipo: referencia, destino: token-status-list }
 ---
 
 # CWT (RFC 8392) — CBOR Web Token

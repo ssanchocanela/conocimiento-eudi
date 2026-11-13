@@ -7,6 +7,19 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [etsi, tr-119-476, seleccion-disclosure, zkp, bbs, sd-jwt, mdoc, mso, unlinkability, privacidad, eidas2, informativo]
 capa: curado
+id: etsi-tr-119-476-seleccion-disclosure-zkp
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TR 119 476 V1.2.1", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: ts-04-zkp }
+  - { tipo: referencia, destino: ts-14-zkp-firmas-multimensaje }
+  - { tipo: referencia, destino: ts-13-zkp-circuitos-aritmeticos }
+  - { tipo: referencia, destino: sd-jwt-vc }
 ---
 
 # ETSI TR 119 476 — Selective disclosure and Zero-Knowledge Proofs

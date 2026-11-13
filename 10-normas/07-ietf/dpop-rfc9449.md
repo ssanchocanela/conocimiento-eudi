@@ -7,6 +7,17 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [dpop, proof-of-possession, sender-constrained, oauth, jwt, cnf, jkt, ietf]
 capa: curado             # interno | curado
+id: dpop-rfc9449
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 9449 (sept 2023, Proposed Standard)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: haip }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: oauth2-familia }
+  - { tipo: referencia, destino: pkce-rfc7636 }
+  - { tipo: referencia, destino: par-rfc9126 }
+  - { tipo: referencia, destino: attestation-based-client-auth-draft }
 ---
 
 # DPoP (RFC 9449) — Demonstrating Proof of Possession

@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, erds, qerds, arquitectura, eventos, evidencias, 4-corner, servicios-confianza]
 capa: curado
+id: etsi-319-522-1-erds-framework
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI EN 319 522-1 V1.2.1 (2024-01)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-522-2-erds-semantica }
+  - { tipo: referencia, destino: etsi-319-522-3-erds-formatos }
+  - { tipo: referencia, destino: etsi-319-521-erds-provider }
+  - { tipo: referencia, destino: etsi-319-522-erds-serie }
+  - { tipo: referencia, destino: etsi-319-522-4-erds-bindings }
 ---
 
 # ERDS — ETSI EN 319 522-1 (marco y arquitectura)

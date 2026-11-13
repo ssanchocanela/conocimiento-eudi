@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [criptografia, eccg, enisa, hash, firma, ecdsa, rsa, pqc, curvas, eudi]
 capa: curado
+id: eccg-agreed-crypto-mechanisms-v2
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ECCG Agreed Cryptographic Mechanisms v2.0 (abril 2025)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-119-312-crypto-suites }
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: etsi-119-152-1-cb-ades }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
 ---
 
 # ECCG — Agreed Cryptographic Mechanisms v2.0

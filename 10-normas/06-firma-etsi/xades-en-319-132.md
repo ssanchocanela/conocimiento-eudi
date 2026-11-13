@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, etsi, ades, xades, xml, xmldsig, qes, eudi]
 capa: curado
+id: xades-en-319-132
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI EN 319 132-1 V1.3.1 (2024-07)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: asic-en-319-162 }
 ---
 
 # XAdES — ETSI EN 319 132-1 (XAdES, firmas XML avanzadas)

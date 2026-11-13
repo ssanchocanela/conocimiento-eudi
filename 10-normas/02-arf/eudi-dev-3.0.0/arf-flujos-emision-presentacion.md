@@ -7,6 +7,20 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, flujos, openid4vci, openid4vp, mdoc, iso18013-5, iso18013-7, haip, device-binding, presentacion, emision]
 capa: curado             # interno | curado
+id: arf-flujos-emision-presentacion
+node_type: Proceso
+in_force: true
+provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: arf-modelo-confianza }
+  - { tipo: referencia, destino: arf-roles-ecosistema }
+  - { tipo: referencia, destino: arf-main-document }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: openid4vp }
+  - { tipo: referencia, destino: dcql }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: iso-18013-7-presentacion-online }
+  - { tipo: referencia, destino: sd-jwt-vc }
 ---
 
 # ARF v3.0.0 — Flujos de emisión y presentación (Secciones 4, 5 y 6.6)

@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts12, sca, psd2, pagos, dynamic-linking, sd-jwt, openid4vp]
 capa: curado             # interno | curado
+id: ts-12-sca-pagos
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS12)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: openid4vp }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: arf-vision-general }
 ---
 
 # ARF TS12 — SCA para pagos (electronic payments)

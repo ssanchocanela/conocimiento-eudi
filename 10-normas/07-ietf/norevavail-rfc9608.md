@@ -7,6 +7,14 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [norevavail, rfc9608, x509, revocacion, short-lived, pki, rfc5280]
 capa: curado             # interno | curado
+id: norevavail-rfc9608
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "RFC 9608 (Standards Track, junio 2024; actualiza RFC 5280)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: x509-rfc5280 }
+  - { tipo: referencia, destino: token-status-list }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
 ---
 
 # NoRevAvail (RFC 9608) — certificados sin información de revocación

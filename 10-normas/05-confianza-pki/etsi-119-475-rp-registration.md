@@ -7,6 +7,17 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, relying-party, registro, wrprc, wrpac, etsi, 119475, eudi, over-asking]
 capa: curado
+id: etsi-119-475-rp-registration
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 475 V1.2.1 (2026-03)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: modelo-confianza-eudi }
+  - { tipo: referencia, destino: etsi-119-472-2-presentacion }
+  - { tipo: referencia, destino: etsi-119-472-3-emision }
+  - { tipo: referencia, destino: jades-119-182-1 }
 ---
 
 # ETSI TS 119 475 — Atributos de registro de relying parties (WRPRC)

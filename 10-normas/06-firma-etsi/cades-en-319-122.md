@@ -7,6 +7,16 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, etsi, ades, cades, cms, qes, eudi]
 capa: curado
+id: cades-en-319-122
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI EN 319 122-1 V1.3.1 (2023-06)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: xades-en-319-132 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: asic-en-319-162 }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
 ---
 
 # CAdES — ETSI EN 319 122-1 (CAdES, firmas CMS avanzadas)

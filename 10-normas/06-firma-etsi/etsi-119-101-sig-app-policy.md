@@ -7,6 +7,20 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [firma, sca, sva, saa, politica-firma, seguridad, saps, etsi, 119101]
 capa: curado
+id: etsi-119-101-sig-app-policy
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI TS 119 101 V1.1.1 (2016-03)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: referencia, destino: cades-en-319-122 }
+  - { tipo: referencia, destino: pades-en-319-142 }
+  - { tipo: referencia, destino: xades-en-319-132 }
+  - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: referencia, destino: asic-en-319-162 }
+  - { tipo: referencia, destino: etsi-119-172-1-signature-policies }
+  - { tipo: referencia, destino: etsi-119-431-1-firma-remota-tsp }
+  - { tipo: referencia, destino: firma-remota-qes }
 ---
 
 # ETSI TS 119 101 — Requisitos de política y seguridad para aplicaciones de firma

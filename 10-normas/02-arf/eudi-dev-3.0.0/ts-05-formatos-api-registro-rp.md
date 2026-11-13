@@ -7,6 +7,20 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [arf, ts5, relying-party, registro, api, openapi, openid4vp, etsi]
 capa: curado
+id: ts-05-formatos-api-registro-rp
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ARF 3.0.0 (TS5)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: ts-06-conjunto-comun-info-rp }
+  - { tipo: referencia, destino: ts-07-interfaz-borrado-datos }
+  - { tipo: referencia, destino: etsi-119-475-rp-registration }
+  - { tipo: referencia, destino: openid4vp }
+  - { tipo: referencia, destino: access-certificates-y-registros }
+  - { tipo: referencia, destino: perfiles-certificado-etsi }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
 ---
 
 # TS5 - Specification of common formats and API for Relying Party Registration information

@@ -7,6 +7,15 @@ actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [trust, tsp, etsi, 319421, timestamp, tsa, tsu, utc, eidas, servicios-confianza]
 capa: curado
+id: etsi-319-421-timestamp-tsp
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "ETSI EN 319 421 v1.3.1 (2025-07)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: etsi-319-422-timestamp-protocolo }
+  - { tipo: referencia, destino: etsi-319-401 }
+  - { tipo: referencia, destino: etsi-119-511-conservacion }
+  - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
 ---
 
 # ETSI EN 319 421 — Requisitos de política y seguridad para TSP que emiten sellos de tiempo
