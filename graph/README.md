@@ -1,0 +1,32 @@
+# Grafo de conocimiento (artefacto generado)
+
+El grafo RDF se **genera desde el front-matter** de `10-normas/` (fuente de verdad). No se edita a
+mano. Ver decisiones: [`../20-decisiones/adr-001-ontologia-grafo-conocimiento.md`](../20-decisiones/adr-001-ontologia-grafo-conocimiento.md)
+y [`../20-decisiones/adr-002-emision-grafo-rdf.md`](../20-decisiones/adr-002-emision-grafo-rdf.md).
+
+`eudi-kg.ttl` está **gitignored** (es un build). Para regenerarlo y consultarlo:
+
+```bash
+pip install pyyaml rdflib          # una vez (idealmente en un venv)
+python3 _tooling/validate_graph.py # consistencia: aristas + vocabulario + YAML
+python3 _tooling/emit_graph.py     # -> graph/eudi-kg.ttl
+python3 _tooling/query_graph.py    # consultas SPARQL de demostración
+```
+
+## Estado actual (2026-11-13)
+- ~121 nodos, 551 aristas, 3 requisitos, ~1035 tripletas.
+- Tipos de nodo: Estandar 68 · Perfil 23 · InstrumentoLegal 11 · Concepto 9 · Lista 8 · Proceso 1.
+- Pendiente: refinar las aristas `o:referencia` (generadas en masa desde wikilinks) a tipos
+  específicos (`mandata`/`perfila`/`usa`/…).
+
+## Ejemplo: "¿es pre-auth-only conforme?" en SPARQL
+```sparql
+PREFIX o: <https://w3id.org/eudi-kg/onto#>
+PREFIX kg: <https://w3id.org/eudi-kg/node/>
+SELECT ?req ?enVigor ?anuladoPor WHERE {
+  kg:etsi-119-472-3-emision o:tieneRequisito ?req .
+  ?req o:enVigor ?enVigor .
+  OPTIONAL { ?req o:anulado-por ?anuladoPor }
+}
+# gen-req-4.1-04 -> true ; gen-req-4.1-05 -> false (anulado-por kg:reg-2026-1731)
+```
