@@ -1,7 +1,7 @@
 ---
 tema: CWT (RFC 8392) — CBOR Web Token
 estado: revisado          # borrador | revisado | curado
-fuente: norma: RFC 8392 (IETF)
+fuente: "norma: RFC 8392 (IETF)"
 version_norma: RFC 8392 (Standards Track, mayo 2018)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

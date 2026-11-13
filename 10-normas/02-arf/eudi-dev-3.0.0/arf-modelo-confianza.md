@@ -1,7 +1,7 @@
 ---
 tema: ARF v3.0.0 — Modelo de confianza (Sección 6)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Main Document §6 (eudi.dev/3.0.0)
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Main Document §6 (eudi.dev/3.0.0)"
 version_norma: ARF 3.0.0
 actualizado: 2026-11-12
 responsable: "(por asignar)"

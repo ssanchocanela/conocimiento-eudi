@@ -1,7 +1,7 @@
 ---
 tema: ARF — Architecture and Reference Framework (visión general)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF (repo oficial eu-digital-identity-wallet)
+fuente: "norma: EUDI Wallet ARF (repo oficial eu-digital-identity-wallet)"
 version_norma: ARF v3.0.0 (2026-07-23)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

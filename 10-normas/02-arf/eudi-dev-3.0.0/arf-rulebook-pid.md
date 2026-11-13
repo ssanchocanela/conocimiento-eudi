@@ -1,7 +1,7 @@
 ---
 tema: ARF Annex 3.01 — PID Rulebook (reglas del Person Identification Data)
 estado: borrador
-fuente: norma: ARF v3.0.0 Annex 3.01 (PID Rulebook v1.7, 2026-07-17)
+fuente: "norma: ARF v3.0.0 Annex 3.01 (PID Rulebook v1.7, 2026-07-17)"
 version_norma: ARF 3.0.0
 actualizado: 2026-11-12
 responsable: (por asignar)

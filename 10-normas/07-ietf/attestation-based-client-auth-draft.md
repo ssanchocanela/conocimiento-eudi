@@ -1,7 +1,7 @@
 ---
 tema: Attestation-Based Client Auth (draft IETF) — Wallet Attestation
 estado: revisado          # borrador | revisado | curado
-fuente: norma: draft-ietf-oauth-attestation-based-client-auth (IETF OAuth WG)
+fuente: "norma: draft-ietf-oauth-attestation-based-client-auth (IETF OAuth WG)"
 version_norma: draft-ietf-oauth-attestation-based-client-auth-12 (expira 16 abr 2027; Standards Track)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

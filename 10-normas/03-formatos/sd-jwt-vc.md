@@ -1,8 +1,8 @@
 ---
 tema: SD-JWT VC (IETF) — credencial verificable basada en SD-JWT
 estado: borrador          # borrador | revisado | curado
-fuente: norma: draft-ietf-oauth-sd-jwt-vc-26 + RFC 9901
-version_norma: draft-ietf-oauth-sd-jwt-vc-26 (base: SD-JWT = RFC 9901)
+fuente: "norma: draft-ietf-oauth-sd-jwt-vc-26 + RFC 9901"
+version_norma: "draft-ietf-oauth-sd-jwt-vc-26 (base: SD-JWT = RFC 9901)"
 actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [sd-jwt-vc, sd-jwt, selective-disclosure, ietf, formatos, jwt]

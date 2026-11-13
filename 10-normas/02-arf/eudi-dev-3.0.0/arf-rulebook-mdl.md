@@ -1,7 +1,7 @@
 ---
 tema: ARF Annex 3.02 — mDL Rulebook (reglas del mobile Driving Licence)
 estado: borrador
-fuente: norma: ARF v3.0.0 Annex 3.02 (mDL Rulebook, working draft)
+fuente: "norma: ARF v3.0.0 Annex 3.02 (mDL Rulebook, working draft)"
 version_norma: ARF 3.0.0
 actualizado: 2026-11-12
 responsable: (por asignar)

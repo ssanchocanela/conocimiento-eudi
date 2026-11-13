@@ -1,7 +1,7 @@
 ---
 tema: CBOR (RFC 8949) — codificación binaria base de mdoc
 estado: revisado          # borrador | revisado | curado
-fuente: norma: RFC 8949 (IETF, STD 94)
+fuente: "norma: RFC 8949 (IETF, STD 94)"
 version_norma: RFC 8949 (STD 94, diciembre 2020; obsoleta RFC 7049)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

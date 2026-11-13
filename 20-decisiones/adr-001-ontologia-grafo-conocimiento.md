@@ -126,9 +126,10 @@ requisitos:
 ## Hoja de ruta (contexto; cada fase = ADR propio)
 - **Fase 0 (este ADR)**: tipar front-matter. Piloto en `04-protocolos/` + tracker.
 - **Fase 1**: script front-matter → grafo (RDF Turtle o carga Neo4j); elegir store.
-  Prerrequisito detectado en el piloto: **49 fichas** tienen `fuente: norma: …` (dos puntos sin
-  comillas) que rompe el parseo YAML estricto; hay que entrecomillar ese valor en todo el corpus
-  antes de emitir. En el piloto ya está corregido.
+  Prerrequisito **ya resuelto** (2026-11-13): se entrecomillaron los valores con dos puntos sin
+  comillas en todo el corpus — `fuente: norma: …` (50 fichas) y `tema:`/`version_norma:` con colon
+  embebido (6 fichas). Todo el front-matter del repo parsea como YAML (**133 válido, 0 inválido**);
+  verificable con `_tooling/validate_graph.py`.
 - **Fase 2**: GraphRAG — recuperación híbrida (vectorial + travesía) para el agente.
 - **Fase 3**: motor de conformidad (SHACL/queries): `Despliegue` vs `Requisito`.
 

@@ -1,7 +1,7 @@
 ---
 tema: JWK Thumbprint (RFC 7638)
 estado: revisado
-fuente: norma: RFC 7638
+fuente: "norma: RFC 7638"
 version_norma: RFC 7638
 actualizado: 2026-11-12
 responsable: "(por asignar)"

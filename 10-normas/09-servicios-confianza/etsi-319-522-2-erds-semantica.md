@@ -1,5 +1,5 @@
 ---
-tema: ERDS — ETSI EN 319 522-2 (contenido semántico: metadatos, evidencia, identidad, CSI)
+tema: "ERDS — ETSI EN 319 522-2 (contenido semántico: metadatos, evidencia, identidad, CSI)"
 estado: revisado
 fuente: norma
 version_norma: ETSI EN 319 522-2 V1.2.1 (2024-01)  # Part 2: Semantic contents

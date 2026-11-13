@@ -1,5 +1,5 @@
 ---
-tema: ETSI TS 119 472-1 — Perfiles de Atestación Electrónica de Atributos, Parte 1: requisitos generales
+tema: "ETSI TS 119 472-1 — Perfiles de Atestación Electrónica de Atributos, Parte 1: requisitos generales"
 estado: revisado
 fuente: norma
 version_norma: ETSI TS 119 472-1 V1.2.1 (2026-02)

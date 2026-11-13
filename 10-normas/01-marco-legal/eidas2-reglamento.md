@@ -1,7 +1,7 @@
 ---
 tema: Reglamento (UE) 2024/1183 (eIDAS 2) — marco base de la EUDI Wallet
 estado: borrador          # borrador | revisado | curado
-fuente: norma: Reglamento (UE) 2024/1183
+fuente: "norma: Reglamento (UE) 2024/1183"
 version_norma: Reglamento (UE) 2024/1183, de 11 de abril de 2024 (DOUE 30-04-2024, serie L)
 actualizado: 2026-11-12
 responsable: (por asignar)

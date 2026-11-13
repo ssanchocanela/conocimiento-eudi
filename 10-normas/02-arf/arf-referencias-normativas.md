@@ -1,7 +1,7 @@
 ---
 tema: ARF — Estándares técnicos referenciados como normativos
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Technical Specifications (eudi.dev)
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Technical Specifications (eudi.dev)"
 version_norma: ARF v3.0.0 (2026-07-23)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

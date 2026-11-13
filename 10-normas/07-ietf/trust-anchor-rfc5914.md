@@ -1,7 +1,7 @@
 ---
 tema: Trust Anchor Format (RFC 5914) — representación de anclas de confianza
 estado: revisado          # borrador | revisado | curado
-fuente: norma: RFC 5914 (IETF)
+fuente: "norma: RFC 5914 (IETF)"
 version_norma: RFC 5914 (Standards Track, junio 2010)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

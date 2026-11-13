@@ -1,7 +1,7 @@
 ---
 tema: ARF TS8 — Interfaz común para reportar Relying Parties a las Autoridades de Protección de Datos
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Technical Specification 8
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Technical Specification 8"
 version_norma: ARF 3.0.0 (TS8)   # doc TS8 v1.0, 2026-08-12
 actualizado: 2026-11-12
 responsable: "(por asignar)"

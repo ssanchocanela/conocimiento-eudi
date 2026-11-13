@@ -1,7 +1,7 @@
 ---
 tema: Bases CBOR (RFC 8949) y COSE (RFC 9052/9053) para mdoc
 estado: borrador          # borrador | revisado | curado
-fuente: norma: RFC 8949 + RFC 9052/9053 (+ RFC 9360)
+fuente: "norma: RFC 8949 + RFC 9052/9053 (+ RFC 9360)"
 version_norma: RFC 8949 (CBOR, STD 94); RFC 9052 (COSE estructuras, STD 96) + RFC 9053 (COSE algoritmos); RFC 9360 (certificados X.509 en COSE)
 actualizado: 2026-11-12
 responsable: (por asignar)

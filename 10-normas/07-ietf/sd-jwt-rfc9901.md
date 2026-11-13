@@ -1,7 +1,7 @@
 ---
 tema: SD-JWT — Selective Disclosure JWT (RFC 9901)
 estado: revisado
-fuente: norma: RFC 9901
+fuente: "norma: RFC 9901"
 version_norma: RFC 9901
 actualizado: 2026-11-12
 responsable: "(por asignar)"

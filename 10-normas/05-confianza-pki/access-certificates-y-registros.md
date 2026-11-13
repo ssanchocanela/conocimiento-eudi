@@ -1,7 +1,7 @@
 ---
 tema: Certificados de acceso (WRPAC) y de registro (WRPRC) + registros nacionales
 estado: borrador          # borrador | revisado | curado
-fuente: norma: CIR (UE) 2025/848 + ETSI TS 119 411-8 / TS 119 475
+fuente: "norma: CIR (UE) 2025/848 + ETSI TS 119 411-8 / TS 119 475"
 version_norma: CIR (UE) 2025/848; ETSI TS 119 411-8 v1.1.1 (2025-10); TS 119 475 v1.x
 actualizado: 2026-11-12
 responsable: "(por asignar)"

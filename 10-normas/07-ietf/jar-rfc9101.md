@@ -1,7 +1,7 @@
 ---
 tema: JAR (RFC 9101) — JWT-Secured Authorization Request
 estado: revisado          # borrador | revisado | curado
-fuente: norma: RFC 9101 (IETF OAuth WG)
+fuente: "norma: RFC 9101 (IETF OAuth WG)"
 version_norma: RFC 9101 (ago 2021, Proposed Standard)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

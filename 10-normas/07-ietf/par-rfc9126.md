@@ -1,7 +1,7 @@
 ---
 tema: PAR (RFC 9126) — Pushed Authorization Requests
 estado: revisado          # borrador | revisado | curado
-fuente: norma: RFC 9126 (IETF OAuth WG)
+fuente: "norma: RFC 9126 (IETF OAuth WG)"
 version_norma: RFC 9126 (sept 2021, Proposed Standard)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

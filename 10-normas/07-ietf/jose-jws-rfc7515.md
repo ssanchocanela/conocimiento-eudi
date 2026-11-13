@@ -1,7 +1,7 @@
 ---
 tema: JWS — JSON Web Signature (RFC 7515)
 estado: revisado
-fuente: norma: RFC 7515
+fuente: "norma: RFC 7515"
 version_norma: RFC 7515
 actualizado: 2026-11-12
 responsable: "(por asignar)"

@@ -1,7 +1,7 @@
 ---
 tema: ARF TS11 — Interfaces y formatos para el catálogo de atributos y el catálogo de atestaciones
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Technical Specification 11
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Technical Specification 11"
 version_norma: ARF 3.0.0 (TS11)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

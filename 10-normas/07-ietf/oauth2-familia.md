@@ -1,7 +1,7 @@
 ---
 tema: Familia OAuth 2.0 (IETF) — base de los protocolos EUDI
 estado: revisado          # borrador | revisado | curado
-fuente: norma: RFCs IETF OAuth WG (6749/6750/7009/7521/7523/7662/8414/8693)
+fuente: "norma: RFCs IETF OAuth WG (6749/6750/7009/7521/7523/7662/8414/8693)"
 version_norma: RFC 6749, 6750, 7009, 7521, 7523, 7662, 8414, 8693
 actualizado: 2026-11-12
 responsable: "(por asignar)"

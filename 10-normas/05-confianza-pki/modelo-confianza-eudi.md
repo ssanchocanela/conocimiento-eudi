@@ -1,7 +1,7 @@
 ---
 tema: Modelo de confianza EUDI (trust anchors, trusted lists, registros)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: eIDAS 2 (Reg. UE 910/2014 mod. 2024/1183) + Implementing Acts + ETSI
+fuente: "norma: eIDAS 2 (Reg. UE 910/2014 mod. 2024/1183) + Implementing Acts + ETSI"
 version_norma: CIR (UE) 2025/848; ETSI TS 119 612 v2.4.1; TS 119 411-8 v1.1.1
 actualizado: 2026-11-12
 responsable: "(por asignar)"

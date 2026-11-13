@@ -1,7 +1,7 @@
 ---
 tema: ARF Annex 5 — Design / Implementation Guides (5.01 y 5.02)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Annex 5
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Annex 5"
 version_norma: ARF 3.0.0 (Annex 5)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

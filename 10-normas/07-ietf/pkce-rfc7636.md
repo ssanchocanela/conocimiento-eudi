@@ -1,7 +1,7 @@
 ---
 tema: PKCE (RFC 7636) — Proof Key for Code Exchange
 estado: revisado          # borrador | revisado | curado
-fuente: norma: RFC 7636 (IETF OAuth WG)
+fuente: "norma: RFC 7636 (IETF OAuth WG)"
 version_norma: RFC 7636 (sept 2015, Proposed Standard)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

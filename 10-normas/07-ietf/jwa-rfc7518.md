@@ -1,7 +1,7 @@
 ---
 tema: JWA — JSON Web Algorithms (RFC 7518)
 estado: revisado
-fuente: norma: RFC 7518
+fuente: "norma: RFC 7518"
 version_norma: RFC 7518
 actualizado: 2026-11-12
 responsable: "(por asignar)"

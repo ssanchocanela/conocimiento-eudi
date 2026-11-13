@@ -1,7 +1,7 @@
 ---
 tema: Implementing/Delegated Acts de eIDAS 2 — mapa (qué acto aplica a qué)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: Implementing Regulations bajo Reglamento (UE) nº 910/2014 (mod. 2024/1183)
+fuente: "norma: Implementing Regulations bajo Reglamento (UE) nº 910/2014 (mod. 2024/1183)"
 version_norma: 1er paquete 2024/2977–2982; paquete 2025 (846–849, 1569...); enmiendas 2026/1730–1731, 2026/1735
 actualizado: 2026-11-12
 responsable: (por asignar)

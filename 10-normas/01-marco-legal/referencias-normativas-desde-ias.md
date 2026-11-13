@@ -1,7 +1,7 @@
 ---
 tema: Referencias normativas — qué estándar técnico referencia cada Implementing Act
 estado: borrador          # borrador | revisado | curado
-fuente: norma: anexos de los Implementing Regulations de eIDAS 2
+fuente: "norma: anexos de los Implementing Regulations de eIDAS 2"
 version_norma: Anexos de 2024/2977, 2024/2979, 2024/2981, 2024/2982, 2025/848 (texto enmendado por 2026/1731/1730)
 actualizado: 2026-11-12
 responsable: (por asignar)

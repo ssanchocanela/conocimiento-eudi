@@ -1,7 +1,7 @@
 ---
 tema: JWT — JSON Web Token (RFC 7519)
 estado: revisado
-fuente: norma: RFC 7519
+fuente: "norma: RFC 7519"
 version_norma: RFC 7519
 actualizado: 2026-11-12
 responsable: "(por asignar)"

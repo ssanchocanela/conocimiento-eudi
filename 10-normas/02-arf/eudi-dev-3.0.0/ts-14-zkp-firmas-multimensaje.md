@@ -1,7 +1,7 @@
 ---
 tema: ARF TS14 — Zero-Knowledge Proofs basados en multi-message signatures (BBS)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Technical Specification 14
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Technical Specification 14"
 version_norma: ARF 3.0.0 (TS14)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

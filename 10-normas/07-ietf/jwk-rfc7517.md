@@ -1,7 +1,7 @@
 ---
 tema: JWK — JSON Web Key (RFC 7517)
 estado: revisado
-fuente: norma: RFC 7517
+fuente: "norma: RFC 7517"
 version_norma: RFC 7517
 actualizado: 2026-11-12
 responsable: "(por asignar)"

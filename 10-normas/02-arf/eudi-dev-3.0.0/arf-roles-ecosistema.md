@@ -1,7 +1,7 @@
 ---
 tema: ARF v3.0.0 — Roles del ecosistema EUDI Wallet (Sección 3)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Main Document §3 (eudi.dev/3.0.0)
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Main Document §3 (eudi.dev/3.0.0)"
 version_norma: ARF 3.0.0
 actualizado: 2026-11-12
 responsable: "(por asignar)"

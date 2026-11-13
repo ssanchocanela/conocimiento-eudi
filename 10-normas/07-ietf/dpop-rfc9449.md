@@ -1,7 +1,7 @@
 ---
 tema: DPoP (RFC 9449) — Demonstrating Proof of Possession
 estado: revisado          # borrador | revisado | curado
-fuente: norma: RFC 9449 (IETF OAuth WG)
+fuente: "norma: RFC 9449 (IETF OAuth WG)"
 version_norma: RFC 9449 (sept 2023, Proposed Standard)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

@@ -1,7 +1,7 @@
 ---
 tema: ISO/IEC 18013-5 — mdoc / mDL (mso_mdoc)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: ISO/IEC 18013-5:2021
+fuente: "norma: ISO/IEC 18013-5:2021"
 version_norma: ISO/IEC 18013-5:2021
 actualizado: 2026-11-12
 responsable: (por asignar)

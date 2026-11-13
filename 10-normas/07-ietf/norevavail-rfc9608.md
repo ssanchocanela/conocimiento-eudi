@@ -1,7 +1,7 @@
 ---
 tema: NoRevAvail (RFC 9608) — certificados sin información de revocación
 estado: revisado          # borrador | revisado | curado
-fuente: norma: RFC 9608 (IETF)
+fuente: "norma: RFC 9608 (IETF)"
 version_norma: RFC 9608 (Standards Track, junio 2024; actualiza RFC 5280)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

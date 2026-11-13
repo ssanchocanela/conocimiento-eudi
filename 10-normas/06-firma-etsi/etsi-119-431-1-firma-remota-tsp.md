@@ -1,7 +1,7 @@
 ---
 tema: ETSI TS 119 431-1 — Requisitos del TSP que opera un QSCD/SCDev remoto (lado servidor)
 estado: revisado
-fuente: norma: ETSI TS 119 431-1
+fuente: "norma: ETSI TS 119 431-1"
 version_norma: ETSI TS 119 431-1 V1.3.1 (2024-12)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

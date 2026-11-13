@@ -1,7 +1,7 @@
 ---
 tema: cnf — Proof-of-Possession Key Semantics (RFC 7800)
 estado: revisado
-fuente: norma: RFC 7800
+fuente: "norma: RFC 7800"
 version_norma: RFC 7800
 actualizado: 2026-11-12
 responsable: "(por asignar)"

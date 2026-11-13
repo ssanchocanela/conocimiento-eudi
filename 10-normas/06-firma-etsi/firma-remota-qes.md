@@ -1,7 +1,7 @@
 ---
 tema: Firma remota / QES — índice (ETSI TS 119 431-1/-2, TS 119 432 y CSC API)
 estado: revisado
-fuente: norma: ETSI TS 119 431-1 / -2, TS 119 432 + CSC API
+fuente: "norma: ETSI TS 119 431-1 / -2, TS 119 432 + CSC API"
 version_norma: TS 119 431-1 V1.3.1 (2024-12) · TS 119 431-2 "(sin confirmar)" · TS 119 432 V1.2.1 (2020-10) · CSC API v2.0.0.2 (2023) "(2.1/2.2 posteriores)"
 actualizado: 2026-11-12
 responsable: "(por asignar)"

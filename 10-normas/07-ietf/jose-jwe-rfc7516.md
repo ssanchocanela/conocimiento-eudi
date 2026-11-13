@@ -1,7 +1,7 @@
 ---
 tema: JWE — JSON Web Encryption (RFC 7516)
 estado: revisado
-fuente: norma: RFC 7516
+fuente: "norma: RFC 7516"
 version_norma: RFC 7516
 actualizado: 2026-11-12
 responsable: "(por asignar)"

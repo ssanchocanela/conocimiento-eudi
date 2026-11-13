@@ -1,5 +1,5 @@
 ---
-tema: ETSI TS 119 172-1 — Políticas de firma: bloques de construcción y tabla de contenidos
+tema: "ETSI TS 119 172-1 — Políticas de firma: bloques de construcción y tabla de contenidos"
 estado: revisado
 fuente: norma
 version_norma: ETSI TS 119 172-1 V1.1.1 (2015-07)

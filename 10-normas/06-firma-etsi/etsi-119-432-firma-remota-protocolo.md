@@ -1,7 +1,7 @@
 ---
 tema: ETSI TS 119 432 — Protocolo para la creación de firma digital remota
 estado: revisado
-fuente: norma: ETSI TS 119 432
+fuente: "norma: ETSI TS 119 432"
 version_norma: ETSI TS 119 432 V1.2.1 (2020-10)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

@@ -1,7 +1,7 @@
 ---
 tema: ARF TS12 — Strong Customer Authentication (SCA) para pagos con la Wallet
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Technical Specification 12
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Technical Specification 12"
 version_norma: ARF 3.0.0 (TS12)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

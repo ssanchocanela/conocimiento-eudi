@@ -1,7 +1,7 @@
 ---
 tema: ARF TS9 — Interacciones Wallet a Wallet (W2W)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Technical Specification 9
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Technical Specification 9"
 version_norma: ARF 3.0.0 (TS9)   # doc TS9 v1.1, 2026-05-28
 actualizado: 2026-11-12
 responsable: "(por asignar)"

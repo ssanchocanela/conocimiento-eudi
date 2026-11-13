@@ -1,7 +1,7 @@
 ---
 tema: <título corto del tema>
 estado: borrador          # borrador | revisado | curado
-fuente: <compañero: nombre | norma: ref | mixto>
+fuente: "<compañero: nombre | norma: ref | mixto>"
 version_norma: <si aplica, p.ej. ARF 1.4 / ISO 18013-5:2021>
 actualizado: 2026-11-12
 responsable: <quién mantiene esta ficha>

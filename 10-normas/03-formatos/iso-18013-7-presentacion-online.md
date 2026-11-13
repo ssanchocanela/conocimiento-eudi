@@ -1,7 +1,7 @@
 ---
 tema: ISO/IEC TS 18013-7 — presentación online de mdoc
 estado: borrador          # borrador | revisado | curado
-fuente: norma: ISO/IEC TS 18013-7:2025
+fuente: "norma: ISO/IEC TS 18013-7:2025"
 version_norma: ISO/IEC TS 18013-7:2025 (2ª ed.; cancela y sustituye a 2024)
 actualizado: 2026-11-12
 responsable: (por asignar)

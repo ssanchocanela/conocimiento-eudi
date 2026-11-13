@@ -1,5 +1,5 @@
 ---
-tema: ERDS — ETSI EN 319 522-3 (formatos: XML/AS4, evidencia, identidad SAML, CSI/SMP)
+tema: "ERDS — ETSI EN 319 522-3 (formatos: XML/AS4, evidencia, identidad SAML, CSI/SMP)"
 estado: revisado
 fuente: norma
 version_norma: ETSI EN 319 522-3 V1.2.1 (2024-01)  # Part 3: Formats

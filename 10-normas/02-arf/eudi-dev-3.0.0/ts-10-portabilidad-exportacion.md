@@ -1,7 +1,7 @@
 ---
 tema: ARF TS10 — Portabilidad y descarga de datos (Export)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Technical Specification 10
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Technical Specification 10"
 version_norma: ARF 3.0.0 (TS10)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

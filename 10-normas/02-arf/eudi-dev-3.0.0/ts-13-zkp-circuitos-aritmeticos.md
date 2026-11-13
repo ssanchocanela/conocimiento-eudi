@@ -1,7 +1,7 @@
 ---
 tema: ARF TS13 — Zero-Knowledge Proofs basados en circuitos aritméticos (zkSNARKs)
 estado: borrador          # borrador | revisado | curado
-fuente: norma: EUDI Wallet ARF v3.0.0 — Technical Specification 13
+fuente: "norma: EUDI Wallet ARF v3.0.0 — Technical Specification 13"
 version_norma: ARF 3.0.0 (TS13)
 actualizado: 2026-11-12
 responsable: "(por asignar)"

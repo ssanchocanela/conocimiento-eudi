@@ -1,7 +1,7 @@
 ---
 tema: Permiso de conducción móvil (mDL) — Directiva (UE) 2025/2205 y CIR (UE) 2026/2266
 estado: borrador          # borrador | revisado | curado
-fuente: norma: Directiva (UE) 2025/2205 + Reglamento de Ejecución (UE) 2026/2266
+fuente: "norma: Directiva (UE) 2025/2205 + Reglamento de Ejecución (UE) 2026/2266"
 version_norma: Dir. (UE) 2025/2205 de 22-10-2025 (DOUE L 05-11-2025); CIR (UE) 2026/2266 de 13-10-2026 (DOUE L 14-10-2026)
 actualizado: 2026-11-12
 responsable: (por asignar)
