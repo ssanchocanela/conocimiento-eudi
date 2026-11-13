@@ -1,12 +1,22 @@
 ---
 tema: OpenID4VCI — OpenID for Verifiable Credential Issuance
 estado: borrador          # borrador | revisado | curado
-fuente: norma: OpenID for Verifiable Credential Issuance 1.0 (OIDF DCP WG)
+fuente: "norma: OpenID for Verifiable Credential Issuance 1.0 (OIDF DCP WG)"
 version_norma: OpenID4VCI 1.0 Final (16 sep 2025)
 actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [openid4vci, emision, oauth2, credential-offer, pre-authorized-code, par]
 capa: curado             # interno | curado
+id: openid4vci
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "OpenID4VCI", version: "1.0 Final (2025-09-16)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: perfilado-por, destino: haip }
+  - { tipo: perfilado-por, destino: etsi-119-472-3-emision }
+  - { tipo: usa, destino: siopv2-y-client-auth }
+  - { tipo: usa, destino: token-status-list }
+  - { tipo: referencia, destino: openid4vp }
 ---
 
 # OpenID4VCI — OpenID for Verifiable Credential Issuance

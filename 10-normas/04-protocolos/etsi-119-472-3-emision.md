@@ -7,6 +7,21 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [etsi, 119-472-3, emision, openid4vci, haip, grants, pid, eaa, verificado-fuente]
 capa: curado
+id: etsi-119-472-3-emision
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "ETSI TS 119 472-3", version: "V1.1.1 (2026-03)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: perfila, destino: openid4vci }
+  - { tipo: mandatado-por, destino: reg-2026-1731 }
+  - { tipo: mandatado-por, destino: reg-2024-2982 }
+  - { tipo: usa, destino: sd-jwt-vc }
+  - { tipo: usa, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: referencia, destino: haip }
+requisitos:
+  - { id: gen-req-4.1-03, en_vigor: true,  enunciado: "la wallet soporta ambos grants (authz y pre-auth)" }
+  - { id: gen-req-4.1-04, en_vigor: true,  enunciado: "el provider soporta al menos un grant" }
+  - { id: gen-req-4.1-05, en_vigor: false, anulado_por: reg-2026-1731, enunciado: "descartaba pre-auth para emision presencial / LoA alto" }
 ---
 
 # ETSI TS 119 472-3 — perfil de emisión de PID/EAA a la EUDI Wallet

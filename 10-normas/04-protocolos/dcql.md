@@ -1,12 +1,18 @@
 ---
 tema: DCQL — Digital Credentials Query Language
 estado: borrador          # borrador | revisado | curado
-fuente: norma: OpenID4VP 1.0 Final §6 (OIDF DCP WG)
+fuente: "norma: OpenID4VP 1.0 Final §6 (OIDF DCP WG)"
 version_norma: Definido en OpenID4VP 1.0 Final (9 jul 2025), §6
 actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [dcql, openid4vp, presentation-exchange, query, presentacion]
 capa: curado             # interno | curado
+id: dcql
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "OpenID4VP 1.0 Final, seccion 6 (DCQL)", version: "1.0 Final (2025-07-09)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: openid4vp }
 ---
 
 # DCQL — Digital Credentials Query Language

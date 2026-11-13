@@ -7,6 +7,20 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [haip, openid4vci, openid4vp, emision, presentacion, grants, authorization_code, pre-authorized_code, eudi, fapi2, dpop]
 capa: curado
+id: haip
+node_type: Perfil
+in_force: true
+provenance: { instrumento: "OpenID4VC-HAIP", version: "1.0 Final (2025-12-24)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: perfila, destino: openid4vci }
+  - { tipo: perfila, destino: openid4vp }
+  - { tipo: usa, destino: dcql }
+  - { tipo: usa, destino: token-status-list }
+  - { tipo: usa, destino: sd-jwt-vc }
+  - { tipo: usa, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: ancla-en, destino: etsi-119-612-trusted-lists }
+  - { tipo: referencia, destino: etsi-119-472-3-emision }
+  - { tipo: referencia, destino: referencias-normativas-desde-ias }
 ---
 
 # OpenID4VC High Assurance Interoperability Profile (HAIP) 1.0

@@ -1,12 +1,21 @@
 ---
 tema: OpenID4VP — OpenID for Verifiable Presentations
 estado: borrador          # borrador | revisado | curado
-fuente: norma: OpenID for Verifiable Presentations 1.0 (OIDF DCP WG)
+fuente: "norma: OpenID for Verifiable Presentations 1.0 (OIDF DCP WG)"
 version_norma: OpenID4VP 1.0 Final (9 jul 2025)
 actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [openid4vp, presentacion, dcql, response-mode, transaction-data, dc-api]
 capa: curado             # interno | curado
+id: openid4vp
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "OpenID4VP", version: "1.0 Final (2025-07-09)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: define, destino: dcql }
+  - { tipo: perfilado-por, destino: haip }
+  - { tipo: usa, destino: siopv2-y-client-auth }
+  - { tipo: referencia, destino: openid4vci }
 ---
 
 # OpenID4VP — OpenID for Verifiable Presentations

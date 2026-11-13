@@ -1,12 +1,21 @@
 ---
 tema: Token Status List (IETF) — estado/revocación de credenciales
 estado: borrador          # borrador | revisado | curado
-fuente: norma: draft-ietf-oauth-status-list (IETF OAuth WG)
+fuente: "norma: draft-ietf-oauth-status-list (IETF OAuth WG)"
 version_norma: draft-ietf-oauth-status-list-21 (21 jun 2026, título "Token Status List (TSL)"); en cola del RFC Editor
 actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [status-list, revocacion, estado, jwt, cwt, oauth, revocation]
 capa: curado             # interno | curado
+id: token-status-list
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "IETF Token Status List", version: "draft-ietf-oauth-status-list-21 (2026-06-21)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: usa, destino: cwt-rfc8392 }
+  - { tipo: referencia, destino: norevavail-rfc9608 }
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: openid4vp }
 ---
 
 # Token Status List (IETF) — estado/revocación de credenciales

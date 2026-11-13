@@ -6,6 +6,20 @@ actualizado: 2026-11-12
 responsable: (por asignar)
 tags: [eur-lex, tracker, eidas2, implementing-acts, verificacion]
 capa: curado
+id: _tracker-eur-lex
+node_type: Lista
+in_force: true
+provenance: { instrumento: "EUR-Lex (verificacion en texto oficial)", version: "2026-11-13", fecha_consulta: 2026-11-13 }
+instrumentos:
+  - { id: reg-2024-1183, eli: "eli/reg/2024/1183/oj", nombre: "eIDAS 2 (enmienda a 910/2014)" }
+  - { id: reg-2024-2982, eli: "eli/reg_impl/2024/2982/oj", nombre: "Protocolos e interfaces (emision/presentacion)" }
+  - { id: reg-2024-2977, eli: "eli/reg_impl/2024/2977/oj", nombre: "PID y (Q)EAA" }
+  - { id: reg-2024-2979, eli: "eli/reg_impl/2024/2979/oj", nombre: "Integridad y funciones nucleo de la wallet" }
+  - { id: reg-2024-2980, eli: "eli/reg_impl/2024/2980/oj", nombre: "Notificacion de wallets" }
+  - { id: reg-2025-848,  eli: "eli/reg_impl/2025/848/oj",  nombre: "Registro de relying parties" }
+  - { id: reg-2025-847,  eli: "eli/reg_impl/2025/847/oj",  nombre: "Suspension/retirada de la solucion de wallet" }
+  - { id: reg-2026-1730, eli: "(por confirmar)", nombre: "Actualiza registro de RP (emision automatica WRPRC)" }
+  - { id: reg-2026-1731, eli: "(por confirmar)", nombre: "Actualiza estandares de los 4 actos nucleo" }
 ---
 
 # Tracker de ingesta EUR-Lex

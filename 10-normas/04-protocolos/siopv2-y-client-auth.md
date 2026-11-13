@@ -1,12 +1,19 @@
 ---
 tema: SIOPv2 y autenticación de cliente (atestación, PAR, Resource Indicators)
 estado: borrador          # borrador | revisado | curado
-fuente: mixto: SIOPv2 (OIDF) + drafts/RFCs IETF OAuth
+fuente: "mixto: SIOPv2 (OIDF) + drafts/RFCs IETF OAuth"
 version_norma: SIOPv2 1.0 Implementer's Draft; draft-ietf-oauth-attestation-based-client-auth-11 (sep 2026); RFC 8707; RFC 9126
 actualizado: 2026-11-12
 responsable: "(por asignar)"
 tags: [siopv2, client-auth, attestation, par, resource-indicators, oauth2]
 capa: curado             # interno | curado
+id: siopv2-y-client-auth
+node_type: Estandar
+in_force: true
+provenance: { instrumento: "SIOPv2 + OAuth attestation-based client auth", version: "SIOPv2 1.0 ID; draft-attestation-11 (2026-09)", fecha_consulta: 2026-11-13 }
+relations:
+  - { tipo: referencia, destino: openid4vci }
+  - { tipo: referencia, destino: openid4vp }
 ---
 
 # SIOPv2 y autenticación de cliente (atestación, PAR, Resource Indicators)
