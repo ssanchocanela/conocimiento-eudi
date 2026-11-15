@@ -74,3 +74,31 @@ Cuando cambie el corpus:
 1. `python3 _tooling/emit_graph.py` (regenera grafo + índice + explorer).
 2. `bash _bundle-claude-project/regenerar.sh` (regenera los bundles).
 3. Re-sube los bundles/TSV cambiados al Project y re-publica el Artifact del grafo (mismo enlace).
+
+## 6. Preguntas-plantilla para que el Project consulte el grafo
+Requisito: tener `graph/nodes.tsv`, `edges.tsv`, `requisitos.tsv`, `conformidad.tsv` en Contexto.
+Nombrar el fichero del índice en la pregunta es lo que hace que tire del grafo (sobre todo con modelos
+pequeños). Sustituye los ids/actos por los tuyos.
+
+Relaciones (`edges.tsv`):
+- «Mirando edges.tsv, lista qué estándares/perfiles MANDATA el acto reg-2026-1731 (aristas mandatado-por) y cítame la ficha de cada uno.»
+- «Según edges.tsv, ¿qué PERFILA y qué USA el nodo haip? Dame las aristas perfila/usa.»
+- «¿Qué acto y versión mandatan el WRPRC? Busca en edges.tsv el nodo etsi-119-475-rp-registration y su arista mandatado-por, y confírmalo con nodes.tsv.»
+
+Validez (`requisitos.tsv`):
+- «En requisitos.tsv, dame los requisitos de etsi-119-472-3-emision: cuáles están en_vigor y cuál anulado_por qué acto. Concluye si pre-auth-only es conforme hoy.»
+- «Filtra requisitos.tsv por en_vigor=false y dime, para cada requisito anulado, por qué norma se anuló.»
+
+Procedencia (`nodes.tsv`):
+- «Para el nodo token-status-list, dame de nodes.tsv su tipo, fuente/versión y la ruta de la ficha; y de edges.tsv con qué se relaciona.»
+
+Conformidad (`conformidad.tsv`):
+- «Según conformidad.tsv, ¿qué requisitos incumple el despliegue y por qué? Añade el enunciado desde requisitos.tsv y la norma que lo fija.»
+
+Validar un documento:
+- «Te pego un WRPRC decodificado. Valídalo contra TS 119 475: usa requisitos.tsv y edges.tsv para la validez y el acto que lo mandata, y dame un checklist ✅/❌/❓ con fuente+cláusula+versión y veredicto. [pega aquí]»
+
+Mapa "qué legislación gobierna qué":
+- «Agrupa los nodos de nodes.tsv por el acto que los mandata según edges.tsv (aristas mandatado-por), y dame la lista por acto.»
+
+Si responde sin mirar el índice: reenvía añadiendo «consulta primero edges.tsv/requisitos.tsv antes de responder».
