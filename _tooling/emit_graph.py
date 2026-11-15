@@ -61,7 +61,9 @@ EXPLORER_HTML = r"""<!doctype html>
     <input id="q" placeholder="buscar nodo…" size="18">
     <label style="font-size:12px"><input type="checkbox" id="href"> ocultar <code>referencia</code></label>
     <button id="relayout">re-ordenar</button>
+    <select id="cmode" style="font-size:12px"><option value="tipo">color: por tipo</option><option value="acto">color: por acto</option></select>
     <span id="chips"></span>
+    <span id="actlegend" style="display:none;gap:6px;flex-wrap:wrap"></span>
     <small class="hint" id="count"></small>
   </header>
   <main><div id="cy"></div>
@@ -92,6 +94,20 @@ types.forEach(t=>{const c=document.createElement("span");c.className="chip";c.da
   c.onclick=()=>{c.classList.toggle("off");const on=!c.classList.contains("off");cy.nodes(`[tipo="${t}"]`).style("display",on?"element":"none");};
   chips.appendChild(c);});
 document.getElementById("count").textContent=`${NODES.length} nodos · ${EDGES.length} aristas`;
+
+// colorear por el acto que mandata cada estandar (eje "que legislacion gobierna que")
+const ACTCOL={"reg-2024-2982":"#378ADD","reg-2024-2977":"#1D9E75","reg-2024-2979":"#BA7517","reg-2025-848":"#7F77DD","reg-2026-1730":"#D4537E","reg-2026-1731":"#E24B4A","permiso-conduccion-movil-mdl":"#639922"};
+const ACTLAB={"permiso-conduccion-movil-mdl":"mDL 2026/2266"};
+const n2act={};
+EDGES.forEach(e=>{if(e.data.tipo==="mandatado-por"){if(!(e.data.source in n2act))n2act[e.data.source]=e.data.target;n2act[e.data.target]=e.data.target;}});
+const actlegend=document.getElementById("actlegend");
+const actsPresent=[...new Set(Object.values(n2act))].sort();
+const extra=["#0C447C","#085041","#633806","#3C3489","#72243E"];let pi=0;
+actsPresent.forEach(a=>{if(!ACTCOL[a])ACTCOL[a]=extra[pi++%extra.length];});
+const actName=a=>ACTLAB[a]||a.replace("reg-","").replace(/-(?=\d)/,"/");
+actlegend.innerHTML=actsPresent.map(a=>`<span class="chip" style="cursor:default"><span class="dot" style="background:${ACTCOL[a]}"></span>${actName(a)}</span>`).join("")+`<span class="chip" style="cursor:default"><span class="dot" style="background:#d0d4d8"></span>sin acto</span>`;
+function applyColor(mode){cy.batch(()=>{cy.nodes().forEach(n=>{let c;if(mode==="acto"){const a=n2act[n.id()];c=a?ACTCOL[a]:"#d0d4d8";}else{c=TCOL[n.data("tipo")]||"#888780";}n.style("background-color",c);});});actlegend.style.display=mode==="acto"?"flex":"none";}
+document.getElementById("cmode").onchange=e=>applyColor(e.target.value);
 
 document.getElementById("href").onchange=e=>cy.edges('[tipo="referencia"]').style("display",e.target.checked?"none":"element");
 document.getElementById("relayout").onclick=()=>cy.layout({name:"cose",animate:false,nodeRepulsion:9000,idealEdgeLength:60}).run();
