@@ -6,3 +6,4 @@ graph/*.ttl
 !graph/shapes.ttl
 .venv/
 graph/*.png
+!_bundle-claude-project/INSTRUCCIONES-PROJECT.md
