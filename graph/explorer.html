@@ -94,8 +94,10 @@ function cluster(on){cy.batch(()=>{
   }});relayout();}
 document.getElementById("grp").onchange=e=>cluster(e.target.checked);
 
-// exportar la vista a PNG
-document.getElementById("png").onclick=()=>{const uri=cy.png({scale:2,full:true,bg:"#ffffff"});
+// exportar la vista a PNG en alta resolucion (lado largo ~4000px, apto para impresion)
+document.getElementById("png").onclick=()=>{const bb=cy.elements().boundingBox();
+  const scale=Math.max(2,Math.min(8,4000/Math.max(bb.w||1200,bb.h||1200)));
+  const uri=cy.png({scale:scale,full:true,bg:"#ffffff"});
   const a=document.createElement("a");a.href=uri;a.download="grafo-eudi.png";document.body.appendChild(a);a.click();a.remove();};
 
 document.getElementById("href").onchange=e=>cy.edges('[tipo="referencia"]').style("display",e.target.checked?"none":"element");
