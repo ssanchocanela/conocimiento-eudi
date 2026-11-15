@@ -71,11 +71,12 @@ EXPLORER_HTML = r"""<!doctype html>
 <script>
 const NODES=@@NODES@@, EDGES=@@EDGES@@;
 const TCOL={Estandar:"#378ADD",Perfil:"#1D9E75",InstrumentoLegal:"#BA7517",Concepto:"#7F77DD",Lista:"#888780",Proceso:"#D4537E",Despliegue:"#E24B4A",Requisito:"#639922"};
-const ECOL={"referencia":"#d3d8dd","mandatado-por":"#BA7517","mandata":"#BA7517","perfila":"#1D9E75","perfilado-por":"#1D9E75","usa":"#378ADD","define":"#7F77DD","ancla-en":"#D4537E"};
+const ECOL={"referencia":"#d3d8dd","mandatado-por":"#BA7517","mandata":"#BA7517","perfila":"#1D9E75","perfilado-por":"#1D9E75","usa":"#378ADD","define":"#7F77DD","ancla-en":"#D4537E","tieneRequisito":"#b4b2a9","anulado-por":"#E24B4A","incumple":"#E24B4A","implementa":"#639922"};
 const cy=cytoscape({container:document.getElementById("cy"),
   elements:[...NODES,...EDGES],
   style:[
-    {selector:"node",style:{"background-color":e=>TCOL[e.data("tipo")]||"#888780","label":"data(id)","font-size":"6px","color":"#223","text-wrap":"wrap","text-max-width":"80px","width":14,"height":14,"border-width":e=>e.data("inforce")==="false"?2.5:0,"border-color":"#E24B4A"}},
+    {selector:"node",style:{"background-color":e=>TCOL[e.data("tipo")]||"#888780","label":"data(disp)","font-size":"6px","color":"#223","text-wrap":"wrap","text-max-width":"80px","width":14,"height":14,"border-width":e=>e.data("inforce")==="false"?2.5:0,"border-color":"#E24B4A"}},
+    {selector:'node[tipo="Requisito"]',style:{"shape":"round-rectangle","width":11,"height":11,"font-size":"5px"}},
     {selector:"edge",style:{"line-color":e=>ECOL[e.data("tipo")]||"#9aa3ab","width":e=>e.data("tipo")==="referencia"?0.6:1.6,"curve-style":"bezier","target-arrow-shape":"triangle","target-arrow-color":e=>ECOL[e.data("tipo")]||"#9aa3ab","arrow-scale":0.6,"opacity":e=>e.data("tipo")==="referencia"?0.5:0.95}},
     {selector:"node.sel",style:{"border-width":3,"border-color":"#111"}},
     {selector:".dim",style:{"opacity":0.08}}
@@ -108,7 +109,7 @@ function selNode(n){cy.nodes().removeClass("sel");n.addClass("sel");const d=n.da
     `<div class="t">${d.tipo}</div><dl>`+
     `<dt>Título</dt><dd>${d.label||"—"}</dd>`+
     `<dt>Fuente / ELI</dt><dd>${d.prov||"—"}</dd>`+
-    `<dt>Ficha</dt><dd><code>10-normas/${d.ruta}</code></dd></dl>`+
+    `<dt>Ficha</dt><dd><code>${d.ruta.charAt(0)==="("?d.ruta:"10-normas/"+d.ruta}</code></dd></dl>`+
     `<dt style="margin-top:12px;font-size:12px;color:var(--muted)">Relaciones salientes</dt>${rel(out)||'<small class="hint">—</small>'}`+
     `<dt style="margin-top:10px;font-size:12px;color:var(--muted)">Relaciones entrantes</dt>${rel(inc)||'<small class="hint">—</small>'}`;}
 cy.on("tap","node",ev=>selNode(ev.target));
@@ -223,10 +224,20 @@ write_tsv("requisitos.tsv", ["ficha", "clausula", "en_vigor", "anulado_por", "en
 write_tsv("conformidad.tsv", ["despliegue", "estado", "requisito", "nota"], conf_rows)
 
 # explorador visual autocontenido (se abre en el navegador, sin servidor)
-cy_nodes = [{"data": {"id": r[0], "tipo": r[1], "inforce": r[2],
+cy_nodes = [{"data": {"id": r[0], "disp": r[0], "tipo": r[1], "inforce": r[2],
                       "prov": r[3], "ruta": r[4], "label": r[5]}} for r in node_rows]
 cy_edges = [{"data": {"id": f"e{i}", "source": r[0], "target": r[2], "tipo": r[1]}}
             for i, r in enumerate(edge_rows)]
+k = len(cy_edges)
+for r in req_rows:                         # [ficha, clausula, en_vigor, anulado_por, enunciado]
+    rid = f"{r[0]}__{r[1]}"
+    cy_nodes.append({"data": {"id": rid, "disp": r[1], "tipo": "Requisito", "inforce": r[2],
+                              "prov": r[0], "ruta": f"(requisito de {r[0]})", "label": r[4]}})
+    cy_edges.append({"data": {"id": f"e{k}", "source": r[0], "target": rid, "tipo": "tieneRequisito"}}); k += 1
+    if r[3]:
+        cy_edges.append({"data": {"id": f"e{k}", "source": rid, "target": r[3], "tipo": "anulado-por"}}); k += 1
+for c in conf_rows:                        # [despliegue, estado, requisito, nota]
+    cy_edges.append({"data": {"id": f"e{k}", "source": c[0], "target": c[2], "tipo": c[1]}}); k += 1
 html = EXPLORER_HTML.replace("@@NODES@@", json.dumps(cy_nodes, ensure_ascii=False)) \
                     .replace("@@EDGES@@", json.dumps(cy_edges, ensure_ascii=False))
 with io.open(os.path.join(OUT_DIR, "explorer.html"), "w", encoding="utf-8") as f:
