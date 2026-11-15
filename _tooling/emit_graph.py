@@ -62,6 +62,7 @@ EXPLORER_HTML = r"""<!doctype html>
     <label style="font-size:12px"><input type="checkbox" id="href"> ocultar <code>referencia</code></label>
     <button id="relayout">re-ordenar</button>
     <select id="cmode" style="font-size:12px"><option value="tipo">color: por tipo</option><option value="acto">color: por acto</option></select>
+    <label style="font-size:12px"><input type="checkbox" id="grp"> agrupar por acto</label>
     <span id="chips"></span>
     <span id="actlegend" style="display:none;gap:6px;flex-wrap:wrap"></span>
     <small class="hint" id="count"></small>
@@ -79,6 +80,7 @@ const cy=cytoscape({container:document.getElementById("cy"),
   style:[
     {selector:"node",style:{"background-color":e=>TCOL[e.data("tipo")]||"#888780","label":"data(disp)","font-size":"6px","color":"#223","text-wrap":"wrap","text-max-width":"80px","width":14,"height":14,"border-width":e=>e.data("inforce")==="false"?2.5:0,"border-color":"#E24B4A"}},
     {selector:'node[tipo="Requisito"]',style:{"shape":"round-rectangle","width":11,"height":11,"font-size":"5px"}},
+    {selector:"node[?isgrp]",style:{"background-color":n=>ACTCOL[n.data("act")]||"#ccc","background-opacity":0.07,"border-width":1.2,"border-color":n=>ACTCOL[n.data("act")]||"#ccc","label":"data(label)","text-valign":"top","text-halign":"center","font-size":"11px","font-weight":"bold","color":n=>ACTCOL[n.data("act")]||"#555","shape":"round-rectangle","padding":"12px","text-margin-y":"-2px"}},
     {selector:"edge",style:{"line-color":e=>ECOL[e.data("tipo")]||"#9aa3ab","width":e=>e.data("tipo")==="referencia"?0.6:1.6,"curve-style":"bezier","target-arrow-shape":"triangle","target-arrow-color":e=>ECOL[e.data("tipo")]||"#9aa3ab","arrow-scale":0.6,"opacity":e=>e.data("tipo")==="referencia"?0.5:0.95}},
     {selector:"node.sel",style:{"border-width":3,"border-color":"#111"}},
     {selector:".dim",style:{"opacity":0.08}}
@@ -106,8 +108,21 @@ const extra=["#0C447C","#085041","#633806","#3C3489","#72243E"];let pi=0;
 actsPresent.forEach(a=>{if(!ACTCOL[a])ACTCOL[a]=extra[pi++%extra.length];});
 const actName=a=>ACTLAB[a]||a.replace("reg-","").replace(/-(?=\d)/,"/");
 actlegend.innerHTML=actsPresent.map(a=>`<span class="chip" style="cursor:default"><span class="dot" style="background:${ACTCOL[a]}"></span>${actName(a)}</span>`).join("")+`<span class="chip" style="cursor:default"><span class="dot" style="background:#d0d4d8"></span>sin acto</span>`;
-function applyColor(mode){cy.batch(()=>{cy.nodes().forEach(n=>{let c;if(mode==="acto"){const a=n2act[n.id()];c=a?ACTCOL[a]:"#d0d4d8";}else{c=TCOL[n.data("tipo")]||"#888780";}n.style("background-color",c);});});actlegend.style.display=mode==="acto"?"flex":"none";}
+function applyColor(mode){cy.batch(()=>{cy.nodes().forEach(n=>{if(n.data("isgrp"))return;let c;if(mode==="acto"){const a=n2act[n.id()];c=a?ACTCOL[a]:"#d0d4d8";}else{c=TCOL[n.data("tipo")]||"#888780";}n.style("background-color",c);});});actlegend.style.display=mode==="acto"?"flex":"none";}
 document.getElementById("cmode").onchange=e=>applyColor(e.target.value);
+
+// agrupar visualmente por acto (nodos compuestos: cada acto = una caja contenedora)
+function relayout(){cy.layout({name:"cose",animate:false,nodeRepulsion:9000,idealEdgeLength:55,padding:30,nestingFactor:1.15}).run();}
+function cluster(on){cy.batch(()=>{
+  if(on){
+    actsPresent.forEach(a=>{if(!cy.getElementById("grp-"+a).length)
+      cy.add({group:"nodes",data:{id:"grp-"+a,label:actName(a),isgrp:true,act:a}});});
+    cy.nodes().forEach(n=>{if(n.data("isgrp"))return;const a=n2act[n.id()];if(a)n.move({parent:"grp-"+a});});
+  }else{
+    cy.nodes().forEach(n=>{if(!n.data("isgrp"))n.move({parent:null});});
+    cy.remove(cy.nodes("[?isgrp]"));
+  }});relayout();}
+document.getElementById("grp").onchange=e=>cluster(e.target.checked);
 
 document.getElementById("href").onchange=e=>cy.edges('[tipo="referencia"]').style("display",e.target.checked?"none":"element");
 document.getElementById("relayout").onclick=()=>cy.layout({name:"cose",animate:false,nodeRepulsion:9000,idealEdgeLength:60}).run();
