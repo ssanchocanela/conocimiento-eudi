@@ -4,13 +4,18 @@ El grafo RDF se **genera desde el front-matter** de `10-normas/` (fuente de verd
 mano. Ver decisiones: [`../20-decisiones/adr-001-ontologia-grafo-conocimiento.md`](../20-decisiones/adr-001-ontologia-grafo-conocimiento.md)
 y [`../20-decisiones/adr-002-emision-grafo-rdf.md`](../20-decisiones/adr-002-emision-grafo-rdf.md).
 
-`eudi-kg.ttl` está **gitignored** (es un build). Para regenerarlo y consultarlo:
+Artefactos en `graph/`:
+- `eudi-kg.ttl` — grafo RDF/Turtle (SPARQL con rdflib). **Gitignored** (build).
+- `nodes.tsv`, `edges.tsv`, `requisitos.tsv` — **índice greppable committeado** que consume el
+  agente `eudi-normas` (Read/Grep) y el recuperador GraphRAG. Derivados, pero se committean como un
+  lockfile; **regenerar al cambiar front-matter**.
 
 ```bash
 pip install pyyaml rdflib          # una vez (idealmente en un venv)
 python3 _tooling/validate_graph.py # consistencia: aristas + vocabulario + YAML
-python3 _tooling/emit_graph.py     # -> graph/eudi-kg.ttl
+python3 _tooling/emit_graph.py     # -> graph/eudi-kg.ttl + nodes/edges/requisitos.tsv
 python3 _tooling/query_graph.py    # consultas SPARQL de demostración
+python3 _tooling/graphrag.py "pre-auth code grant conformidad"   # recuperación híbrida (sin deps)
 ```
 
 ## Estado actual (2026-11-13)

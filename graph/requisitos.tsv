@@ -1,0 +1,4 @@
+ficha	clausula	en_vigor	anulado_por	enunciado
+etsi-119-472-3-emision	gen-req-4.1-03	true		la wallet soporta ambos grants (authz y pre-auth)
+etsi-119-472-3-emision	gen-req-4.1-04	true		el provider soporta al menos un grant
+etsi-119-472-3-emision	gen-req-4.1-05	false	reg-2026-1731	descartaba pre-auth para emision presencial / LoA alto

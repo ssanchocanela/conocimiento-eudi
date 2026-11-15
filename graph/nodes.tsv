@@ -1,0 +1,122 @@
+id	node_type	in_force	provenance_o_eli	ruta	label
+00-indice-y-mapa-referencias	Lista	true	norma	00-indice-y-mapa-referencias.md	Índice del corpus de normas EUDI y mapa de referencias IA/ARF → estándares
+README	Lista	true	(ver ficha)	README.md	Corpus de normas EUDI — índice y fuentes
+README	Lista	true	ARF 3.0.0	02-arf/eudi-dev-3.0.0/README.md	Índice del barrido ARF v3.0.0 (eudi.dev/3.0.0)
+_tracker-eur-lex	Lista	true	EUR-Lex (verificacion en texto oficial)	01-marco-legal/_tracker-eur-lex.md	Tracker de ingesta EUR-Lex — Reglamento eIDAS 2 y actos de ejecución/delegados
+access-certificates-y-registros	Concepto	true	CIR (UE) 2025/848; ETSI TS 119 411-8 v1.1.1 (2025-10); TS 119 475 v1.x	05-confianza-pki/access-certificates-y-registros.md	Certificados de acceso (WRPAC) y de registro (WRPRC) + registros nacionales
+arf-annex1-glosario	Concepto	true	ARF 3.0.0	02-arf/eudi-dev-3.0.0/arf-annex1-glosario.md	ARF Annex 1 — Glosario de términos del ecosistema EUDI
+arf-annex2-hlrs	Lista	true	ARF 3.0.0	02-arf/eudi-dev-3.0.0/arf-annex2-hlrs.md	ARF Annex 2 — High-Level Requirements (HLRs), resumen por área
+arf-annex5-design-guides	Concepto	true	ARF 3.0.0 (Annex 5)	02-arf/eudi-dev-3.0.0/arf-annex5-design-guides.md	ARF Annex 5 — Design / Implementation Guides (5.01 y 5.02)
+arf-flujos-emision-presentacion	Proceso	true	ARF 3.0.0	02-arf/eudi-dev-3.0.0/arf-flujos-emision-presentacion.md	ARF v3.0.0 — Flujos de emisión y presentación (Secciones 4, 5 y 6.6)
+arf-main-document	Perfil	true	ARF 3.0.0	02-arf/eudi-dev-3.0.0/arf-main-document.md	ARF v3.0.0 — Main Document (documento principal)
+arf-modelo-confianza	Concepto	true	ARF 3.0.0	02-arf/eudi-dev-3.0.0/arf-modelo-confianza.md	ARF v3.0.0 — Modelo de confianza (Sección 6)
+arf-referencias-normativas	Lista	true	ARF v3.0.0 (2026-07-23)	02-arf/arf-referencias-normativas.md	ARF — Estándares técnicos referenciados como normativos
+arf-roles-ecosistema	Concepto	true	ARF 3.0.0	02-arf/eudi-dev-3.0.0/arf-roles-ecosistema.md	ARF v3.0.0 — Roles del ecosistema EUDI Wallet (Sección 3)
+arf-rulebook-mdl	Perfil	true	ARF 3.0.0	02-arf/eudi-dev-3.0.0/arf-rulebook-mdl.md	ARF Annex 3.02 — mDL Rulebook (reglas del mobile Driving Licence)
+arf-rulebook-pid	Perfil	true	ARF 3.0.0	02-arf/eudi-dev-3.0.0/arf-rulebook-pid.md	ARF Annex 3.01 — PID Rulebook (reglas del Person Identification Data)
+arf-vision-general	Perfil	true	ARF v3.0.0 (2026-07-23)	02-arf/arf-vision-general.md	ARF — Architecture and Reference Framework (visión general)
+asic-en-319-162	Estandar	true	EN 319 162-1 V1.1.1 (2016-04) · EN 319 162-2 V1.1.1 (2016-04)	06-firma-etsi/asic-en-319-162.md	ASiC — ETSI EN 319 162 (contenedores de firma asociados)
+attestation-based-client-auth-draft	Estandar	true	draft-ietf-oauth-attestation-based-client-auth-12 (expira 16 abr 2027; Standards Track)	07-ietf/attestation-based-client-auth-draft.md	Attestation-Based Client Auth (draft IETF) — Wallet Attestation
+cades-en-319-122	Estandar	true	ETSI EN 319 122-1 V1.3.1 (2023-06)	06-firma-etsi/cades-en-319-122.md	CAdES — ETSI EN 319 122-1 (firmas CMS avanzadas)
+cbor-cose-base	Estandar	true	RFC 8949 (CBOR, STD 94); RFC 9052 (COSE estructuras, STD 96) + RFC 9053 (COSE algoritmos); RFC 9360 (certificados X.509 en COSE)	03-formatos/cbor-cose-base.md	Bases CBOR (RFC 8949) y COSE (RFC 9052/9053) para mdoc
+cbor-rfc8949	Estandar	true	RFC 8949 (STD 94, diciembre 2020; obsoleta RFC 7049)	07-ietf/cbor-rfc8949.md	CBOR (RFC 8949) — codificación binaria base de mdoc
+cnf-rfc7800	Estandar	true	RFC 7800	07-ietf/cnf-rfc7800.md	cnf — Proof-of-Possession Key Semantics (RFC 7800)
+cose-rfc9052-9053	Estandar	true	RFC 9052 (STD 96, ago 2022) + RFC 9053 (Informational, ago 2022) + RFC 9360 (Standards Track, feb 2023); los tres referidos a CBOR [[cbor-rfc8949]]	07-ietf/cose-rfc9052-9053.md	COSE (RFC 9052 estructuras + RFC 9053 algoritmos) y x5chain (RFC 9360)
+creacion-validacion-en-319-102-1	Estandar	true	EN 319 102-1 V1.4.1 (2024-06) '(V1.3.1 2021-11 superada; V1.4.0 2024-03 fue solo el texto de aprobación EN)' · TS 119 172 serie (Parts 1-4)	06-firma-etsi/creacion-validacion-en-319-102-1.md	Creación y validación de firmas AdES — ETSI EN 319 102-1 (+ políticas TS 119 172)
+cwt-rfc8392	Estandar	true	RFC 8392 (Standards Track, mayo 2018)	07-ietf/cwt-rfc8392.md	CWT (RFC 8392) — CBOR Web Token
+dcql	Estandar	true	OpenID4VP 1.0 Final, seccion 6 (DCQL)	04-protocolos/dcql.md	DCQL — Digital Credentials Query Language
+dpop-rfc9449	Estandar	true	RFC 9449 (sept 2023, Proposed Standard)	07-ietf/dpop-rfc9449.md	DPoP (RFC 9449) — Demonstrating Proof of Possession
+eccg-agreed-crypto-mechanisms-v2	Estandar	true	ECCG Agreed Cryptographic Mechanisms v2.0 (abril 2025)	08-criptografia/eccg-agreed-crypto-mechanisms-v2.md	ECCG — Agreed Cryptographic Mechanisms v2.0 (mecanismos criptográficos acordados, ENISA/NCCAs)
+eidas2-reglamento	InstrumentoLegal	true	Reglamento (UE) 2024/1183, de 11 de abril de 2024 (DOUE 30-04-2024, serie L)	01-marco-legal/eidas2-reglamento.md	Reglamento (UE) 2024/1183 (eIDAS 2) — marco base de la EUDI Wallet
+etsi-119-101-sig-app-policy	Estandar	true	ETSI TS 119 101 V1.1.1 (2016-03)	06-firma-etsi/etsi-119-101-sig-app-policy.md	ETSI TS 119 101 — Requisitos de política y seguridad para aplicaciones de firma
+etsi-119-102-2-validation-report	Estandar	true	ETSI TS 119 102-2 V1.4.1 (2023-06)	06-firma-etsi/etsi-119-102-2-validation-report.md	ETSI TS 119 102-2 — Signature Validation Report (informe de validación de firma)
+etsi-119-152-1-cb-ades	Estandar	true	ETSI TS 119 152-1 V1.1.1 (2026-03)	06-firma-etsi/etsi-119-152-1-cb-ades.md	CB-AdES — ETSI TS 119 152-1 (firmas avanzadas CBOR/COSE)
+etsi-119-172-1-signature-policies	Estandar	true	ETSI TS 119 172-1 V1.1.1 (2015-07)	06-firma-etsi/etsi-119-172-1-signature-policies.md	ETSI TS 119 172-1 — Políticas de firma: bloques de construcción y tabla de contenidos
+etsi-119-172-4-validation-policy	Estandar	true	ETSI TS 119 172-4 V1.2.1 (2026-02)	06-firma-etsi/etsi-119-172-4-validation-policy.md	ETSI TS 119 172-4 — Reglas de aplicabilidad (política de validación) de QES/QeSeal UE con trusted lists
+etsi-119-312-crypto-suites	Estandar	true	ETSI TS 119 312 V2.1.1 (2026-06)	08-criptografia/etsi-119-312-crypto-suites.md	ETSI TS 119 312 — Cryptographic Suites (suites criptográficas para firmas y sellos)
+etsi-119-411-8-rpac	Estandar	true	ETSI TS 119 411-8 v1.1.1 (2025-10)	05-confianza-pki/etsi-119-411-8-rpac.md	ETSI TS 119 411-8 — Access Certificate Policy para relying parties del wallet EUDI (WRPAC)
+etsi-119-412-6-perfil-cert-eudi	Perfil	true	ETSI TS 119 412-6 V1.2.1 (2026-04)	05-confianza-pki/etsi-119-412-6-perfil-cert-eudi.md	ETSI TS 119 412-6 — Perfil de certificado para proveedores PID, Wallet, EAA, QEAA y PSBEAA
+etsi-119-431-1-firma-remota-tsp	Estandar	true	ETSI TS 119 431-1 V1.3.1 (2024-12)	06-firma-etsi/etsi-119-431-1-firma-remota-tsp.md	ETSI TS 119 431-1 — Requisitos del TSP que opera un QSCD/SCDev remoto (lado servidor)
+etsi-119-432-firma-remota-protocolo	Estandar	true	ETSI TS 119 432 V1.2.1 (2020-10)	06-firma-etsi/etsi-119-432-firma-remota-protocolo.md	ETSI TS 119 432 — Protocolo para la creación de firma digital remota
+etsi-119-441-validacion-tsp	Estandar	true	ETSI TS 119 441 v1.2.1 (2023-10)	09-servicios-confianza/etsi-119-441-validacion-tsp.md	ETSI TS 119 441 — Requisitos de política para TSP que prestan servicios de VALIDACIÓN de firma
+etsi-119-461-identity-proofing	Estandar	true	ETSI TS 119 461 V2.1.1 (2025-02)	05-confianza-pki/etsi-119-461-identity-proofing.md	ETSI TS 119 461 — Identity proofing de sujetos de servicios de confianza
+etsi-119-471-eaasp	Estandar	true	ETSI TS 119 471 V1.1.1 (2025-05)	05-confianza-pki/etsi-119-471-eaasp.md	ETSI TS 119 471 — Política y seguridad para proveedores de EAA (EAASP)
+etsi-119-472-1-atestacion-general	Perfil	true	ETSI TS 119 472-1 V1.2.1 (2026-02)	05-confianza-pki/etsi-119-472-1-atestacion-general.md	ETSI TS 119 472-1 — Perfiles de Atestación Electrónica de Atributos, Parte 1: requisitos generales
+etsi-119-472-2-presentacion	Perfil	true	ETSI TS 119 472-2 V1.3.1 (2026-07)	05-confianza-pki/etsi-119-472-2-presentacion.md	ETSI TS 119 472-2 — Perfiles de presentación de EAA/PID al Relying Party
+etsi-119-472-3-emision	Perfil	true	ETSI TS 119 472-3	04-protocolos/etsi-119-472-3-emision.md	ETSI TS 119 472-3 — Perfil de emisión de PID/EAA a la EUDI Wallet (OpenID4VCI/HAIP)
+etsi-119-475-rp-registration	Estandar	true	ETSI TS 119 475 V1.2.1 (2026-03)	05-confianza-pki/etsi-119-475-rp-registration.md	ETSI TS 119 475 — Atributos de registro de relying parties (WRPRC)
+etsi-119-478-authentic-sources	Estandar	true	ETSI TS 119 478 V1.1.1 (2026-01)	05-confianza-pki/etsi-119-478-authentic-sources.md	ETSI TS 119 478 — Interfaces con fuentes auténticas (Authentic Sources)
+etsi-119-511-conservacion	Estandar	true	ETSI TS 119 511 v1.1.1 (2019-06)	09-servicios-confianza/etsi-119-511-conservacion.md	ETSI TS 119 511 — Requisitos de política para TSP que prestan CONSERVACIÓN a largo plazo de firmas/datos
+etsi-119-602-trusted-list-datamodel	Estandar	true	ETSI TS 119 602 V1.1.1 (2025-11)	05-confianza-pki/etsi-119-602-trusted-list-datamodel.md	ETSI TS 119 602 — Modelo de datos de listas de entidades de confianza (LoTE)
+etsi-119-612-trusted-lists	Estandar	true	ETSI TS 119 612 v2.4.1 (2025-08)	05-confianza-pki/etsi-119-612-trusted-lists.md	ETSI TS 119 612 — Trusted Lists
+etsi-119-615-trusted-lists-procedures	Estandar	true	ETSI TS 119 615 V1.4.1 (2026-05)	05-confianza-pki/etsi-119-615-trusted-lists-procedures.md	ETSI TS 119 615 — Procedimientos para usar e interpretar las Trusted Lists nacionales
+etsi-319-401	Estandar	true	ETSI EN 319 401 v3.2.1 (2026-01)	05-confianza-pki/etsi-319-401.md	ETSI EN 319 401 — Requisitos generales de política para TSP
+etsi-319-411-1	Estandar	true	ETSI EN 319 411-1 v1.4.1	05-confianza-pki/etsi-319-411-1.md	ETSI EN 319 411-1 — Requisitos de política para TSP que emiten certificados (general)
+etsi-319-411-2	Estandar	true	ETSI EN 319 411-2 v2.6.1	05-confianza-pki/etsi-319-411-2.md	ETSI EN 319 411-2 — Requisitos de política para TSP que emiten certificados cualificados UE
+etsi-319-412-1	Estandar	true	ETSI EN 319 412-1 V1.6.1 (2025-06)	05-confianza-pki/etsi-319-412-1.md	ETSI EN 319 412-1 — Perfiles de certificado: visión general y estructuras comunes
+etsi-319-412-2	Estandar	true	ETSI EN 319 412-2 V2.4.1 (2025-06)	05-confianza-pki/etsi-319-412-2.md	ETSI EN 319 412-2 — Perfil de certificado para personas físicas
+etsi-319-412-3	Estandar	true	ETSI EN 319 412-3 V1.3.1 (2023-09)	05-confianza-pki/etsi-319-412-3.md	ETSI EN 319 412-3 — Perfil de certificado para personas jurídicas
+etsi-319-412-5-qcstatements	Estandar	true	ETSI EN 319 412-5 V2.6.1 (2026-05)	05-confianza-pki/etsi-319-412-5-qcstatements.md	ETSI EN 319 412-5 — QCStatements (declaraciones de certificado cualificado)
+etsi-319-421-timestamp-tsp	Estandar	true	ETSI EN 319 421 v1.3.1 (2025-07)	09-servicios-confianza/etsi-319-421-timestamp-tsp.md	ETSI EN 319 421 — Requisitos de política y seguridad para TSP que emiten SELLOS DE TIEMPO
+etsi-319-422-timestamp-protocolo	Estandar	true	ETSI EN 319 422 v1.1.1 (2016-03)	09-servicios-confianza/etsi-319-422-timestamp-protocolo.md	ETSI EN 319 422 — Perfil del PROTOCOLO de sellado de tiempo y del token (TSA)
+etsi-319-521-erds-provider	Estandar	true	ETSI EN 319 521 V1.1.1 (2019-02)	09-servicios-confianza/etsi-319-521-erds-provider.md	ERDS/QERDS — ETSI EN 319 521 (requisitos de política y seguridad del proveedor)
+etsi-319-522-1-erds-framework	Estandar	true	ETSI EN 319 522-1 V1.2.1 (2024-01)	09-servicios-confianza/etsi-319-522-1-erds-framework.md	ERDS — ETSI EN 319 522-1 (marco y arquitectura; eventos y evidencias)
+etsi-319-522-2-erds-semantica	Estandar	true	ETSI EN 319 522-2 V1.2.1 (2024-01)	09-servicios-confianza/etsi-319-522-2-erds-semantica.md	ERDS — ETSI EN 319 522-2 (contenido semántico: metadatos, evidencia, identidad, CSI)
+etsi-319-522-3-erds-formatos	Estandar	true	ETSI EN 319 522-3 V1.2.1 (2024-01)	09-servicios-confianza/etsi-319-522-3-erds-formatos.md	ERDS — ETSI EN 319 522-3 (formatos: XML/AS4, evidencia, identidad SAML, CSI/SMP)
+etsi-319-522-4-erds-bindings	Estandar	true	EN 319 522-4-1 v1.2.1 (2019-01); EN 319 522-4-2 v1.1.1 (2018-09); EN 319 522-4-3 v1.1.1 (2018-09)	09-servicios-confianza/etsi-319-522-4-erds-bindings.md	ETSI EN 319 522-4 — Bindings de interoperabilidad ERDS (AS4 / BDXL / SMP / Trusted List)
+etsi-319-522-erds-serie	Lista	true	EN 319 522-1 v1.1.1; -2 v1.2.1; -3 v1.2.1; -4-1 v1.2.1; -4-2 v1.1.1; -4-3 v1.1.1	09-servicios-confianza/etsi-319-522-erds-serie.md	Serie ETSI EN 319 522 — Electronic Registered Delivery Services (ERDS/QERDS)
+etsi-tr-119-476-seleccion-disclosure-zkp	Estandar	true	ETSI TR 119 476 V1.2.1	06-firma-etsi/etsi-tr-119-476-seleccion-disclosure-zkp.md	ETSI TR 119 476 — Divulgación selectiva y Zero-Knowledge Proofs (informe técnico)
+firma-remota-qes	Concepto	true	TS 119 431-1 V1.3.1 (2024-12) · TS 119 431-2 '(sin confirmar)' · TS 119 432 V1.2.1 (2020-10) · CSC API v2.0.0.2 (2023) '(2.1/2.2 posteriores)	06-firma-etsi/firma-remota-qes.md	Firma remota / QES — índice (ETSI TS 119 431-1/-2, TS 119 432 y CSC API)
+haip	Perfil	true	OpenID4VC-HAIP	04-protocolos/haip.md	OpenID4VC High Assurance Interoperability Profile (HAIP) 1.0
+implementing-acts-mapa	Lista	true	1er paquete 2024/2977–2982; paquete 2025 (846–849, 1569...); enmiendas 2026/1730–1731, 2026/1735	01-marco-legal/implementing-acts-mapa.md	Implementing/Delegated Acts de eIDAS 2 — mapa (qué acto aplica a qué)
+iso-18013-5-mdoc-mdl	Estandar	true	ISO/IEC 18013-5:2021	03-formatos/iso-18013-5-mdoc-mdl.md	ISO/IEC 18013-5 — mdoc / mDL (mso_mdoc)
+iso-18013-7-presentacion-online	Estandar	true	ISO/IEC TS 18013-7:2025 (2ª ed.; cancela y sustituye a 2024)	03-formatos/iso-18013-7-presentacion-online.md	ISO/IEC TS 18013-7 — presentación online de mdoc
+jades-119-182-1	Estandar	true	ETSI TS 119 182-1 V1.2.1 (2024-07)	06-firma-etsi/jades-119-182-1.md	JAdES — ETSI TS 119 182-1 (firmas JSON avanzadas)
+jar-rfc9101	Estandar	true	RFC 9101 (ago 2021, Proposed Standard)	07-ietf/jar-rfc9101.md	JAR (RFC 9101) — JWT-Secured Authorization Request
+jose-jwe-rfc7516	Estandar	true	RFC 7516	07-ietf/jose-jwe-rfc7516.md	JWE — JSON Web Encryption (RFC 7516)
+jose-jws-rfc7515	Estandar	true	RFC 7515	07-ietf/jose-jws-rfc7515.md	JWS — JSON Web Signature (RFC 7515)
+jwa-rfc7518	Estandar	true	RFC 7518	07-ietf/jwa-rfc7518.md	JWA — JSON Web Algorithms (RFC 7518)
+jwk-rfc7517	Estandar	true	RFC 7517	07-ietf/jwk-rfc7517.md	JWK — JSON Web Key (RFC 7517)
+jwk-thumbprint-rfc7638	Estandar	true	RFC 7638	07-ietf/jwk-thumbprint-rfc7638.md	JWK Thumbprint (RFC 7638)
+jwt-rfc7519	Estandar	true	RFC 7519	07-ietf/jwt-rfc7519.md	JWT — JSON Web Token (RFC 7519)
+modelo-confianza-eudi	Concepto	true	CIR (UE) 2025/848; ETSI TS 119 612 v2.4.1; TS 119 411-8 v1.1.1	05-confianza-pki/modelo-confianza-eudi.md	Modelo de confianza EUDI (trust anchors, trusted lists, registros)
+norevavail-rfc9608	Estandar	true	RFC 9608 (Standards Track, junio 2024; actualiza RFC 5280)	07-ietf/norevavail-rfc9608.md	NoRevAvail (RFC 9608) — certificados sin información de revocación
+oauth2-familia	Concepto	true	RFC 6749, 6750, 7009, 7521, 7523, 7662, 8414, 8693	07-ietf/oauth2-familia.md	Familia OAuth 2.0 (IETF) — base de los protocolos EUDI
+openid4vci	Estandar	true	OpenID4VCI	04-protocolos/openid4vci.md	OpenID4VCI — OpenID for Verifiable Credential Issuance
+openid4vp	Estandar	true	OpenID4VP	04-protocolos/openid4vp.md	OpenID4VP — OpenID for Verifiable Presentations
+pades-en-319-142	Estandar	true	EN 319 142-1 V1.2.1 (2024-01) · EN 319 142-2 V1.2.1 (2025-07) · TS 119 142-3 (PAdES-DTS) V1.1.1	06-firma-etsi/pades-en-319-142.md	PAdES — ETSI EN 319 142 (firmas PDF avanzadas)
+par-rfc9126	Estandar	true	RFC 9126 (sept 2021, Proposed Standard)	07-ietf/par-rfc9126.md	PAR (RFC 9126) — Pushed Authorization Requests
+perfiles-certificado-etsi	Concepto	true	EN 319 412-1 v1.6.1; EN 319 412-2 v2.4.1; EN 319 412-3 v1.3.1	05-confianza-pki/perfiles-certificado-etsi.md	Perfiles de certificado ETSI (EN 319 412-x) — índice
+permiso-conduccion-movil-mdl	InstrumentoLegal	true	Dir. (UE) 2025/2205 de 22-10-2025 (DOUE L 05-11-2025); CIR (UE) 2026/2266 de 13-10-2026 (DOUE L 14-10-2026)	01-marco-legal/permiso-conduccion-movil-mdl.md	Permiso de conducción móvil (mDL) — Directiva (UE) 2025/2205 y CIR (UE) 2026/2266
+pkce-rfc7636	Estandar	true	RFC 7636 (sept 2015, Proposed Standard)	07-ietf/pkce-rfc7636.md	PKCE (RFC 7636) — Proof Key for Code Exchange
+referencias-normativas-desde-ias	Lista	true	Anexos de 2024/2977, 2024/2979, 2024/2981, 2024/2982, 2025/848 (texto enmendado por 2026/1731/1730)	01-marco-legal/referencias-normativas-desde-ias.md	Referencias normativas — qué estándar técnico referencia cada Implementing Act
+reg-2024-1183	InstrumentoLegal	true	eli/reg/2024/1183/oj	01-marco-legal/_tracker-eur-lex.md	eIDAS 2 (enmienda a 910/2014)
+reg-2024-2977	InstrumentoLegal	true	eli/reg_impl/2024/2977/oj	01-marco-legal/_tracker-eur-lex.md	PID y (Q)EAA
+reg-2024-2979	InstrumentoLegal	true	eli/reg_impl/2024/2979/oj	01-marco-legal/_tracker-eur-lex.md	Integridad y funciones nucleo de la wallet
+reg-2024-2980	InstrumentoLegal	true	eli/reg_impl/2024/2980/oj	01-marco-legal/_tracker-eur-lex.md	Notificacion de wallets
+reg-2024-2982	InstrumentoLegal	true	eli/reg_impl/2024/2982/oj	01-marco-legal/_tracker-eur-lex.md	Protocolos e interfaces (emision/presentacion)
+reg-2025-847	InstrumentoLegal	true	eli/reg_impl/2025/847/oj	01-marco-legal/_tracker-eur-lex.md	Suspension/retirada de la solucion de wallet
+reg-2025-848	InstrumentoLegal	true	eli/reg_impl/2025/848/oj	01-marco-legal/_tracker-eur-lex.md	Registro de relying parties
+reg-2026-1730	InstrumentoLegal	true		01-marco-legal/_tracker-eur-lex.md	Actualiza registro de RP (emision automatica WRPRC)
+reg-2026-1731	InstrumentoLegal	true		01-marco-legal/_tracker-eur-lex.md	Actualiza estandares de los 4 actos nucleo
+sd-jwt-rfc9901	Estandar	true	RFC 9901	07-ietf/sd-jwt-rfc9901.md	SD-JWT — Selective Disclosure JWT (RFC 9901)
+sd-jwt-vc	Estandar	true	draft-ietf-oauth-sd-jwt-vc-26 (base: SD-JWT = RFC 9901)	03-formatos/sd-jwt-vc.md	SD-JWT VC (IETF) — credencial verificable basada en SD-JWT
+siopv2-y-client-auth	Estandar	true	SIOPv2 + OAuth attestation-based client auth	04-protocolos/siopv2-y-client-auth.md	SIOPv2 y autenticación de cliente (atestación, PAR, Resource Indicators)
+token-status-list	Estandar	true	IETF Token Status List	04-protocolos/token-status-list.md	Token Status List (IETF) — estado/revocación de credenciales
+trust-anchor-rfc5914	Estandar	true	RFC 5914 (Standards Track, junio 2010)	07-ietf/trust-anchor-rfc5914.md	Trust Anchor Format (RFC 5914) — representación de anclas de confianza
+ts-01-trust-mark	Perfil	true	ARF 3.0.0 (TS1)	02-arf/eudi-dev-3.0.0/ts-01-trust-mark.md	TS1 - Especificación del Trust Mark de la EUDI Wallet
+ts-02-notificacion-publicacion-proveedores	Perfil	true	ARF 3.0.0 (TS2)	02-arf/eudi-dev-3.0.0/ts-02-notificacion-publicacion-proveedores.md	TS2 - Notificación y publicación de información de Proveedores
+ts-03-wallet-unit-attestation	Perfil	true	ARF 3.0.0 (TS3)	02-arf/eudi-dev-3.0.0/ts-03-wallet-unit-attestation.md	TS3 - Wallet Unit Attestations (WUA) en emisión de PID y atestaciones
+ts-04-zkp	Perfil	true	ARF 3.0.0 (TS4)	02-arf/eudi-dev-3.0.0/ts-04-zkp.md	TS4 - Implementación de Zero-Knowledge Proofs (ZKP) en la EUDI Wallet
+ts-05-formatos-api-registro-rp	Perfil	true	ARF 3.0.0 (TS5)	02-arf/eudi-dev-3.0.0/ts-05-formatos-api-registro-rp.md	TS5 - Formatos comunes y API para información de registro de Relying Parties
+ts-06-conjunto-comun-info-rp	Perfil	true	ARF 3.0.0 (TS6)	02-arf/eudi-dev-3.0.0/ts-06-conjunto-comun-info-rp.md	TS6 - Conjunto común de información de RP a registrar
+ts-07-interfaz-borrado-datos	Perfil	true	ARF 3.0.0 (TS7)	02-arf/eudi-dev-3.0.0/ts-07-interfaz-borrado-datos.md	TS7 - Interfaz común para solicitudes de borrado de datos a Relying Parties
+ts-08-reporte-wrp-a-dpa	Perfil	true	ARF 3.0.0 (TS8)	02-arf/eudi-dev-3.0.0/ts-08-reporte-wrp-a-dpa.md	ARF TS8 — Interfaz común para reportar Relying Parties a las Autoridades de Protección de Datos
+ts-09-wallet-a-wallet	Perfil	true	ARF 3.0.0 (TS9)	02-arf/eudi-dev-3.0.0/ts-09-wallet-a-wallet.md	ARF TS9 — Interacciones Wallet a Wallet (W2W)
+ts-10-portabilidad-exportacion	Perfil	true	ARF 3.0.0 (TS10)	02-arf/eudi-dev-3.0.0/ts-10-portabilidad-exportacion.md	ARF TS10 — Portabilidad y descarga de datos (Export)
+ts-11-catalogos-atributos-atestaciones	Perfil	true	ARF 3.0.0 (TS11)	02-arf/eudi-dev-3.0.0/ts-11-catalogos-atributos-atestaciones.md	ARF TS11 — Interfaces y formatos para el catálogo de atributos y el catálogo de atestaciones
+ts-12-sca-pagos	Perfil	true	ARF 3.0.0 (TS12)	02-arf/eudi-dev-3.0.0/ts-12-sca-pagos.md	ARF TS12 — Strong Customer Authentication (SCA) para pagos con la Wallet
+ts-13-zkp-circuitos-aritmeticos	Perfil	true	ARF 3.0.0 (TS13)	02-arf/eudi-dev-3.0.0/ts-13-zkp-circuitos-aritmeticos.md	ARF TS13 — Zero-Knowledge Proofs basados en circuitos aritméticos (zkSNARKs)
+ts-14-zkp-firmas-multimensaje	Perfil	true	ARF 3.0.0 (TS14)	02-arf/eudi-dev-3.0.0/ts-14-zkp-firmas-multimensaje.md	ARF TS14 — Zero-Knowledge Proofs basados en multi-message signatures (BBS)
+x509-rfc5280	Estandar	true	RFC 5280 (Standards Track, mayo 2008; obsoleta RFC 3280/4325/4630)	07-ietf/x509-rfc5280.md	X.509 PKIX (RFC 5280) — perfil de certificado y validación de ruta
+xades-en-319-132	Estandar	true	ETSI EN 319 132-1 V1.3.1 (2024-07)	06-firma-etsi/xades-en-319-132.md	XAdES — ETSI EN 319 132-1 (firmas XML avanzadas)
