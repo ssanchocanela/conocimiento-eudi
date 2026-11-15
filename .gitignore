@@ -5,3 +5,4 @@ norm-txt/
 graph/*.ttl
 !graph/shapes.ttl
 .venv/
+graph/*.png

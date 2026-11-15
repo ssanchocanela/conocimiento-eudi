@@ -24,7 +24,14 @@ python3 _tooling/query_graph.py    # consultas SPARQL de demostración
 python3 _tooling/graphrag.py "pre-auth code grant conformidad"   # recuperación híbrida (sin deps)
 pip install pyshacl                 # para el motor de conformidad
 python3 _tooling/conformance.py    # SHACL: integridad del grafo + conformidad (Despliegue vs Requisito)
+pip install matplotlib networkx     # para el render a imagen sin navegador
+python3 _tooling/render_graph.py            # PNG agrupado por acto (graph/grafo-agrupado-por-acto.png)
+python3 _tooling/render_graph.py --backbone --dpi 300 --out grafo.png   # solo backbone, alta res
 ```
+
+Dos formas de obtener imagen: el botón **PNG** del `explorer.html` (en el navegador, máxima
+resolución) o `_tooling/render_graph.py` (desde el terminal, sin navegador; `--backbone` oculta
+`referencia` y los nodos sin acto, `--dpi` fija la resolución). Los PNG generados están gitignored.
 
 ## Automatización (mantener el índice fresco)
 
