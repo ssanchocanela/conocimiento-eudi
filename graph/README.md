@@ -11,6 +11,10 @@ Artefactos en `graph/`:
   como un lockfile; **regenerar al cambiar front-matter**.
 - `shapes.ttl` — **shapes SHACL escritas a mano** (integridad del grafo + conformidad). Versionada,
   NO es build.
+- `explorer.html` — **explorador visual interactivo** (autocontenido, se genera con el resto).
+  Ábrelo con doble clic (o `open graph/explorer.html`): grafo navegable con nodos coloreados por
+  tipo, aristas tipadas en color (`referencia` en gris), buscador, filtros por tipo, toggle para
+  ocultar `referencia`, y panel de ficha + relaciones al pulsar un nodo. Sin servidor.
 
 ```bash
 pip install pyyaml rdflib          # una vez (idealmente en un venv)

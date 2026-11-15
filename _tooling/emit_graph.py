@@ -13,7 +13,7 @@ Fuente de verdad = Markdown; estos ficheros NO se editan a mano, se regeneran.
 Uso:   python3 _tooling/emit_graph.py
 Requiere: PyYAML y rdflib (pip install pyyaml rdflib).
 """
-import os, re, io, glob, sys
+import os, re, io, glob, sys, json
 
 try:
     import yaml
@@ -31,6 +31,90 @@ ELI = "http://data.europa.eu/eli/"
 NODE = Namespace("https://w3id.org/eudi-kg/node/")
 REQ  = Namespace("https://w3id.org/eudi-kg/req/")
 O    = Namespace("https://w3id.org/eudi-kg/onto#")
+
+EXPLORER_HTML = r"""<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafo EUDI — explorador</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+<style>
+  :root{--bg:#f6f7f9;--panel:#fff;--ink:#1a2b3c;--muted:#5f6b78;--line:#e2e6ea}
+  *{box-sizing:border-box} html,body{margin:0;height:100%;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  #app{display:flex;flex-direction:column;height:100vh}
+  header{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--panel)}
+  header b{font-weight:600} input,button{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+  button{cursor:pointer} #chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:12px;padding:3px 8px;border-radius:12px;border:1px solid var(--line);cursor:pointer;user-select:none;display:flex;align-items:center;gap:5px}
+  .chip .dot{width:9px;height:9px;border-radius:50%}
+  .chip.off{opacity:.35;text-decoration:line-through}
+  main{flex:1;display:flex;min-height:0} #cy{flex:1;min-width:0}
+  #side{width:320px;border-left:1px solid var(--line);background:var(--panel);padding:14px;overflow:auto}
+  #side h2{font-size:15px;margin:0 0 2px} #side .t{font-size:12px;color:var(--muted);margin-bottom:10px}
+  #side dl{margin:0;font-size:13px} #side dt{color:var(--muted);margin-top:8px} #side dd{margin:2px 0 0}
+  #side .rel{font-size:12.5px;padding:3px 0;border-top:1px solid var(--line)}
+  #side .rel b{font-weight:600} .pill{font-size:11px;padding:1px 6px;border-radius:10px;background:#eef1f4;color:#44515e}
+  .warn{color:#a3372d;font-weight:600}
+  small.hint{color:var(--muted)}
+</style></head>
+<body><div id="app">
+  <header>
+    <b>Grafo EUDI</b>
+    <input id="q" placeholder="buscar nodo…" size="18">
+    <label style="font-size:12px"><input type="checkbox" id="href"> ocultar <code>referencia</code></label>
+    <button id="relayout">re-ordenar</button>
+    <span id="chips"></span>
+    <small class="hint" id="count"></small>
+  </header>
+  <main><div id="cy"></div>
+    <aside id="side"><h2>Explorador del grafo</h2><div class="t">Pulsa un nodo para ver su ficha y relaciones. Colores = tipo de nodo. Aristas tipadas (mandata/perfila/usa…) en color; <code>referencia</code> en gris.</div></aside>
+  </main>
+</div>
+<script>
+const NODES=@@NODES@@, EDGES=@@EDGES@@;
+const TCOL={Estandar:"#378ADD",Perfil:"#1D9E75",InstrumentoLegal:"#BA7517",Concepto:"#7F77DD",Lista:"#888780",Proceso:"#D4537E",Despliegue:"#E24B4A",Requisito:"#639922"};
+const ECOL={"referencia":"#d3d8dd","mandatado-por":"#BA7517","mandata":"#BA7517","perfila":"#1D9E75","perfilado-por":"#1D9E75","usa":"#378ADD","define":"#7F77DD","ancla-en":"#D4537E"};
+const cy=cytoscape({container:document.getElementById("cy"),
+  elements:[...NODES,...EDGES],
+  style:[
+    {selector:"node",style:{"background-color":e=>TCOL[e.data("tipo")]||"#888780","label":"data(id)","font-size":"6px","color":"#223","text-wrap":"wrap","text-max-width":"80px","width":14,"height":14,"border-width":e=>e.data("inforce")==="false"?2.5:0,"border-color":"#E24B4A"}},
+    {selector:"edge",style:{"line-color":e=>ECOL[e.data("tipo")]||"#9aa3ab","width":e=>e.data("tipo")==="referencia"?0.6:1.6,"curve-style":"bezier","target-arrow-shape":"triangle","target-arrow-color":e=>ECOL[e.data("tipo")]||"#9aa3ab","arrow-scale":0.6,"opacity":e=>e.data("tipo")==="referencia"?0.5:0.95}},
+    {selector:"node.sel",style:{"border-width":3,"border-color":"#111"}},
+    {selector:".dim",style:{"opacity":0.08}}
+  ],
+  layout:{name:"cose",animate:false,nodeRepulsion:9000,idealEdgeLength:60,padding:30},
+  wheelSensitivity:0.25});
+
+// chips de tipo
+const types=[...new Set(NODES.map(n=>n.data.tipo))].sort();
+const chips=document.getElementById("chips");
+types.forEach(t=>{const c=document.createElement("span");c.className="chip";c.dataset.t=t;
+  c.innerHTML=`<span class="dot" style="background:${TCOL[t]||"#888"}"></span>${t}`;
+  c.onclick=()=>{c.classList.toggle("off");const on=!c.classList.contains("off");cy.nodes(`[tipo="${t}"]`).style("display",on?"element":"none");};
+  chips.appendChild(c);});
+document.getElementById("count").textContent=`${NODES.length} nodos · ${EDGES.length} aristas`;
+
+document.getElementById("href").onchange=e=>cy.edges('[tipo="referencia"]').style("display",e.target.checked?"none":"element");
+document.getElementById("relayout").onclick=()=>cy.layout({name:"cose",animate:false,nodeRepulsion:9000,idealEdgeLength:60}).run();
+document.getElementById("q").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const q=e.target.value.trim().toLowerCase();
+  cy.nodes().removeClass("dim");if(!q)return;const hit=cy.nodes().filter(n=>n.id().toLowerCase().includes(q));
+  if(hit.length){cy.nodes().not(hit).addClass("dim");cy.animate({center:{eles:hit},zoom:1.3},{duration:300});selNode(hit[0]);}});
+
+function selNode(n){cy.nodes().removeClass("sel");n.addClass("sel");const d=n.data();
+  const out=cy.edges(`[source="${d.id}"]`).map(e=>[e.data("tipo"),e.data("target"),"→"]);
+  const inc=cy.edges(`[target="${d.id}"]`).map(e=>[e.data("tipo"),e.data("source"),"←"]);
+  const rel=(arr)=>arr.sort((a,b)=>(a[0]==="referencia")-(b[0]==="referencia")||a[0].localeCompare(b[0]))
+     .map(([t,o,dir])=>`<div class="rel"><span class="pill" style="background:${(ECOL[t]||"#9aa3ab")}22;color:${ECOL[t]||"#55606a"}">${t}</span> ${dir} <b>${o}</b></div>`).join("");
+  document.getElementById("side").innerHTML=
+    `<h2>${d.id} ${d.inforce==="false"?'<span class="warn">· no en vigor</span>':''}</h2>`+
+    `<div class="t">${d.tipo}</div><dl>`+
+    `<dt>Título</dt><dd>${d.label||"—"}</dd>`+
+    `<dt>Fuente / ELI</dt><dd>${d.prov||"—"}</dd>`+
+    `<dt>Ficha</dt><dd><code>10-normas/${d.ruta}</code></dd></dl>`+
+    `<dt style="margin-top:12px;font-size:12px;color:var(--muted)">Relaciones salientes</dt>${rel(out)||'<small class="hint">—</small>'}`+
+    `<dt style="margin-top:10px;font-size:12px;color:var(--muted)">Relaciones entrantes</dt>${rel(inc)||'<small class="hint">—</small>'}`;}
+cy.on("tap","node",ev=>selNode(ev.target));
+cy.on("tap",ev=>{if(ev.target===cy)cy.nodes().removeClass("dim sel");});
+</script></body></html>
+"""
 
 def frontmatter(text):
     if not text.startswith("---"):
@@ -138,7 +222,18 @@ write_tsv("edges.tsv", ["src", "tipo", "dst"], edge_rows)
 write_tsv("requisitos.tsv", ["ficha", "clausula", "en_vigor", "anulado_por", "enunciado"], req_rows)
 write_tsv("conformidad.tsv", ["despliegue", "estado", "requisito", "nota"], conf_rows)
 
+# explorador visual autocontenido (se abre en el navegador, sin servidor)
+cy_nodes = [{"data": {"id": r[0], "tipo": r[1], "inforce": r[2],
+                      "prov": r[3], "ruta": r[4], "label": r[5]}} for r in node_rows]
+cy_edges = [{"data": {"id": f"e{i}", "source": r[0], "target": r[2], "tipo": r[1]}}
+            for i, r in enumerate(edge_rows)]
+html = EXPLORER_HTML.replace("@@NODES@@", json.dumps(cy_nodes, ensure_ascii=False)) \
+                    .replace("@@EDGES@@", json.dumps(cy_edges, ensure_ascii=False))
+with io.open(os.path.join(OUT_DIR, "explorer.html"), "w", encoding="utf-8") as f:
+    f.write(html)
+
 print("Grafo emitido en graph/:")
 print(f"  eudi-kg.ttl: {len(g)} tripletas")
 print(f"  nodes.tsv: {len(node_rows)}  |  edges.tsv: {len(edge_rows)}  |  "
       f"requisitos.tsv: {len(req_rows)}  |  conformidad.tsv: {len(conf_rows)}")
+print(f"  explorer.html: abre graph/explorer.html en el navegador")
