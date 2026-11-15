@@ -17,6 +17,7 @@ relations:
   - { tipo: referencia, destino: sd-jwt-rfc9901 }
   - { tipo: referencia, destino: sd-jwt-vc }
   - { tipo: referencia, destino: cnf-rfc7800 }
+  - { tipo: mandatado-por, destino: reg-2025-848 }
 ---
 
 # JWT — JSON Web Token (RFC 7519)

@@ -20,6 +20,7 @@ relations:
   - { tipo: referencia, destino: modelo-confianza-eudi }
   - { tipo: referencia, destino: perfiles-certificado-etsi }
   - { tipo: referencia, destino: etsi-119-612-trusted-lists }
+  - { tipo: mandatado-por, destino: reg-2026-1730 }
 ---
 
 # ETSI TS 119 411-8 — Políticas de certificado de acceso de relying parties EUDI (WRPAC)

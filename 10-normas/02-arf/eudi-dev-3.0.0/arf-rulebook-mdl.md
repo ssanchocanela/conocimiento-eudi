@@ -13,7 +13,7 @@ in_force: true
 provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
 relations:
   - { tipo: referencia, destino: arf-rulebook-pid }
-  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: perfila, destino: iso-18013-5-mdoc-mdl }
   - { tipo: referencia, destino: cbor-cose-base }
   - { tipo: referencia, destino: iso-18013-7-presentacion-online }
   - { tipo: referencia, destino: arf-vision-general }

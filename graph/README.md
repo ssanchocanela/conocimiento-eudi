@@ -22,11 +22,13 @@ pip install pyshacl                 # para el motor de conformidad
 python3 _tooling/conformance.py    # SHACL: integridad del grafo + conformidad (Despliegue vs Requisito)
 ```
 
-## Estado actual (2026-11-13)
-- ~121 nodos, 551 aristas, 3 requisitos, ~1035 tripletas.
-- Tipos de nodo: Estandar 68 · Perfil 23 · InstrumentoLegal 11 · Concepto 9 · Lista 8 · Proceso 1.
-- Pendiente: refinar las aristas `o:referencia` (generadas en masa desde wikilinks) a tipos
-  específicos (`mandata`/`perfila`/`usa`/…).
+## Estado actual (2026-11-15)
+- ~122 nodos, 573 aristas, 5 requisitos, ~1072 tripletas.
+- Tipos de nodo: Estandar · Perfil · InstrumentoLegal · Concepto · Lista · Proceso · Despliegue · Requisito.
+- Backbone semántico añadido: `mandatado-por` 21 (qué acto incorpora cada estándar), `usa` 15,
+  `perfila`/`perfilado-por` 9, `define`/`ancla-en`. El resto (`referencia`) son citas genéricas.
+- Refinar más aristas: edita las propuestas y aplícalas con `_tooling/apply_edges.py propuestas.txt`
+  (retipa `referencia` existentes o añade aristas tipadas, con validación de ids).
 
 ## Ejemplo: "¿es pre-auth-only conforme?" en SPARQL
 ```sparql

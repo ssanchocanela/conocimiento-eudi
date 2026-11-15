@@ -17,6 +17,7 @@ relations:
   - { tipo: referencia, destino: jades-119-182-1 }
   - { tipo: referencia, destino: asic-en-319-162 }
   - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
+  - { tipo: mandatado-por, destino: reg-2024-2979 }
 ---
 
 # CAdES — ETSI EN 319 122-1 (CAdES, firmas CMS avanzadas)

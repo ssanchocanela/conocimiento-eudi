@@ -21,6 +21,7 @@ relations:
   - { tipo: ancla-en, destino: etsi-119-612-trusted-lists }
   - { tipo: referencia, destino: etsi-119-472-3-emision }
   - { tipo: referencia, destino: referencias-normativas-desde-ias }
+  - { tipo: mandatado-por, destino: reg-2026-1731 }
 ---
 
 # OpenID4VC High Assurance Interoperability Profile (HAIP) 1.0

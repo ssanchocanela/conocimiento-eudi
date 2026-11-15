@@ -17,6 +17,7 @@ relations:
   - { tipo: referencia, destino: jades-119-182-1 }
   - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
   - { tipo: referencia, destino: firma-remota-qes }
+  - { tipo: mandatado-por, destino: reg-2024-2979 }
 ---
 
 > Ficha enriquecida a partir del **texto real** de ETSI EN 319 142-1 V1.2.1 (2024-01). Las citas entre

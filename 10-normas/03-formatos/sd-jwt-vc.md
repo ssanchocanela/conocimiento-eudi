@@ -13,6 +13,9 @@ in_force: true
 provenance: { instrumento: "draft-ietf-oauth-sd-jwt-vc-26 (base: SD-JWT = RFC 9901)", fecha_consulta: 2026-11-13 }
 relations:
   - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: mandatado-por, destino: reg-2026-1731 }
+  - { tipo: usa, destino: sd-jwt-rfc9901 }
+  - { tipo: usa, destino: cnf-rfc7800 }
 ---
 
 # SD-JWT VC (IETF) — credencial verificable basada en SD-JWT

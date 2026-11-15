@@ -15,6 +15,7 @@ relations:
   - { tipo: referencia, destino: cbor-rfc8949 }
   - { tipo: referencia, destino: cose-rfc9052-9053 }
   - { tipo: referencia, destino: token-status-list }
+  - { tipo: mandatado-por, destino: reg-2025-848 }
 ---
 
 # CWT (RFC 8392) — CBOR Web Token

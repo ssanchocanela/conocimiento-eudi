@@ -19,6 +19,7 @@ relations:
   - { tipo: referencia, destino: etsi-119-471-eaasp }
   - { tipo: referencia, destino: modelo-confianza-eudi }
   - { tipo: referencia, destino: perfiles-certificado-etsi }
+  - { tipo: mandatado-por, destino: reg-2024-2977 }
 ---
 
 # ETSI TS 119 472-1 — Atestación Electrónica de Atributos, Parte 1: requisitos generales

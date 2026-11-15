@@ -18,6 +18,7 @@ relations:
   - { tipo: referencia, destino: modelo-confianza-eudi }
   - { tipo: referencia, destino: etsi-119-602-trusted-list-datamodel }
   - { tipo: referencia, destino: perfiles-certificado-etsi }
+  - { tipo: mandatado-por, destino: permiso-conduccion-movil-mdl }
 ---
 
 # ETSI TS 119 412-6 V1.2.1 — Perfil de certificado para proveedores EUDI

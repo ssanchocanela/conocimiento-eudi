@@ -18,6 +18,7 @@ relations:
   - { tipo: referencia, destino: etsi-119-472-2-presentacion }
   - { tipo: referencia, destino: etsi-119-472-3-emision }
   - { tipo: referencia, destino: jades-119-182-1 }
+  - { tipo: mandatado-por, destino: reg-2026-1730 }
 ---
 
 # ETSI TS 119 475 — Atributos de registro de relying parties (WRPRC)

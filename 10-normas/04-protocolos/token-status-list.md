@@ -16,6 +16,7 @@ relations:
   - { tipo: referencia, destino: norevavail-rfc9608 }
   - { tipo: referencia, destino: openid4vci }
   - { tipo: referencia, destino: openid4vp }
+  - { tipo: mandatado-por, destino: reg-2026-1731 }
 ---
 
 # Token Status List (IETF) — estado/revocación de credenciales

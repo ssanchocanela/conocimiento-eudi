@@ -17,6 +17,7 @@ relations:
   - { tipo: referencia, destino: jades-119-182-1 }
   - { tipo: referencia, destino: creacion-validacion-en-319-102-1 }
   - { tipo: referencia, destino: asic-en-319-162 }
+  - { tipo: mandatado-por, destino: reg-2024-2979 }
 ---
 
 # XAdES — ETSI EN 319 132-1 (XAdES, firmas XML avanzadas)

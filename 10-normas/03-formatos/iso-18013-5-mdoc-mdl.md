@@ -13,8 +13,9 @@ in_force: true
 provenance: { instrumento: "ISO/IEC 18013-5:2021", fecha_consulta: 2026-11-13 }
 relations:
   - { tipo: referencia, destino: sd-jwt-vc }
-  - { tipo: referencia, destino: cbor-cose-base }
+  - { tipo: usa, destino: cbor-cose-base }
   - { tipo: referencia, destino: iso-18013-7-presentacion-online }
+  - { tipo: mandatado-por, destino: reg-2024-2982 }
 ---
 
 # ISO/IEC 18013-5 — mdoc / mDL (mso_mdoc)

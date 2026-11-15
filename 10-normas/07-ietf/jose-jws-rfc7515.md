@@ -17,6 +17,7 @@ relations:
   - { tipo: referencia, destino: sd-jwt-vc }
   - { tipo: referencia, destino: jwk-rfc7517 }
   - { tipo: referencia, destino: jwa-rfc7518 }
+  - { tipo: mandatado-por, destino: reg-2025-848 }
 requisitos:
   - { id: rfc7515-x5c-orden, en_vigor: true, enunciado: "la cadena x5c va ordenada: el certificado del firmante primero y cada uno certifica al anterior (RFC 7515 4.1.6)" }
 ---

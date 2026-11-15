@@ -16,6 +16,7 @@ relations:
   - { tipo: perfilado-por, destino: haip }
   - { tipo: usa, destino: siopv2-y-client-auth }
   - { tipo: referencia, destino: openid4vci }
+  - { tipo: mandatado-por, destino: reg-2026-1731 }
 ---
 
 # OpenID4VP — OpenID for Verifiable Presentations

@@ -12,8 +12,8 @@ node_type: Perfil
 in_force: true
 provenance: { instrumento: "ARF 3.0.0", fecha_consulta: 2026-11-13 }
 relations:
-  - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
-  - { tipo: referencia, destino: sd-jwt-vc }
+  - { tipo: perfila, destino: iso-18013-5-mdoc-mdl }
+  - { tipo: perfila, destino: sd-jwt-vc }
   - { tipo: referencia, destino: cbor-cose-base }
   - { tipo: referencia, destino: 00-indice-y-mapa-referencias }
   - { tipo: referencia, destino: arf-referencias-normativas }

@@ -14,6 +14,7 @@ provenance: { instrumento: "ISO/IEC TS 18013-7:2025 (2ª ed.; cancela y sustituy
 relations:
   - { tipo: referencia, destino: iso-18013-5-mdoc-mdl }
   - { tipo: referencia, destino: openid4vp }
+  - { tipo: mandatado-por, destino: reg-2024-2982 }
 ---
 
 # ISO/IEC TS 18013-7 — presentación online de mdoc

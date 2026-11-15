@@ -23,6 +23,7 @@ relations:
   - { tipo: referencia, destino: arf-rulebook-pid }
   - { tipo: referencia, destino: etsi-119-312-crypto-suites }
   - { tipo: referencia, destino: eccg-agreed-crypto-mechanisms-v2 }
+  - { tipo: usa, destino: cose-rfc9052-9053 }
 ---
 
 # CB-AdES — ETSI TS 119 152-1 (CBOR Advanced Electronic Signatures)
