@@ -22,6 +22,21 @@ pip install pyshacl                 # para el motor de conformidad
 python3 _tooling/conformance.py    # SHACL: integridad del grafo + conformidad (Despliegue vs Requisito)
 ```
 
+## Automatización (mantener el índice fresco)
+
+El grafo se **deriva** del front-matter, así que `graph/*.tsv` puede quedar desfasado si alguien edita
+fichas y no regenera. Dos redes de seguridad:
+
+- **Pre-commit hook** (`_tooling/hooks/pre-commit`): valida y regenera el índice en cada commit.
+  Actívalo una vez:
+  ```bash
+  git config core.hooksPath _tooling/hooks
+  # si pyyaml/rdflib no están en el python del sistema, apunta el hook a un venv:
+  #   PYTHON=/ruta/al/venv/bin/python  (exportado o en tu entorno)
+  ```
+- **CI** (`.github/workflows/graph.yml`): en cada push/PR valida la consistencia y **falla si el índice
+  committeado está desfasado** respecto a las fichas; además publica el informe de conformidad SHACL.
+
 ## Estado actual (2026-11-15)
 - ~122 nodos, 573 aristas, 5 requisitos, ~1072 tripletas.
 - Tipos de nodo: Estandar · Perfil · InstrumentoLegal · Concepto · Lista · Proceso · Despliegue · Requisito.

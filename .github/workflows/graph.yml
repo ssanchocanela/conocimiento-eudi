@@ -1,0 +1,27 @@
+name: graph
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install pyyaml rdflib pyshacl
+      - name: Validar consistencia del grafo
+        run: python3 _tooling/validate_graph.py
+      - name: Comprobar que el índice committeado no está desfasado
+        run: |
+          python3 _tooling/emit_graph.py
+          if ! git diff --exit-code graph/nodes.tsv graph/edges.tsv graph/requisitos.tsv graph/conformidad.tsv; then
+            echo "::error::El índice del grafo (graph/*.tsv) está desfasado respecto al front-matter. Ejecuta 'python3 _tooling/emit_graph.py' y commitea el resultado."
+            exit 1
+          fi
+      - name: Informe de conformidad (SHACL, informativo)
+        run: python3 _tooling/conformance.py

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Pre-commit del grafo de conocimiento (automatismo #1, ver graph/README.md).
+# 1) Valida la consistencia (bloquea el commit si hay aristas rotas o YAML inválido).
+# 2) Si hay dependencias (pyyaml+rdflib), regenera el índice y lo re-añade al commit,
+#    de modo que graph/*.tsv nunca quede desfasado respecto al front-matter.
+# Activar una vez:  git config core.hooksPath _tooling/hooks
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+PY="${PYTHON:-python3}"
+
+if ! "$PY" _tooling/validate_graph.py; then
+  echo "pre-commit: validate_graph.py falló — commit abortado. Corrige las aristas/YAML." >&2
+  exit 1
+fi
+
+if "$PY" -c "import yaml, rdflib" 2>/dev/null; then
+  "$PY" _tooling/emit_graph.py >/dev/null
+  git add graph/nodes.tsv graph/edges.tsv graph/requisitos.tsv graph/conformidad.tsv
+  echo "pre-commit: índice del grafo regenerado y añadido al commit." >&2
+else
+  echo "pre-commit: aviso — falta pyyaml/rdflib; no se regenera el índice localmente (lo hará la CI)." >&2
+fi
