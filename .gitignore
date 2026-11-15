@@ -4,3 +4,4 @@ _bundle-claude-project/*.zip
 norm-txt/
 graph/*.ttl
 !graph/shapes.ttl
+.venv/
