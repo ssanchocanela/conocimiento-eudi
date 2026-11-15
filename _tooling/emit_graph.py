@@ -61,6 +61,7 @@ EXPLORER_HTML = r"""<!doctype html>
     <input id="q" placeholder="buscar nodo…" size="18">
     <label style="font-size:12px"><input type="checkbox" id="href"> ocultar <code>referencia</code></label>
     <button id="relayout">re-ordenar</button>
+    <button id="png" title="descargar la vista como PNG">PNG</button>
     <select id="cmode" style="font-size:12px"><option value="tipo">color: por tipo</option><option value="acto">color: por acto</option></select>
     <label style="font-size:12px"><input type="checkbox" id="grp"> agrupar por acto</label>
     <span id="chips"></span>
@@ -126,6 +127,10 @@ function cluster(on){cy.batch(()=>{
     cy.remove(cy.nodes("[?isgrp]"));
   }});relayout();}
 document.getElementById("grp").onchange=e=>cluster(e.target.checked);
+
+// exportar la vista a PNG
+document.getElementById("png").onclick=()=>{const uri=cy.png({scale:2,full:true,bg:"#ffffff"});
+  const a=document.createElement("a");a.href=uri;a.download="grafo-eudi.png";document.body.appendChild(a);a.click();a.remove();};
 
 document.getElementById("href").onchange=e=>cy.edges('[tipo="referencia"]').style("display",e.target.checked?"none":"element");
 document.getElementById("relayout").onclick=()=>cy.layout({name:"cose",animate:false,nodeRepulsion:9000,idealEdgeLength:60}).run();
