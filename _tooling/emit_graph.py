@@ -83,7 +83,8 @@ const cy=cytoscape({container:document.getElementById("cy"),
     {selector:"node[?isgrp]",style:{"background-color":n=>ACTCOL[n.data("act")]||"#ccc","background-opacity":0.07,"border-width":1.2,"border-color":n=>ACTCOL[n.data("act")]||"#ccc","label":"data(label)","text-valign":"top","text-halign":"center","font-size":"11px","font-weight":"bold","color":n=>ACTCOL[n.data("act")]||"#555","shape":"round-rectangle","padding":"12px","text-margin-y":"-2px"}},
     {selector:"edge",style:{"line-color":e=>ECOL[e.data("tipo")]||"#9aa3ab","width":e=>e.data("tipo")==="referencia"?0.6:1.6,"curve-style":"bezier","target-arrow-shape":"triangle","target-arrow-color":e=>ECOL[e.data("tipo")]||"#9aa3ab","arrow-scale":0.6,"opacity":e=>e.data("tipo")==="referencia"?0.5:0.95}},
     {selector:"node.sel",style:{"border-width":3,"border-color":"#111"}},
-    {selector:".dim",style:{"opacity":0.08}}
+    {selector:".dim",style:{"opacity":0.08}},
+    {selector:".faded",style:{"opacity":0.13}}
   ],
   layout:{name:"cose",animate:false,nodeRepulsion:9000,idealEdgeLength:60,padding:30},
   wheelSensitivity:0.25});
@@ -117,8 +118,10 @@ function cluster(on){cy.batch(()=>{
   if(on){
     actsPresent.forEach(a=>{if(!cy.getElementById("grp-"+a).length)
       cy.add({group:"nodes",data:{id:"grp-"+a,label:actName(a),isgrp:true,act:a}});});
-    cy.nodes().forEach(n=>{if(n.data("isgrp"))return;const a=n2act[n.id()];if(a)n.move({parent:"grp-"+a});});
+    cy.nodes().forEach(n=>{if(n.data("isgrp"))return;const a=n2act[n.id()];if(a)n.move({parent:"grp-"+a});else n.addClass("faded");});
+    cy.edges().forEach(e=>{if(!n2act[e.data("source")]||!n2act[e.data("target")])e.addClass("faded");});
   }else{
+    cy.elements().removeClass("faded");
     cy.nodes().forEach(n=>{if(!n.data("isgrp"))n.move({parent:null});});
     cy.remove(cy.nodes("[?isgrp]"));
   }});relayout();}
