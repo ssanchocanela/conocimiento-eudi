@@ -1,0 +1,31 @@
+# Herramientas (`_tooling/`)
+
+Todo Python, dependencias abiertas (pip), sin binarios externos ni Node. El **Markdown es la fuente
+de verdad**; grafo, índice, explorador, PNG y shapes son derivados regenerables.
+
+| Script | Qué hace | Deps |
+|---|---|---|
+| `validate_graph.py` | Valida consistencia: aristas (destino existe, tipo en vocabulario), YAML del front-matter y refs de conformidad. Exit 1 si falla. | — (YAML opc.) |
+| `emit_graph.py` | Front-matter → `graph/`: `eudi-kg.ttl` (RDF), índice `*.tsv`, y `explorer.html` (visual). | pyyaml, rdflib |
+| `query_graph.py` | Consultas SPARQL de demostración sobre el grafo. | rdflib |
+| `graphrag.py` | Recuperación híbrida (léxico + travesía del grafo) → paquete de contexto. | — (stdlib) |
+| `conformance.py` | Motor SHACL: integridad del grafo + conformidad (Despliegue vs Requisito). | pyshacl, rdflib |
+| `apply_edges.py` | Aplica aristas tipadas propuestas al front-matter (retipa/añade, con validación). | — (stdlib) |
+| `render_graph.py` | PNG del grafo agrupado por acto, alta resolución, sin navegador. | matplotlib, networkx |
+| `watch_norms.py` | **Watcher #2**: detecta y LISTA qué fichas podrían estar desactualizadas (IETF automático vía datatracker; EUR-Lex/ETSI/ISO/OpenID como checklist manual con URL). No toca nada. | pyyaml |
+| `hooks/pre-commit` | Valida y regenera el índice en cada commit (activar: `git config core.hooksPath _tooling/hooks`). | — |
+
+Instalar todo de una vez (en un venv):
+```bash
+python3 -m venv .venv && .venv/bin/pip install pyyaml rdflib pyshacl matplotlib networkx
+```
+
+## El watcher (#2) en una línea
+```bash
+.venv/bin/python _tooling/watch_norms.py            # IETF en vivo + checklist manual
+.venv/bin/python _tooling/watch_norms.py --offline  # solo checklist (sin red)
+.venv/bin/python _tooling/watch_norms.py --json      # salida para CI
+```
+Salida: `⚠` posible versión nueva (RFC obsoleto / draft con revisión mayor o ya RFC), `❓` a comprobar
+manual (con URL), `✅` al día. **Es una lista de revisión: un humano verifica y actualiza la ficha.**
+Modelo semi-automático a propósito: la máquina detecta, el humano confirma (es normativa legal).
