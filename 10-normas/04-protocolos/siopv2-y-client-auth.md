@@ -2,8 +2,8 @@
 tema: SIOPv2 y autenticación de cliente (atestación, PAR, Resource Indicators)
 estado: borrador          # borrador | revisado | curado
 fuente: "mixto: SIOPv2 (OIDF) + drafts/RFCs IETF OAuth"
-version_norma: SIOPv2 1.0 Implementer's Draft; draft-ietf-oauth-attestation-based-client-auth-11 (sep 2026); RFC 8707; RFC 9126
-actualizado: 2026-11-12
+version_norma: SIOPv2 1.0 Implementer's Draft; draft-ietf-oauth-attestation-based-client-auth-12 (16 abr 2027); RFC 8707; RFC 9126
+actualizado: 2026-11-15
 responsable: "(por asignar)"
 tags: [siopv2, client-auth, attestation, par, resource-indicators, oauth2]
 capa: curado             # interno | curado
@@ -50,7 +50,7 @@ Agrupa cuatro especificaciones que aparecen alrededor de [[openid4vci]] y [[open
 
 ## Referencias
 - SIOPv2 (OIDF): https://openid.net/specs/openid-connect-self-issued-v2-1_0.html — Implementer's Draft (no Final).
-- Attestation-Based Client Auth: https://datatracker.ietf.org/doc/draft-ietf-oauth-attestation-based-client-auth/ — última rev **-11 (sep 2026)**, Standards Track (draft).
+- Attestation-Based Client Auth: https://datatracker.ietf.org/doc/draft-ietf-oauth-attestation-based-client-auth/ — última rev **-12 (16 abr 2027)**, Standards Track (draft).
 - RFC 8707 Resource Indicators for OAuth 2.0 (feb 2020, Proposed Standard): https://www.rfc-editor.org/rfc/rfc8707
 - RFC 9126 OAuth 2.0 Pushed Authorization Requests (sep 2021, Proposed Standard): https://www.rfc-editor.org/rfc/rfc9126
 - Material interno relacionado: "PDI POR (presentation during issuance)".
