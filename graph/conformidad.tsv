@@ -1,0 +1,4 @@
+despliegue	estado	requisito	nota
+despliegue-cebsi	incumple	etsi-119-472-3-emision__gen-req-4.1-04	PID AEAD entra por /authorize-challenge, no por PAR: no usa ninguno de los dos flujos OID4VCI que exige la norma
+despliegue-cebsi	incumple	jose-jws-rfc7515__rfc7515-x5c-orden	se acepta la cadena x5c desordenada
+despliegue-cebsi	incumple	ts-03-wallet-unit-attestation__tr-ka-4	la Key Attestation solo admite proof jwt, no attestation

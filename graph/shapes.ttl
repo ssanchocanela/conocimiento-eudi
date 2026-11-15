@@ -1,0 +1,54 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix o:       <https://w3id.org/eudi-kg/onto#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# ===== Integridad del grafo de conocimiento =====
+
+# Todo Requisito tiene exactamente una marca de validez booleana.
+o:RequisitoShape a sh:NodeShape ;
+    sh:targetClass o:Requisito ;
+    sh:property [
+        sh:path o:enVigor ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ;
+        sh:severity sh:Violation ;
+        sh:message "Requisito sin o:enVigor booleano (exactamente 1)" ] .
+
+# Toda anulación apunta a un InstrumentoLegal (no a cualquier nodo).
+o:AnulacionShape a sh:NodeShape ;
+    sh:targetObjectsOf o:anulado-por ;
+    sh:class o:InstrumentoLegal ;
+    sh:severity sh:Violation ;
+    sh:message "o:anulado-por debe apuntar a un InstrumentoLegal" .
+
+# Procedencia recomendada en estándares y perfiles (aviso, no bloquea).
+o:ProvEstandarShape a sh:NodeShape ;
+    sh:targetClass o:Estandar ;
+    sh:property [ sh:path dcterms:source ; sh:minCount 1 ;
+        sh:severity sh:Warning ; sh:message "Estandar sin procedencia (dcterms:source)" ] .
+
+o:ProvPerfilShape a sh:NodeShape ;
+    sh:targetClass o:Perfil ;
+    sh:property [ sh:path dcterms:source ; sh:minCount 1 ;
+        sh:severity sh:Warning ; sh:message "Perfil sin procedencia (dcterms:source)" ] .
+
+# ELI recomendada en instrumentos legales (aviso; algunos aún "por confirmar").
+o:EliShape a sh:NodeShape ;
+    sh:targetClass o:InstrumentoLegal ;
+    sh:property [ sh:path <http://www.w3.org/2002/07/owl#sameAs> ; sh:minCount 1 ;
+        sh:severity sh:Warning ; sh:message "InstrumentoLegal sin ELI (owl:sameAs a EUR-Lex)" ] .
+
+# ===== Conformidad: despliegue vs requisitos EN VIGOR =====
+
+# Un requisito EN VIGOR incumplido por algún Despliegue es una violación de conformidad.
+o:ConformidadShape a sh:NodeShape ;
+    sh:targetClass o:Requisito ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:severity sh:Violation ;
+        sh:message "Requisito EN VIGOR incumplido por {?dep}" ;
+        sh:select """
+            SELECT $this ?dep WHERE {
+                $this <https://w3id.org/eudi-kg/onto#enVigor> true .
+                ?dep  <https://w3id.org/eudi-kg/onto#incumple> $this .
+            }""" ] .

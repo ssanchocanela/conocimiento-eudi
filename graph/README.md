@@ -6,9 +6,11 @@ y [`../20-decisiones/adr-002-emision-grafo-rdf.md`](../20-decisiones/adr-002-emi
 
 Artefactos en `graph/`:
 - `eudi-kg.ttl` — grafo RDF/Turtle (SPARQL con rdflib). **Gitignored** (build).
-- `nodes.tsv`, `edges.tsv`, `requisitos.tsv` — **índice greppable committeado** que consume el
-  agente `eudi-normas` (Read/Grep) y el recuperador GraphRAG. Derivados, pero se committean como un
-  lockfile; **regenerar al cambiar front-matter**.
+- `nodes.tsv`, `edges.tsv`, `requisitos.tsv`, `conformidad.tsv` — **índice greppable committeado** que
+  consume el agente `eudi-normas` (Read/Grep) y el recuperador GraphRAG. Derivados, pero se committean
+  como un lockfile; **regenerar al cambiar front-matter**.
+- `shapes.ttl` — **shapes SHACL escritas a mano** (integridad del grafo + conformidad). Versionada,
+  NO es build.
 
 ```bash
 pip install pyyaml rdflib          # una vez (idealmente en un venv)
@@ -16,6 +18,8 @@ python3 _tooling/validate_graph.py # consistencia: aristas + vocabulario + YAML
 python3 _tooling/emit_graph.py     # -> graph/eudi-kg.ttl + nodes/edges/requisitos.tsv
 python3 _tooling/query_graph.py    # consultas SPARQL de demostración
 python3 _tooling/graphrag.py "pre-auth code grant conformidad"   # recuperación híbrida (sin deps)
+pip install pyshacl                 # para el motor de conformidad
+python3 _tooling/conformance.py    # SHACL: integridad del grafo + conformidad (Despliegue vs Requisito)
 ```
 
 ## Estado actual (2026-11-13)

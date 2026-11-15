@@ -25,6 +25,7 @@ cose-rfc9052-9053	Estandar	true	RFC 9052 (STD 96, ago 2022) + RFC 9053 (Informat
 creacion-validacion-en-319-102-1	Estandar	true	EN 319 102-1 V1.4.1 (2024-06) '(V1.3.1 2021-11 superada; V1.4.0 2024-03 fue solo el texto de aprobación EN)' · TS 119 172 serie (Parts 1-4)	06-firma-etsi/creacion-validacion-en-319-102-1.md	Creación y validación de firmas AdES — ETSI EN 319 102-1 (+ políticas TS 119 172)
 cwt-rfc8392	Estandar	true	RFC 8392 (Standards Track, mayo 2018)	07-ietf/cwt-rfc8392.md	CWT (RFC 8392) — CBOR Web Token
 dcql	Estandar	true	OpenID4VP 1.0 Final, seccion 6 (DCQL)	04-protocolos/dcql.md	DCQL — Digital Credentials Query Language
+despliegue-cebsi	Despliegue	true	Estado del codigo (contraste de la sesion 1, workspace eudi-workspace)	../conformidad/despliegue-cebsi.md	Despliegue CEBSI/FNMT — estado de conformidad (ejemplo, capa interna)
 dpop-rfc9449	Estandar	true	RFC 9449 (sept 2023, Proposed Standard)	07-ietf/dpop-rfc9449.md	DPoP (RFC 9449) — Demonstrating Proof of Possession
 eccg-agreed-crypto-mechanisms-v2	Estandar	true	ECCG Agreed Cryptographic Mechanisms v2.0 (abril 2025)	08-criptografia/eccg-agreed-crypto-mechanisms-v2.md	ECCG — Agreed Cryptographic Mechanisms v2.0 (mecanismos criptográficos acordados, ENISA/NCCAs)
 eidas2-reglamento	InstrumentoLegal	true	Reglamento (UE) 2024/1183, de 11 de abril de 2024 (DOUE 30-04-2024, serie L)	01-marco-legal/eidas2-reglamento.md	Reglamento (UE) 2024/1183 (eIDAS 2) — marco base de la EUDI Wallet

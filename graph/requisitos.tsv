@@ -2,3 +2,5 @@ ficha	clausula	en_vigor	anulado_por	enunciado
 etsi-119-472-3-emision	gen-req-4.1-03	true		la wallet soporta ambos grants (authz y pre-auth)
 etsi-119-472-3-emision	gen-req-4.1-04	true		el provider soporta al menos un grant
 etsi-119-472-3-emision	gen-req-4.1-05	false	reg-2026-1731	descartaba pre-auth para emision presencial / LoA alto
+jose-jws-rfc7515	rfc7515-x5c-orden	true		la cadena x5c va ordenada: el certificado del firmante primero y cada uno certifica al anterior (RFC 7515 4.1.6)
+ts-03-wallet-unit-attestation	tr-ka-4	true		el emisor acepta prueba de posesion jwt Y attestation para la Key Attestation (2026/1731 anexo III, TR_KA-4)

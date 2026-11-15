@@ -47,8 +47,8 @@ g = Graph()
 g.bind("kg", NODE); g.bind("req", REQ); g.bind("o", O)
 g.bind("owl", OWL); g.bind("dcterms", DCTERMS)
 
-node_rows, edge_rows, req_rows = [], [], []   # para los TSV
-nodes = edges = reqs = 0
+node_rows, edge_rows, req_rows, conf_rows = [], [], [], []   # para los TSV
+nodes = edges = reqs = confs = 0
 
 # 1) instrumentos legales desde el tracker (ELI + label)
 tracker = os.path.join(BASE, "01-marco-legal/_tracker-eur-lex.md")
@@ -67,8 +67,12 @@ if os.path.exists(tracker):
                           "01-marco-legal/_tracker-eur-lex.md", clean(nombre)])
         nodes += 1
 
-# 2) fichas tipadas
-for path in sorted(glob.glob(os.path.join(BASE, "**", "*.md"), recursive=True)):
+# 2) fichas tipadas de 10-normas/ y, si existe, conformidad/ (nodos Despliegue)
+paths = sorted(glob.glob(os.path.join(BASE, "**", "*.md"), recursive=True))
+CONF_DIR = os.path.join(ROOT, "conformidad")
+if os.path.isdir(CONF_DIR):
+    paths += sorted(glob.glob(os.path.join(CONF_DIR, "**", "*.md"), recursive=True))
+for path in paths:
     with io.open(path, encoding="utf-8") as f:
         text = f.read()
     if "node_type:" not in text:
@@ -110,6 +114,14 @@ for path in sorted(glob.glob(os.path.join(BASE, "**", "*.md"), recursive=True)):
             g.add((rnode, O["anulado-por"], NODE[str(anul)]))
         req_rows.append([nid, str(rq["id"]), str(env).lower(), clean(anul), enun])
         reqs += 1
+    for cf in (fm.get("conformidad") or []):
+        if not isinstance(cf, dict) or "requisito" not in cf:
+            continue
+        estado = str(cf.get("estado", "incumple"))
+        pred = O.implementa if estado == "implementa" else O.incumple
+        g.add((subj, pred, REQ[str(cf["requisito"])]))
+        conf_rows.append([nid, estado, str(cf["requisito"]), clean(cf.get("nota"))])
+        confs += 1
     nodes += 1
 
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -124,7 +136,9 @@ def write_tsv(name, header, rows):
 write_tsv("nodes.tsv", ["id", "node_type", "in_force", "provenance_o_eli", "ruta", "label"], node_rows)
 write_tsv("edges.tsv", ["src", "tipo", "dst"], edge_rows)
 write_tsv("requisitos.tsv", ["ficha", "clausula", "en_vigor", "anulado_por", "enunciado"], req_rows)
+write_tsv("conformidad.tsv", ["despliegue", "estado", "requisito", "nota"], conf_rows)
 
 print("Grafo emitido en graph/:")
 print(f"  eudi-kg.ttl: {len(g)} tripletas")
-print(f"  nodes.tsv: {len(node_rows)}  |  edges.tsv: {len(edge_rows)}  |  requisitos.tsv: {len(req_rows)}")
+print(f"  nodes.tsv: {len(node_rows)}  |  edges.tsv: {len(edge_rows)}  |  "
+      f"requisitos.tsv: {len(req_rows)}  |  conformidad.tsv: {len(conf_rows)}")

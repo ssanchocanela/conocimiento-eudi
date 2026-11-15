@@ -15,6 +15,8 @@ relations:
   - { tipo: referencia, destino: openid4vci }
   - { tipo: referencia, destino: token-status-list }
   - { tipo: referencia, destino: ts-01-trust-mark }
+requisitos:
+  - { id: tr-ka-4, en_vigor: true, enunciado: "el emisor acepta prueba de posesion jwt Y attestation para la Key Attestation (2026/1731 anexo III, TR_KA-4)" }
 ---
 
 # TS3 - Specification of Wallet Unit Attestations (WUA) used in issuance of PID and Attestations
