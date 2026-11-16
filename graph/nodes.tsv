@@ -18,6 +18,16 @@ arf-vision-general	Perfil	true	ARF v3.0.0 (2026-07-23)	02-arf/arf-vision-general
 asic-en-319-162	Estandar	true	EN 319 162-1 V1.1.1 (2016-04) · EN 319 162-2 V1.1.1 (2016-04)	06-firma-etsi/asic-en-319-162.md	ASiC — ETSI EN 319 162 (contenedores de firma asociados)
 attestation-based-client-auth-draft	Estandar	true	draft-ietf-oauth-attestation-based-client-auth-12 (expira 16 abr 2027; Standards Track)	07-ietf/attestation-based-client-auth-draft.md	Attestation-Based Client Auth (draft IETF) — Wallet Attestation
 cades-en-319-122	Estandar	true	ETSI EN 319 122-1 V1.3.1 (2023-06)	06-firma-etsi/cades-en-319-122.md	CAdES — ETSI EN 319 122-1 (firmas CMS avanzadas)
+caso-age-verification	CasoDeUso	true	CE — Age Verification Manual (digital-building-blocks, pág. 930450954)	10-casos-de-uso/caso-age-verification.md	Caso de uso — Verificación de edad (Age Verification)
+caso-dtc-travel	CasoDeUso	true	CE — Digital Travel Credential Manual (digital-building-blocks, pág. 930451772)	10-casos-de-uso/caso-dtc-travel.md	Caso de uso — Digital Travel Credential (DTC)
+caso-ehic	CasoDeUso	true	CE — EHIC Manual (digital-building-blocks, pág. 930453001)	10-casos-de-uso/caso-ehic.md	Caso de uso — Tarjeta Sanitaria Europea (EHIC) digital
+caso-eprescription	CasoDeUso	true	CE — ePrescription Manual (digital-building-blocks, pág. 930452930)	10-casos-de-uso/caso-eprescription.md	Caso de uso — Receta electrónica (ePrescription) vía Health ID
+caso-esignature	CasoDeUso	true	CE — e-signature Manual (digital-building-blocks, pág. 930452287)	10-casos-de-uso/caso-esignature.md	Caso de uso — Firma electrónica (eSignature / QES) con la EUDI Wallet
+caso-identificacion-proximidad	CasoDeUso	true	CE — Identification in proximity scenarios Manual (digital-building-blocks, pág. 930451396)	10-casos-de-uso/caso-identificacion-proximidad.md	Caso de uso — Identificación en escenarios de proximidad
+caso-mdl	CasoDeUso	true	CE — mobile driving licence Manual (digital-building-blocks, pág. 929202846)	10-casos-de-uso/caso-mdl.md	Caso de uso — Permiso de conducir móvil (mDL)
+caso-payment-authentication	CasoDeUso	true	CE — Payment Authentication Manual (digital-building-blocks, pág. 935397429)	10-casos-de-uso/caso-payment-authentication.md	Caso de uso — Autenticación de pagos (Payment Authentication / SCA)
+caso-pid-identificacion	CasoDeUso	true	CE — PID Identification Manual (digital-building-blocks, pág. 930451131)	10-casos-de-uso/caso-pid-identificacion.md	Caso de uso — Identificación basada en PID en servicios online
+catalogo-casos-de-uso	Concepto	true	CE — EU Digital Identity Wallet / Use case manuals (digital-building-blocks, Confluence público)	10-casos-de-uso/catalogo-casos-de-uso.md	Catálogo oficial de casos de uso de la EUDI Wallet (Use case manuals de la Comisión Europea)
 cbor-cose-base	Estandar	true	RFC 8949 (CBOR, STD 94); RFC 9052 (COSE estructuras, STD 96) + RFC 9053 (COSE algoritmos); RFC 9360 (certificados X.509 en COSE)	03-formatos/cbor-cose-base.md	Bases CBOR (RFC 8949) y COSE (RFC 9052/9053) para mdoc
 cbor-rfc8949	Estandar	true	RFC 8949 (STD 94, diciembre 2020; obsoleta RFC 7049)	07-ietf/cbor-rfc8949.md	CBOR (RFC 8949) — codificación binaria base de mdoc
 cnf-rfc7800	Estandar	true	RFC 7800	07-ietf/cnf-rfc7800.md	cnf — Proof-of-Possession Key Semantics (RFC 7800)

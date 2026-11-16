@@ -74,7 +74,7 @@ EXPLORER_HTML = r"""<!doctype html>
 </div>
 <script>
 const NODES=@@NODES@@, EDGES=@@EDGES@@;
-const TCOL={Estandar:"#378ADD",Perfil:"#1D9E75",InstrumentoLegal:"#BA7517",Concepto:"#7F77DD",Lista:"#888780",Proceso:"#D4537E",Despliegue:"#E24B4A",Requisito:"#639922"};
+const TCOL={Estandar:"#378ADD",Perfil:"#1D9E75",InstrumentoLegal:"#BA7517",Concepto:"#7F77DD",Lista:"#888780",Proceso:"#D4537E",Despliegue:"#E24B4A",Requisito:"#639922",CasoDeUso:"#2BA6A0"};
 const ECOL={"referencia":"#d3d8dd","mandatado-por":"#BA7517","mandata":"#BA7517","perfila":"#1D9E75","perfilado-por":"#1D9E75","usa":"#378ADD","define":"#7F77DD","ancla-en":"#D4537E","tieneRequisito":"#b4b2a9","anulado-por":"#E24B4A","incumple":"#E24B4A","implementa":"#639922"};
 const cy=cytoscape({container:document.getElementById("cy"),
   elements:[...NODES,...EDGES],
