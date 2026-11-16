@@ -14,6 +14,8 @@ Sube estos ficheros de `_bundle-claude-project/` (regenerados con `regenerar.sh`
 - `02-arf.md` — ARF v3.0.0 (documento, anexos, rulebooks, TS1–TS14).
 - `03-estandares.md` — formatos, protocolos, confianza/PKI, firma ETSI.
 - `03b-ietf-cripto-servicios.md` — IETF (JOSE/OAuth/CBOR/COSE/X509), cripto, servicios de confianza.
+- `05-casos-de-uso.md` — casos de uso oficiales de la CE (catálogo de 20 + 9 manuales publicados:
+  PID, eSignature, mDL, proximidad, pagos/SCA, edad, DTC, ePrescription, EHIC) con su mapeo a atestación y norma.
 
 **Capa de equipo (elige según audiencia):**
 - Project **interno** (equipo) → añade `04-equipo-interno.md` (incluye `30-interno` y decisiones).

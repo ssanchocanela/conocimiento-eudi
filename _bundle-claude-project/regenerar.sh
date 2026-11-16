@@ -18,6 +18,7 @@ bundle 01-marco-legal.md 10-normas/00-indice-y-mapa-referencias.md 10-normas/REA
 bundle 02-arf.md 10-normas/02-arf
 bundle 03-estandares.md 10-normas/03-formatos 10-normas/04-protocolos 10-normas/05-confianza-pki 10-normas/06-firma-etsi
 bundle 03b-ietf-cripto-servicios.md 10-normas/07-ietf 10-normas/08-criptografia 10-normas/09-servicios-confianza
+bundle 05-casos-de-uso.md 10-normas/10-casos-de-uso
 bundle 04-equipo-interno.md 20-decisiones 30-interno 40-curado README.md
 bundle 04-curado-publicable.md 40-curado 20-decisiones
 
