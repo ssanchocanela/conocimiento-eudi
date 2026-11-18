@@ -16,6 +16,9 @@ Sube estos ficheros de `_bundle-claude-project/` (regenerados con `regenerar.sh`
 - `03b-ietf-cripto-servicios.md` — IETF (JOSE/OAuth/CBOR/COSE/X509), cripto, servicios de confianza.
 - `05-casos-de-uso.md` — casos de uso oficiales de la CE (catálogo de 20 + 9 manuales publicados:
   PID, eSignature, mDL, proximidad, pagos/SCA, edad, DTC, ePrescription, EHIC) con su mapeo a atestación y norma.
+- `06-normativa-satelite.md` — capa jurídica nacional (ES) y UE adyacente: admin-e (Leyes 39/40/2015, RD 203/2021),
+  identidad/DNI (RD 255/2025, LO 4/2015), servicios de confianza (Ley 6/2020), ENS/ENI, accesibilidad,
+  protección de datos (RGPD/LOPDGDD/AEPD), IA (AI Act) y LSSI — cada una con su enganche al ecosistema EUDI.
 
 **Capa de equipo (elige según audiencia):**
 - Project **interno** (equipo) → añade `04-equipo-interno.md` (incluye `30-interno` y decisiones).
