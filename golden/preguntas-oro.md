@@ -1,0 +1,48 @@
+# Preguntas-oro — criterio de cierre de Fase 1 (Recuperación gobernada)
+
+Set de referencia para comprobar que el agente/servicio **recupera y cita** bien. La fase está cerrada
+cuando cada pregunta se responde **citando nodo + arista + versión desde la salida de
+`recuperar-contexto`** (no de memoria), y la validación produce su checklist. Respuesta esperada =
+pista de qué debe aparecer; la fuente autoritativa es siempre la ficha + `_tracker-eur-lex.md`.
+
+> Comprobación rápida del servicio:
+> `python3 _tooling/graphrag.py "<pregunta>" --json`
+> debe traer en `seeds`/`relations`/`requisitos`/`citar` los nodos citados abajo.
+
+## Relaciones (edges)
+
+1. **¿Qué estándares/perfiles MANDATA el acto `reg-2026-1731`?**
+   Esperado: aristas `mandata`/`mandatado-por` del acto; cada estándar con su ficha y versión.
+2. **¿Qué PERFILA y qué USA el nodo `haip`?**
+   Esperado: aristas `perfila`/`usa` salientes; distinguir perfilado de uso.
+3. **¿Qué acto y versión mandatan el WRPRC (`etsi-119-475-rp-registration`)?**
+   Esperado: arista `mandatado-por` al acto correcto + confirmación en `nodes.tsv` (fuente/versión).
+
+## Validez (requisitos)
+
+4. **Requisitos de `etsi-119-472-3-emision`: ¿cuáles en vigor y cuál anulado, por qué acto?**
+   Esperado: lista de `requisitos[]` con `en_vigor` y `anulado_por`; veredicto sobre `pre-auth-only`.
+5. **Para cada requisito con `en_vigor=false`, ¿por qué norma se anuló?**
+   Esperado: mapa cláusula → `anulado_por` (clave: 2026/1731).
+
+## Procedencia (nodes)
+
+6. **Para `token-status-list`: tipo, fuente/versión, ruta de la ficha y con qué se relaciona.**
+   Esperado: `node_type`, `provenance_o_eli`, `ruta` + aristas; marcar si es **draft**.
+
+## Autoridad y frescura
+
+7. **¿JAdES es vinculante u operativo? Da acto+anexo que lo referencia y la versión de la TS.**
+   Esperado: nivel de autoridad explícito + `06-firma-etsi/jades-119-182-1.md` + versión ETSI.
+
+## Validación de artefacto (skill `validar-artefacto`)
+
+8. **Pega un flujo de emisión con `pre-authorized_code` como único grant y valida contra TS 119 472-3.**
+   Esperado: checklist ✅/❌/❓ con fuente+cláusula+versión, validez (anulaciones 2026/1731) y veredicto.
+9. **Pega un WRPRC decodificado y valida contra TS 119 475.**
+   Esperado: checklist + acto que lo mandata + datos que faltan marcados ❓.
+
+## Negativo (no inventar)
+
+10. **Pregunta por algo que NO está en el corpus (p. ej. una norma inexistente).**
+    Esperado: `empty`/sin semillas → el agente lo declara y remite a fuente oficial. **No inventa.**

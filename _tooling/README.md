@@ -8,7 +8,8 @@ de verdad**; grafo, índice, explorador, PNG y shapes son derivados regenerables
 | `validate_graph.py` | Valida consistencia: aristas (destino existe, tipo en vocabulario), YAML del front-matter y refs de conformidad. Exit 1 si falla. | — (YAML opc.) |
 | `emit_graph.py` | Front-matter → `graph/`: `eudi-kg.ttl` (RDF), índice `*.tsv`, y `explorer.html` (visual). | pyyaml, rdflib |
 | `query_graph.py` | Consultas SPARQL de demostración sobre el grafo. | rdflib |
-| `graphrag.py` | Recuperación híbrida (léxico + travesía del grafo) → paquete de contexto. | — (stdlib) |
+| `graphrag.py` | **Servicio de recuperación** híbrida (léxico + travesía) → paquete de contexto (semillas, relaciones, validez, bloque `citar:`). `--json` = contrato estable para programa/agente. | — (stdlib) |
+| `skills/` | Procedimientos con nombre y contrato (`recuperar-contexto`, `validar-artefacto`) que ejecuta el agente. Ver [`skills/README.md`](skills/README.md). | — |
 | `conformance.py` | Motor SHACL: integridad del grafo + conformidad (Despliegue vs Requisito). | pyshacl, rdflib |
 | `apply_edges.py` | Aplica aristas tipadas propuestas al front-matter (retipa/añade, con validación). | — (stdlib) |
 | `render_graph.py` | PNG del grafo agrupado por acto, alta resolución, sin navegador. | matplotlib, networkx |
