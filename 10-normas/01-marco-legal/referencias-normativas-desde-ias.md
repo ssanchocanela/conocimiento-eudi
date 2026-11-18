@@ -14,6 +14,7 @@ provenance: { instrumento: "Anexos de 2024/2977, 2024/2979, 2024/2981, 2024/2982
 relations:
   - { tipo: referencia, destino: implementing-acts-mapa }
   - { tipo: referencia, destino: eidas2-reglamento }
+  - { tipo: referencia, destino: referencias-tecnicas-eidas-peppelinux }
 ---
 
 # Referencias normativas — qué estándar técnico referencia cada Implementing Act
@@ -25,6 +26,8 @@ El **mapa que conecta ley↔técnica**: tabla de qué norma técnica (ISO, ETSI,
 Es el **entregable puente** entre [[implementing-acts-mapa]] (qué acto hace qué) y las fichas técnicas de `03-formatos`, `04-protocolos`, `05-confianza-pki`, `06-firma-etsi`. Si una ficha técnica dice "implementamos ISO 18013-5", aquí se ve **qué acto lo exige** y en qué anexo.
 
 AVISO de fuente: los literales de anexo se han contrastado contra resúmenes estructurados por acto (tracker regulatorio) porque las páginas HTML de EUR-Lex no se dejaban extraer; **los números concretos de versión deben verificarse contra el PDF oficial** antes de citar en una entrega. Marcado "(sin confirmar)" lo no verificado de primera mano.
+
+> **Corroboración externa:** [[referencias-tecnicas-eidas-peppelinux]] contiene la extracción automática (herramienta de peppelinux) de las citas acto→spec con versión y CELEX para 28 actos. Úsalo como segunda fuente para contrastar versiones aquí; ante discrepancia, **gana EUR-Lex**, no la extracción automática.
 
 ## Cómo funciona (lo real, no la teoría)
 

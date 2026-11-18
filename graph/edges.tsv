@@ -547,6 +547,17 @@ pkce-rfc7636	referencia	openid4vci
 pkce-rfc7636	referencia	par-rfc9126
 referencias-normativas-desde-ias	referencia	eidas2-reglamento
 referencias-normativas-desde-ias	referencia	implementing-acts-mapa
+referencias-normativas-desde-ias	referencia	referencias-tecnicas-eidas-peppelinux
+referencias-tecnicas-eidas-peppelinux	referencia	_tracker-eur-lex
+referencias-tecnicas-eidas-peppelinux	referencia	implementing-acts-mapa
+referencias-tecnicas-eidas-peppelinux	referencia	referencias-normativas-desde-ias
+referencias-tecnicas-eidas-peppelinux	referencia	reg-2024-2977
+referencias-tecnicas-eidas-peppelinux	referencia	reg-2024-2979
+referencias-tecnicas-eidas-peppelinux	referencia	reg-2024-2980
+referencias-tecnicas-eidas-peppelinux	referencia	reg-2024-2982
+referencias-tecnicas-eidas-peppelinux	referencia	reg-2025-848
+referencias-tecnicas-eidas-peppelinux	referencia	reg-2026-1730
+referencias-tecnicas-eidas-peppelinux	referencia	reg-2026-1731
 sd-jwt-rfc9901	referencia	cnf-rfc7800
 sd-jwt-rfc9901	referencia	jose-jws-rfc7515
 sd-jwt-rfc9901	referencia	jwk-thumbprint-rfc7638

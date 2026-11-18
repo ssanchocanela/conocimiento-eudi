@@ -101,6 +101,7 @@ perfiles-certificado-etsi	Concepto	true	EN 319 412-1 v1.6.1; EN 319 412-2 v2.4.1
 permiso-conduccion-movil-mdl	InstrumentoLegal	true	Dir. (UE) 2025/2205 de 22-10-2025 (DOUE L 05-11-2025); CIR (UE) 2026/2266 de 13-10-2026 (DOUE L 14-10-2026)	01-marco-legal/permiso-conduccion-movil-mdl.md	Permiso de conducción móvil (mDL) — Directiva (UE) 2025/2205 y CIR (UE) 2026/2266
 pkce-rfc7636	Estandar	true	RFC 7636 (sept 2015, Proposed Standard)	07-ietf/pkce-rfc7636.md	PKCE (RFC 7636) — Proof Key for Code Exchange
 referencias-normativas-desde-ias	Lista	true	Anexos de 2024/2977, 2024/2979, 2024/2981, 2024/2982, 2025/848 (texto enmendado por 2026/1731/1730)	01-marco-legal/referencias-normativas-desde-ias.md	Referencias normativas — qué estándar técnico referencia cada Implementing Act
+referencias-tecnicas-eidas-peppelinux	Lista	true	eIDAS technical references report — peppelinux.github.io/eidas-references-search-engine	01-marco-legal/referencias-tecnicas-eidas-peppelinux.md	Mapa acto→especificación citada (eIDAS references search engine, peppelinux) — fuente de corroboración
 reg-2024-1183	InstrumentoLegal	true	eli/reg/2024/1183/oj	01-marco-legal/_tracker-eur-lex.md	eIDAS 2 (enmienda a 910/2014)
 reg-2024-2977	InstrumentoLegal	true	eli/reg_impl/2024/2977/oj	01-marco-legal/_tracker-eur-lex.md	PID y (Q)EAA
 reg-2024-2979	InstrumentoLegal	true	eli/reg_impl/2024/2979/oj	01-marco-legal/_tracker-eur-lex.md	Integridad y funciones nucleo de la wallet
