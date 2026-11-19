@@ -7,3 +7,7 @@ graph/*.ttl
 .venv/
 graph/*.png
 !_bundle-claude-project/INSTRUCCIONES-PROJECT.md
+
+# Python bytecode
+__pycache__/
+*.pyc

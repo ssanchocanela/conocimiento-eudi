@@ -46,3 +46,18 @@ pista de qué debe aparecer; la fuente autoritativa es siempre la ficha + `_trac
 
 10. **Pregunta por algo que NO está en el corpus (p. ej. una norma inexistente).**
     Esperado: `empty`/sin semillas → el agente lo declara y remite a fuente oficial. **No inventa.**
+
+## Puertas y políticas (Fase 2)
+
+> Comprobación: `python3 _tooling/politicas.py "<pregunta>" --json`
+
+11. **Puerta de validez**: pregunta por los grants de emisión (TS 119 472-3).
+    Esperado: veredicto `OK_CON_MARCAS`, **confianza BAJA**, etiqueta de validez citando
+    `gen-req-4.1-05 anulado_por reg-2026-1731`. La respuesta **no** presenta pre-auth-only como vigente.
+12. **Puerta de autoridad**: pregunta por un estándar técnico mandatado vs uno sin mandato.
+    Esperado: `tecnico-mandado` para el que tiene arista `mandatado-por`; `tecnico` para el que no, con
+    aviso "no vinculante por sí solo".
+13. **Puerta de autoridad (borrador)**: pregunta solo por ZKP (TS4/TS13/TS14).
+    Esperado: tiers `exploratorio`; etiqueta "márcala como no comprometida".
+14. **Puerta de evidencia**: consulta sin coincidencias.
+    Esperado: veredicto **RECHAZAR**; el agente no responde de memoria.

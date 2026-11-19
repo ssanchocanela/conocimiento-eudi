@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "actualizado": "2026-11-19",
+  "descripcion": "Políticas ejecutables del brain EUDI (puertas antes de la inferencia). Formaliza, de forma auditable, las reglas que el agente eudi-normas ya aplicaba en prosa. Enforce: _tooling/politicas.py sobre el paquete de contexto de graphrag.",
+
+  "derivacion_autoridad": {
+    "_comentario": "Tier derivado de la fuente (provenance_o_eli) + node_type + aristas. Orden de evaluación: exploratorio > borrador > vinculante > operativo > tecnico.",
+    "exploratorio_ids": ["ts-04-zkp", "ts-13-zkp-circuitos-aritmeticos", "ts-14-zkp-firmas-multimensaje"],
+    "borrador_marcadores": ["draft", "working draft", "v0.0", "wd ", "internet-draft"],
+    "vinculante_marcadores": ["reglamento (ue)", "implementing regulation", "implementing act", "(eu) 20", "(ue) 20"],
+    "operativo_marcadores": ["arf"],
+    "_resto": "Si no casa ninguno y es un estándar técnico (ISO/ETSI/IETF/OpenID) → 'tecnico'. Un 'tecnico' con arista mandatado-por hacia un acto → 'tecnico-mandado' (su uso está respaldado por un mandato vinculante)."
+  },
+
+  "puertas": {
+    "evidencia": {
+      "min_semillas": 1,
+      "al_fallar": "rechazar",
+      "mensaje": "Sin fichas recuperadas: declara que el tema no está en el corpus y remite a la fuente oficial. No inventes."
+    },
+    "validez": {
+      "fuente": "requisitos.tsv (nivel de cláusula); in_force de nodo hoy es uniformemente true y NO es señal fiable",
+      "si_requisito_anulado_en_contexto": "marcar",
+      "regla": "Nunca presentes como vigente un requisito con en_vigor=false; di por qué norma se anuló (anulado_por). Clave: 2026/1731, 2026/1730, 2026/1735."
+    },
+    "autoridad": {
+      "si_solo_borrador_o_exploratorio": "marcar_exploratorio",
+      "claim_vinculante_requiere": "El estándar técnico solo es exigible a través del acto que lo mandata (arista mandatado-por). Sin ese mandato, no afirmes exigibilidad legal: 'técnico, no vinculante por sí solo'.",
+      "separar_norma_de_practica": "La experiencia de 30-interno/40-curado es ejemplo, no requisito legal."
+    },
+    "confianza": {
+      "_derivada": "No es un score ML; se deriva de la mezcla de autoridad y validez del contexto.",
+      "alta": "hay fuente vinculante o técnica-mandada, sin requisitos anulados relevantes, con fuente/ELI verificable",
+      "media": "se apoya en técnico no mandado u operativo (ARF), o faltan datos",
+      "baja": "solo borrador/exploratorio, o sin cita fuerte, o hay requisito anulado sin resolver"
+    },
+    "coste": {
+      "_alcance": "Declaración + topes de amplitud de recuperación (lo exigible hoy). El medidor por consulta/dominio en tiempo real es Fase 3 (Context Engine).",
+      "max_k": 8,
+      "max_hops": 2,
+      "al_exceder": "recortar a los topes y avisar"
+    }
+  },
+
+  "humano_requerido": [
+    "obligación legal concreta sobre un caso real",
+    "afirmación de conformidad legal plena",
+    "cualquier cosa que parezca asesoría jurídica"
+  ],
+
+  "niveles_autoridad_glosario": {
+    "vinculante": "Reglamento (UE) 2024/1183 + Implementing Acts. Da acto + anexo/artículo.",
+    "tecnico-mandado": "Estándar técnico (ISO/ETSI/IETF/OpenID) mandatado por un acto: exigible a través de ese acto.",
+    "tecnico": "Estándar técnico final sin mandato conocido en el grafo: referencia técnica, no obligación legal por sí sola.",
+    "operativo": "ARF v3.0.0 y sus HLR/TS: el más detallado, pero informativo/no vinculante.",
+    "borrador": "Drafts IETF, versiones ETSI V0.0.x: puede cambiar; avisa.",
+    "exploratorio": "ZKP de TS4/TS13/TS14 y similares: exploratorio, no comprometido."
+  }
+}

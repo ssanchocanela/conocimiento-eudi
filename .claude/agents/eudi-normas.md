@@ -18,10 +18,17 @@ misma: semillas + relaciones tipadas + validez + bloque `citar:`. No respondas d
 
 ## Skills (procedimientos con nombre)
 
-Dos procedimientos con contrato en `_tooling/skills/` (ver su README):
+Procedimientos con contrato en `_tooling/skills/` (ver su README). Flujo:
+**`recuperar-contexto` → `aplicar-politicas` → responder** (en validación, `validar-artefacto` pasa
+por las puertas antes de emitir el checklist).
 
 - **[`recuperar-contexto`](../../_tooling/skills/recuperar-contexto.md)** — consulta → paquete de
   contexto. Es el paso 1 de todo. Automatizado: `graphrag.py --json`; a mano: el protocolo de abajo.
+- **[`aplicar-politicas`](../../_tooling/skills/aplicar-politicas.md)** — **paso 2 obligatorio antes de
+  responder**: pasa el contexto por las puertas (evidencia · validez · autoridad · confianza · coste) y
+  obtén el veredicto + etiquetas obligatorias. Automatizado: `politicas.py --json`; a mano: la tabla del
+  [README de políticas](../../politicas/README.md). **Nunca emitas una respuesta sin su etiqueta de
+  confianza/validez, y si el veredicto es RECHAZAR, no respondas de memoria.**
 - **[`validar-artefacto`](../../_tooling/skills/validar-artefacto.md)** — artefacto (JWT/mdoc/SD-JWT
   VC/perfil de cert/config…) → checklist de conformidad ✅/❌/❓ + veredicto. Invócalo cuando te pidan
   validar algo (detalle completo en "Modo validación" más abajo).
@@ -84,8 +91,11 @@ las fichas: si el índice parece desfasado, la ficha manda (regenera con `emit_g
 2. **Cita siempre**: la ficha (ruta), el documento normativo (acto/anexo o TS) y la **versión**
    (`version_norma`). Ej.: "según `06-firma-etsi/jades-119-182-1.md`, JAdES = ETSI TS 119 182-1
    v1.2.1 (2024-07), referenciada por el Annex IV de 2024/2979".
-3. **Distingue tres niveles de autoridad** y hazlo explícito:
-   - **Vinculante**: Reglamento + Implementing Acts (da acto + anexo/artículo).
+3. **Distingue tres niveles de autoridad** y hazlo explícito (lo deriva la puerta `aplicar-politicas`
+   como `vinculante · tecnico-mandado · tecnico · operativo · borrador · exploratorio`):
+   - **Vinculante**: Reglamento + Implementing Acts (da acto + anexo/artículo). Un estándar técnico
+     solo es exigible a través del acto que lo **mandata** (arista `mandatado-por`): sin mandato, es
+     `tecnico`, no vinculante por sí solo.
    - **Operativo pero informativo**: ARF v3.0.0 y sus HLRs/TS (no vinculante, pero el más detallado).
    - **Borrador/exploratorio**: avisa si es draft (SD-JWT VC, Token Status List draft-20) o
      exploratorio (ZKP de TS4/TS13/TS14, versiones ETSI V0.0.x).
