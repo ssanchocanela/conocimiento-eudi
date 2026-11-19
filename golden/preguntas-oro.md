@@ -52,8 +52,12 @@ pista de qué debe aparecer; la fuente autoritativa es siempre la ficha + `_trac
 > Comprobación: `python3 _tooling/politicas.py "<pregunta>" --json`
 
 11. **Puerta de validez**: pregunta por los grants de emisión (TS 119 472-3).
-    Esperado: veredicto `OK_CON_MARCAS`, **confianza BAJA**, etiqueta de validez citando
-    `gen-req-4.1-05 anulado_por reg-2026-1731`. La respuesta **no** presenta pre-auth-only como vigente.
+    Esperado: veredicto `OK_CON_MARCAS`, **confianza ALTA** (hay requisito anulado, pero **resuelto y
+    explicado**: la regla de BAJA solo aplica si quedara sin resolver), etiqueta de validez citando
+    `gen-req-4.1-05 anulado_por reg-2026-1731`. Clave de lectura: la cláusula anulada era la **restricción**
+    (exigía presencia física para pre-auth y descartaba pre-auth para LoA HIGH); al quedar **Void** por
+    2026/1731, **pre-auth-only es conforme**. La marca obligatoria es que esa restricción de presencia
+    física/LoA HIGH **ya no está vigente** — no al revés.
 12. **Puerta de autoridad**: pregunta por un estándar técnico mandatado vs uno sin mandato.
     Esperado: `tecnico-mandado` para el que tiene arista `mandatado-por`; `tecnico` para el que no, con
     aviso "no vinculante por sí solo".
