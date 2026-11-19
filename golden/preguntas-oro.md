@@ -61,3 +61,18 @@ pista de qué debe aparecer; la fuente autoritativa es siempre la ficha + `_trac
     Esperado: tiers `exploratorio`; etiqueta "márcala como no comprometida".
 14. **Puerta de evidencia**: consulta sin coincidencias.
     Esperado: veredicto **RECHAZAR**; el agente no responde de memoria.
+
+## Context Engine (Fase 3)
+
+> Comprobación: `python3 _tooling/contexto.py "<intencion>" [--rol R] [--dominio D] --json`
+
+15. **Enrutado de intención**: pregunta "¿sigue en vigor pre-auth?" vs "¿qué mandata reg-2026-1731?".
+    Esperado: `intencion_detectada` = `validez` y `relacion` respectivamente; `k`/`hops` acordes.
+16. **Exposición por rol**: misma consulta con `--rol copiloto-ciudadano` vs `--rol desarrollador`.
+    Esperado: para el copiloto, `exposicion.semillas_ocultadas` incluye `despliegue-cebsi` (Despliegue);
+    para el desarrollador, no se oculta nada.
+17. **Presupuesto**: consulta amplia con `--rol copiloto-ciudadano` (tope 6000).
+    Esperado: `presupuesto.recortado=true` si excede; `estimado` ≤ `tope`.
+18. **Caché "optimiza, no define"**: misma situación dos veces seguidas.
+    Esperado: 1ª `cache.hit=false`, 2ª `cache.hit=true`, mismo `contexto`. Tras regenerar el grafo
+    (`emit_graph.py`), `version_corpus` cambia y vuelve a `miss`.

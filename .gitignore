@@ -11,3 +11,6 @@ graph/*.png
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Caché del Context Engine (Fase 3)
+.cache/

@@ -50,8 +50,17 @@ def tier_de(seed, mandatado, pol):
 
 
 def evaluar(query, hops=1, k=5):
+    """Recupera y evalúa (camino directo)."""
     pol = load_policy()
     pkg = retrieve(query, hops=hops, k=k)
+    return evaluar_paquete(pkg, k=k, hops=hops, pol=pol)
+
+
+def evaluar_paquete(pkg, k=5, hops=1, pol=None):
+    """Evalúa un paquete de contexto YA recuperado. Lo usa contexto.py para no recuperar dos veces."""
+    if pol is None:
+        pol = load_policy()
+    query = pkg.get("query", "")
     puertas = pol["puertas"]
 
     # qué nodos tienen arista entrante mandatado-por (o saliente mandata) -> respaldo de mandato

@@ -35,10 +35,18 @@ aplicaba en prosa. Es la Fase 2 del brain (ver [`../20-decisiones/adr-007-puerta
   [`aplicar-politicas`](../_tooling/skills/aplicar-politicas.md) siguiendo esta tabla sobre el contexto
   que recuperó.
 
+## Secciones añadidas en Fase 3
+
+`politicas.json` también declara, para el Context Engine (`_tooling/contexto.py`, ver
+[ADR-008](../20-decisiones/adr-008-context-engine.md)):
+
+- **`exposicion`** — qué puede ver cada **rol** (filtro por prefijo de ruta y `node_type`). Ej.:
+  `copiloto-ciudadano` no ve `Despliegue` ni `../conformidad/` / `../30-interno/`.
+- **`presupuesto`** — topes de coste (tokens aprox) por rol/dominio que el motor hace cumplir recortando.
+
 ## Alcance (honesto)
 
-- **Puertas + políticas**: construidas y exigibles hoy sobre el paquete de contexto.
-- **Control de coste**: aquí es **declaración + topes de recuperación**. El **medidor en tiempo real**
-  (tope por consulta y por dominio, con contabilidad) pertenece al **Context Engine (Fase 3)**: no hay
-  runtime que sirva consultas con un contador todavía.
+- **Puertas + políticas + exposición por rol**: construidas y exigibles hoy.
+- **Control de coste**: en Fase 2 era declaración; en Fase 3 el motor lo **mide y recorta** (proxy de
+  tokens). El **medidor por consumidor/tenant real** (contabilidad, euros) es **Fase 4**.
 - No sustituye el juicio humano para obligaciones legales concretas (ver `humano_requerido`).

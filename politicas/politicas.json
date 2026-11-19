@@ -48,6 +48,21 @@
     "cualquier cosa que parezca asesoría jurídica"
   ],
 
+  "exposicion": {
+    "_comentario": "Qué puede ver cada rol (Fase 3). El rol es una etiqueta de entrada; la identidad criptográfica es Fase 4. Se filtra por prefijo de ruta y por node_type sobre las semillas recuperadas.",
+    "_default": { "deny_rutas": [], "deny_node_types": [] },
+    "desarrollador": { "deny_rutas": [], "deny_node_types": [] },
+    "validador": { "deny_rutas": [], "deny_node_types": [] },
+    "copiloto-ciudadano": { "deny_rutas": ["../conformidad/", "../30-interno/"], "deny_node_types": ["Despliegue"] }
+  },
+
+  "presupuesto": {
+    "_unidad": "tokens aproximados del contexto ensamblado (proxy: tamaño de fichas semilla + paquete serializado). No son euros ni el coste del LLM; es lo que el motor controla. El medidor por consumidor/tenant real es Fase 4.",
+    "default": { "max_tokens": 12000, "max_fichas": 6 },
+    "por_rol": { "copiloto-ciudadano": { "max_tokens": 6000, "max_fichas": 4 } },
+    "por_dominio": {}
+  },
+
   "niveles_autoridad_glosario": {
     "vinculante": "Reglamento (UE) 2024/1183 + Implementing Acts. Da acto + anexo/artículo.",
     "tecnico-mandado": "Estándar técnico (ISO/ETSI/IETF/OpenID) mandatado por un acto: exigible a través de ese acto.",

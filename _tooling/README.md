@@ -10,7 +10,8 @@ de verdad**; grafo, índice, explorador, PNG y shapes son derivados regenerables
 | `query_graph.py` | Consultas SPARQL de demostración sobre el grafo. | rdflib |
 | `graphrag.py` | **Servicio de recuperación** híbrida (léxico + travesía) → paquete de contexto (semillas, relaciones, validez, bloque `citar:`). `--json` = contrato estable para programa/agente. | — (stdlib) |
 | `politicas.py` | **Puertas antes de la inferencia**: evalúa el paquete de contexto (evidencia·validez·autoridad·confianza·coste) → veredicto + etiquetas. Política en [`../politicas/`](../politicas/README.md). `--json` para programa/agente. | — (stdlib) |
-| `skills/` | Procedimientos con nombre y contrato (`recuperar-contexto`, `aplicar-politicas`, `validar-artefacto`) que ejecuta el agente. Ver [`skills/README.md`](skills/README.md). | — |
+| `contexto.py` | **Context Engine (Fase 3)**: `ensamblar(situación)` compone graphrag+politicas y añade enrutado de intención, filtrado por rol, medidor de coste y caché → *Context Product*. `--json`. | — (stdlib) |
+| `skills/` | Procedimientos con nombre y contrato (`ensamblar-contexto`, `recuperar-contexto`, `aplicar-politicas`, `validar-artefacto`) que ejecuta el agente. Ver [`skills/README.md`](skills/README.md). | — |
 | `conformance.py` | Motor SHACL: integridad del grafo + conformidad (Despliegue vs Requisito). | pyshacl, rdflib |
 | `apply_edges.py` | Aplica aristas tipadas propuestas al front-matter (retipa/añade, con validación). | — (stdlib) |
 | `render_graph.py` | PNG del grafo agrupado por acto, alta resolución, sin navegador. | matplotlib, networkx |

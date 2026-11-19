@@ -19,9 +19,14 @@ misma: semillas + relaciones tipadas + validez + bloque `citar:`. No respondas d
 ## Skills (procedimientos con nombre)
 
 Procedimientos con contrato en `_tooling/skills/` (ver su README). Flujo:
-**`recuperar-contexto` → `aplicar-politicas` → responder** (en validación, `validar-artefacto` pasa
-por las puertas antes de emitir el checklist).
+**`ensamblar-contexto(situación)` → responder** (que contiene recuperar + puertas), o en detalle
+**`recuperar-contexto` → `aplicar-politicas` → responder**. En validación, `validar-artefacto` pasa por
+las puertas antes de emitir el checklist.
 
+- **[`ensamblar-contexto`](../../_tooling/skills/ensamblar-contexto.md)** — **punto de entrada**: dada
+  una situación (intención + rol + paso + dominio) ensambla el *Context Product* (contexto + puertas +
+  exposición por rol + presupuesto + caché). Contiene a los dos siguientes. Automatizado:
+  `contexto.py --json`; a mano: recuperar → filtrar por rol → políticas.
 - **[`recuperar-contexto`](../../_tooling/skills/recuperar-contexto.md)** — consulta → paquete de
   contexto. Es el paso 1 de todo. Automatizado: `graphrag.py --json`; a mano: el protocolo de abajo.
 - **[`aplicar-politicas`](../../_tooling/skills/aplicar-politicas.md)** — **paso 2 obligatorio antes de
