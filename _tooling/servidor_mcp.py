@@ -32,8 +32,9 @@ if HERE not in sys.path:
 
 from contexto import ensamblar
 from graphrag import retrieve
-from politicas import evaluar
+from politicas import evaluar, load_policy
 from identidad import principal_desde_entorno, AutenticacionError
+import contador
 
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_INFO = {"name": "brain-eudi", "version": "0.1.0"}
@@ -126,6 +127,23 @@ def _rol_efectivo(arg_rol):
     return principal_actual().get("rol")
 
 
+def _servir_con_cuota(sit, usar_cache=True):
+    """Capa de servicio: cuota del tenant ANTES de servir, registro DESPUÉS. El motor no ve el tenant.
+    Si se excede la cuota, devuelve un veredicto CUOTA_EXCEDIDA sin ensamblar contexto."""
+    pol = load_policy()
+    tenant = principal_actual().get("tenant", "local")
+    chk = contador.verificar(tenant, pol)
+    if not chk["ok"]:
+        return {"veredicto": "CUOTA_EXCEDIDA", "tenant": tenant,
+                "motivo": chk["motivo"], "uso": chk["uso"], "cuota": chk["cuota"]}
+    prod = ensamblar(sit, usar_cache=usar_cache)
+    contador.registrar(tenant, sit.get("rol"), contador.situacion_hash(sit),
+                       prod["presupuesto"]["estimado"], prod["puertas"]["veredicto"],
+                       prod["presupuesto"]["recortado"])
+    prod["tenant"] = tenant
+    return prod
+
+
 def tool_ensamblar_contexto(args):
     sit = {"intencion": args["intencion"]}
     rol = _rol_efectivo(args.get("rol"))
@@ -135,7 +153,7 @@ def tool_ensamblar_contexto(args):
         sit["dominio"] = args["dominio"]
     if args.get("paso"):
         sit["paso"] = args["paso"]
-    return ensamblar(sit, usar_cache=args.get("usar_cache", True))
+    return _servir_con_cuota(sit, usar_cache=args.get("usar_cache", True))
 
 
 def tool_recuperar_contexto(args):
@@ -153,9 +171,10 @@ def tool_validar_artefacto(args):
         sit["rol"] = rol
     if args.get("dominio"):
         sit["dominio"] = args["dominio"]
-    prod = ensamblar(sit, usar_cache=True)
-    prod["nota"] = ("Contexto normativo para validar. El checklist ✅/❌/❓ lo compone el agente "
-                    "con el skill validar-artefacto sobre este contexto; no hay validación cripto aquí.")
+    prod = _servir_con_cuota(sit, usar_cache=True)
+    if prod.get("veredicto") != "CUOTA_EXCEDIDA":
+        prod["nota"] = ("Contexto normativo para validar. El checklist ✅/❌/❓ lo compone el agente "
+                        "con el skill validar-artefacto sobre este contexto; no hay validación cripto aquí.")
     return prod
 
 

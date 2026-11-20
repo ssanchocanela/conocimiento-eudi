@@ -47,9 +47,11 @@ aplicaba en prosa. Es la Fase 2 del brain (ver [`../20-decisiones/adr-007-puerta
 ## Alcance (honesto)
 
 - **Puertas + políticas + exposición por rol**: construidas y exigibles hoy.
-- **Control de coste**: en Fase 2 era declaración; en Fase 3 el motor lo **mide y recorta** (proxy de
-  tokens). El **medidor por consumidor/tenant real** (contabilidad por tenant, cuotas) es **Fase 4**.
-- **Fase 4 (diseñada, aún sin implementar)**: servicio **MCP**, **identidad** consumidor→rol/tenant,
-  **contador + cuotas** por tenant (`cuotas` en `politicas.json`, `consumidores.json`) y **callback** de
-  proceso — ver [`../20-decisiones/adr-009-servicio-identidad-proceso.md`](../20-decisiones/adr-009-servicio-identidad-proceso.md).
+- **Control de coste**: en Fase 2 era declaración; en Fase 3 el motor lo **mide y recorta** por llamada
+  (proxy de tokens); en Fase 4 el **contador por tenant** (`contador.py`) añade **contabilidad + cuotas
+  diarias** (`cuotas` en este JSON) exigidas en la capa de servicio → `CUOTA_EXCEDIDA`. Sigue siendo
+  proxy, no euros.
+- **Fase 4 (en curso)**: servicio **MCP** (`servidor_mcp.py`), **identidad** consumidor→rol/tenant
+  (`identidad.py` + `consumidores.json`) y **contador + cuotas** por tenant — **hechos**; **callback** de
+  proceso pendiente. Ver [`../20-decisiones/adr-009-servicio-identidad-proceso.md`](../20-decisiones/adr-009-servicio-identidad-proceso.md).
 - No sustituye el juicio humano para obligaciones legales concretas (ver `humano_requerido`).

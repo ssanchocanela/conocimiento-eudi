@@ -63,6 +63,12 @@
     "por_dominio": {}
   },
 
+  "cuotas": {
+    "_unidad": "Contabilidad por tenant y día (UTC), enforce en la capa de servicio (servidor_mcp vía contador.py), no en el motor. Proxy: llamadas servidas y tokens estimados del Context Product. NO son euros ni coste del LLM; el medidor real por facturación es infra aparte. Al exceder: veredicto CUOTA_EXCEDIDA y no se sirve contexto. Más específico gana: por_tenant > default.",
+    "default": { "llamadas_dia": 2000, "tokens_dia": 4000000 },
+    "por_tenant": { "portal-rep": { "llamadas_dia": 500, "tokens_dia": 1000000 } }
+  },
+
   "niveles_autoridad_glosario": {
     "vinculante": "Reglamento (UE) 2024/1183 + Implementing Acts. Da acto + anexo/artículo.",
     "tecnico-mandado": "Estándar técnico (ISO/ETSI/IETF/OpenID) mandatado por un acto: exigible a través de ese acto.",
