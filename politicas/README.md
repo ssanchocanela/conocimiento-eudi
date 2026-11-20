@@ -57,5 +57,10 @@ aplicaba en prosa. Es la Fase 2 del brain (ver [`../20-decisiones/adr-007-puerta
 - **Fase 4b (hecha)**: servidor de red **HTTP** (`servidor_http.py`) con **auth por petición**
   (`Authorization: Bearer` → `Principal`, 401 fail-closed) sobre el mismo núcleo; cuota por tenant y
   exposición por rol salen gratis (preguntas-oro 23-25). Sin TLS en el proceso (tras proxy inverso);
-  mTLS/EUDI siguen siendo costuras. Ver [`../20-decisiones/adr-010-servidor-de-red-http.md`](../20-decisiones/adr-010-servidor-de-red-http.md).
+  mTLS sigue siendo costura. Ver [`../20-decisiones/adr-010-servidor-de-red-http.md`](../20-decisiones/adr-010-servidor-de-red-http.md).
+- **Identidad EUDI (hecha, ADR-011)**: backend `eudi` (`eudi_vp.py`) que verifica una presentación
+  **SD-JWT VC** + **cadena de mandato** (`mandatado-por`, TS 119 471/472) → `Principal`. La trust-list
+  EUDI y los mapeos `vct_rol`/`poder_rol` van en `trust_eudi.json` (gitignored; `.sample` versionado).
+  Verificación real salvo la **firma** (hook; por defecto no verificada, `exigir_firma` para fail-closed).
+  Preguntas-oro 26-29. Ver [`../20-decisiones/adr-011-costura-identidad-eudi.md`](../20-decisiones/adr-011-costura-identidad-eudi.md).
 - No sustituye el juicio humano para obligaciones legales concretas (ver `humano_requerido`).

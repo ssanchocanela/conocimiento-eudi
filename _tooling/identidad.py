@@ -63,7 +63,9 @@ def autenticar(cred, modo="estatico", consumidores=None):
     - `estatico`: `cred` es un token; se busca en `consumidores["tokens"]`. Token desconocido o vacío
       → AutenticacionError (fail-closed: un token inválido NO se convierte en principal privilegiado).
     - `mtls`: COSTURA, no implementada (CN del certificado → tenant).
-    - `eudi`: COSTURA, no implementada (credencial verificable + cadena de delegación).
+    - `eudi`: presentación **SD-JWT VC + cadena de mandato** → Principal (ADR-011, `eudi_vp.py`).
+      Verificación real salvo la **firma**, que es un hook (por defecto no verificada, flag en el
+      Principal). `cred` = dict {credencial, mandatos?}, su forma compacta base64url-JSON, o un SD-JWT VC.
     """
     if modo == "estatico":
         if not cred:
@@ -76,8 +78,16 @@ def autenticar(cred, modo="estatico", consumidores=None):
     if modo == "mtls":
         raise AutenticacionError("backend mTLS no implementado (costura Fase 4): CN del cert → tenant")
     if modo == "eudi":
-        raise AutenticacionError("backend EUDI no implementado (costura Fase 4): presentación de "
-                                 "credencial verificable + cadena de delegación")
+        # Backend EUDI (ADR-011): presentación SD-JWT VC + cadena de mandato → Principal.
+        # La verificación (formato, disclosures, validez, trust-list, mandato) es real en stdlib;
+        # la FIRMA es un hook (por defecto no verificada, flag en el Principal). Ver eudi_vp.py.
+        from eudi_vp import autenticar_eudi, VerificacionError
+        try:
+            # Devuelve el Principal íntegro (tenant/rol/scopes + firma_verificada/cadena/vct): no se
+            # normaliza para no perder el flag de firma ni la cadena de mandato verificada.
+            return autenticar_eudi(cred)
+        except VerificacionError as e:
+            raise AutenticacionError(f"presentación EUDI rechazada: {e}")
     raise AutenticacionError(f"modo de identidad desconocido: {modo}")
 
 

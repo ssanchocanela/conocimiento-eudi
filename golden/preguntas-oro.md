@@ -120,3 +120,24 @@ pista de qué debe aparecer; la fuente autoritativa es siempre la ficha + `_trac
     Esperado: cada respuesta lleva el **tenant/rol de SU principal** (el copiloto oculta `Despliegue`;
     tenants distintos no se mezclan entre hilos) y el **contador anota en el libro de cada tenant** por
     separado. La identidad es **por petición**, no por lanzamiento.
+
+## Costura de identidad EUDI (SD-JWT VC) (ADR-011)
+
+> Comprobación: `_tooling/eudi_vp.py --demo`, o `identidad.autenticar(presentacion, modo="eudi")`.
+> Criterio de cierre del ADR-011. La firma es un hook (por defecto no verificada).
+
+26. **Presentación válida → Principal con rol del mandato**: un SD-JWT VC de un representante + un
+    mandato `representacion-ciudadano` otorgado por `portal-rep`.
+    Esperado: `autenticar_eudi()` resuelve la cadena mandante→mandatario y devuelve
+    `Principal{tenant: portal-rep, rol: copiloto-ciudadano}` con `firma_verificada=false` y la `cadena`.
+    El tenant es la **raíz** (entidad representada), el rol viene del **poder** del mandato.
+27. **Puertas de verificación (fail-closed)**: cada una debe **rechazar**: (a) *disclosure* **forjada**
+    (digest no anclado en `_sd`); (b) `iss` **fuera de la trust-list**; (c) credencial **caducada**
+    (`exp`); (d) `exigir_firma=True` **sin** verificador enchufado; (e) **cadena de mandato rota**
+    (mandato otorgado a otro `mandatario`).
+28. **Hook de firma**: con un verificador de firma enchufado (`registrar_verificador_firma`) que
+    valida, el `Principal` sale con **`firma_verificada=true`** y pasa aun con `exigir_firma=True`. Sin
+    hook, `firma_verificada=false` (costura stdlib).
+29. **End-to-end identidad→motor**: `identidad.autenticar(pres, modo="eudi")` → el motor recibe **solo**
+    `{tenant, rol}` y aplica la **exposición de ese rol** (el copiloto oculta `Despliegue`). La
+    credencial nunca llega al motor.

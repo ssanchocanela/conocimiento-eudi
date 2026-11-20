@@ -17,3 +17,5 @@ __pycache__/
 
 # Credenciales reales del brain (Fase 4): solo se versiona el .sample
 politicas/consumidores.json
+# Trust-list EUDI real (ADR-011): solo se versiona el .sample
+politicas/trust_eudi.json

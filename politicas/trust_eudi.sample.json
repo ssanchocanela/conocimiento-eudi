@@ -1,0 +1,30 @@
+{
+  "_nota": "Lista de confianza EUDI (DEMO) para la costura de identidad eudi (ADR-011). Copia a trust_eudi.json (gitignored) y ajusta. En real esto es una Trusted List/LOTL ETSI TS 119 612 con cadenas de firma; aqui es un fichero local. 'clave' null = sin material de clave -> el hook de firma NO puede verificar (costura). vct_rol y poder_rol mapean la credencial/mandato al rol del brain.",
+  "issuers": {
+    "https://issuer.pid.example.eu": {
+      "nombre": "PID Provider (demo)",
+      "formatos": ["dc+sd-jwt"],
+      "clave": null
+    },
+    "https://issuer.attest.example.eu": {
+      "nombre": "Attestation Provider (demo)",
+      "formatos": ["dc+sd-jwt"],
+      "clave": null
+    },
+    "https://registro.mandatos.example.eu": {
+      "nombre": "Registro de mandatos (demo)",
+      "formatos": ["dc+sd-jwt"],
+      "clave": null
+    }
+  },
+  "vct_rol": {
+    "eu.europa.ec.eudi.pid.1": "copiloto-ciudadano",
+    "eu.europa.ec.eudi.dev_attestation.1": "desarrollador",
+    "eu.europa.ec.eudi.validator_attestation.1": "validador"
+  },
+  "poder_rol": {
+    "representacion-ciudadano": "copiloto-ciudadano",
+    "desarrollo": "desarrollador",
+    "validacion": "validador"
+  }
+}
