@@ -14,3 +14,6 @@ __pycache__/
 
 # Caché del Context Engine (Fase 3)
 .cache/
+
+# Credenciales reales del brain (Fase 4): solo se versiona el .sample
+politicas/consumidores.json

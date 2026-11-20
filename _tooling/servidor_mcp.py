@@ -33,6 +33,7 @@ if HERE not in sys.path:
 from contexto import ensamblar
 from graphrag import retrieve
 from politicas import evaluar
+from identidad import principal_desde_entorno, AutenticacionError
 
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_INFO = {"name": "brain-eudi", "version": "0.1.0"}
@@ -43,14 +44,11 @@ def log(*a):
     print("[servidor_mcp]", *a, file=sys.stderr, flush=True)
 
 
-# --- COSTURA DE IDENTIDAD (Fase 4) ------------------------------------------------
+# --- IDENTIDAD (Fase 4) -----------------------------------------------------------
 def principal_actual():
-    """Principal resuelto por lanzamiento. Costura: identidad.py lo sustituirá por
-    token/mTLS/EUDI resolviendo la credencial del consumidor. El motor solo ve {tenant, rol}."""
-    return {
-        "tenant": os.environ.get("BRAIN_TENANT", "local"),
-        "rol": os.environ.get("BRAIN_ROL"),  # None => el motor usa su defecto (desarrollador)
-    }
+    """Principal resuelto por lanzamiento, delegado en identidad.py (backend token + costuras
+    mTLS/EUDI). Orden: BRAIN_TOKEN → BRAIN_TENANT/BRAIN_ROL → anónimo. El motor solo ve {tenant, rol}."""
+    return principal_desde_entorno()
 
 
 # --- DEFINICIÓN DE HERRAMIENTAS ---------------------------------------------------
@@ -229,7 +227,11 @@ def serve(inp=None, outp=None):
     """Bucle MCP sobre stdio: lee mensajes JSON delimitados por línea y responde."""
     inp = inp or sys.stdin
     outp = outp or sys.stdout
-    pr = principal_actual()
+    try:
+        pr = principal_actual()
+    except AutenticacionError as e:
+        log(f"ERROR de identidad al arrancar (fail-closed): {e}")
+        sys.exit(2)
     log(f"brain MCP listo · principal tenant={pr['tenant']} rol={pr['rol'] or '(defecto motor)'}")
     for line in inp:
         line = line.strip()

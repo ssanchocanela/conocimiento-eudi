@@ -1,0 +1,8 @@
+{
+  "_doc": "Mapa de credenciales del brain (Fase 4, backend 'estatico'). COPIA este fichero a 'consumidores.json' (gitignored) y pon tokens reales. El motor recibe el Principal resuelto, nunca el token. 'rol' gobierna exposición y presupuesto (ver politicas.json). 'scopes' es informativo por ahora. Tokens de ejemplo: NO usar en nada que no sea desarrollo local.",
+  "tokens": {
+    "demo-dev-0000": { "tenant": "acme", "rol": "desarrollador", "scopes": ["ensamblar", "recuperar", "politicas", "validar"] },
+    "demo-validador-0000": { "tenant": "acme", "rol": "validador", "scopes": ["ensamblar", "validar"] },
+    "demo-ciudadano-0000": { "tenant": "portal-rep", "rol": "copiloto-ciudadano", "scopes": ["ensamblar"] }
+  }
+}
