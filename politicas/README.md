@@ -48,5 +48,8 @@ aplicaba en prosa. Es la Fase 2 del brain (ver [`../20-decisiones/adr-007-puerta
 
 - **Puertas + políticas + exposición por rol**: construidas y exigibles hoy.
 - **Control de coste**: en Fase 2 era declaración; en Fase 3 el motor lo **mide y recorta** (proxy de
-  tokens). El **medidor por consumidor/tenant real** (contabilidad, euros) es **Fase 4**.
+  tokens). El **medidor por consumidor/tenant real** (contabilidad por tenant, cuotas) es **Fase 4**.
+- **Fase 4 (diseñada, aún sin implementar)**: servicio **MCP**, **identidad** consumidor→rol/tenant,
+  **contador + cuotas** por tenant (`cuotas` en `politicas.json`, `consumidores.json`) y **callback** de
+  proceso — ver [`../20-decisiones/adr-009-servicio-identidad-proceso.md`](../20-decisiones/adr-009-servicio-identidad-proceso.md).
 - No sustituye el juicio humano para obligaciones legales concretas (ver `humano_requerido`).

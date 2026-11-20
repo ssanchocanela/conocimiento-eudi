@@ -80,3 +80,25 @@ pista de qué debe aparecer; la fuente autoritativa es siempre la ficha + `_trac
 18. **Caché "optimiza, no define"**: misma situación dos veces seguidas.
     Esperado: 1ª `cache.hit=false`, 2ª `cache.hit=true`, mismo `contexto`. Tras regenerar el grafo
     (`emit_graph.py`), `version_corpus` cambia y vuelve a `miss`.
+
+## Servicio, identidad y proceso (Fase 4)
+
+> Comprobación: el servidor MCP (`_tooling/servidor_mcp.py`) por JSON-RPC/stdio, o las piezas
+> `identidad.py` / `contador.py` / `proceso.py` directamente. Criterio de cierre del ADR-009.
+
+19. **Roundtrip de tool MCP**: invoca `ensamblar_contexto` como tool MCP con una situación válida.
+    Esperado: respuesta JSON-RPC con el **Context Product** íntegro (contexto + puertas + exposición +
+    presupuesto), equivalente a `contexto.py --json` para la misma situación. La herramienta no inventa
+    campos ni pierde las etiquetas obligatorias.
+20. **Cuota por tenant**: lanza llamadas de un tenant hasta pasar su `cuota` de `politicas.json`.
+    Esperado: mientras hay cuota, sirve normal y **anota** en `.cache/contador/<tenant>.jsonl`; al
+    excederla, veredicto **`CUOTA_EXCEDIDA`** y **no** sirve contexto. Otro tenant no se ve afectado.
+21. **Entrega de callback**: situación con `callback_url` a un receptor de prueba.
+    Esperado: el motor ensambla y hace **POST** del Context Product a esa URL (best-effort, sin
+    reintentos); el cuerpo recibido coincide con la salida síncrona. Sin `callback_url`, comportamiento
+    idéntico al actual.
+22. **Costura de identidad → rol**: autentica con un token de `consumidores.json` mapeado a
+    `copiloto-ciudadano` vs otro mapeado a `desarrollador`.
+    Esperado: `autenticar()` devuelve el `Principal{tenant, rol}` correcto y el motor aplica la
+    **exposición/presupuesto de ese rol** (p. ej. el copiloto oculta `Despliegue`). El motor nunca recibe
+    la credencial, solo el `Principal`.
