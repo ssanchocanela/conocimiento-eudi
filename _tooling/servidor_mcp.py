@@ -15,9 +15,9 @@ Herramientas expuestas (los skills del brain):
 Identidad (costura de Fase 4): el servidor resuelve UN principal por **lanzamiento** (en stdio la
 confianza es por lanzamiento, no por petición) desde variables de entorno BRAIN_TENANT / BRAIN_ROL.
 Esta función `principal_actual()` es la costura que `identidad.py` (token/mTLS/EUDI) sustituirá; el
-motor recibe el `rol` resuelto, nunca una credencial. El contador+cuotas por tenant y el servidor de
-red (HTTP, auth por petición) son pasos siguientes de Fase 4 / Fase 4b. Ver
-20-decisiones/adr-009-servicio-identidad-proceso.md.
+motor recibe el `rol` resuelto, nunca una credencial. El contador+cuotas por tenant (`contador.py`) y el
+enganche a proceso por callback (`proceso.py`, arg `callback_url`) están cableados. El servidor de red
+(HTTP, auth por petición) es Fase 4b. Ver 20-decisiones/adr-009-servicio-identidad-proceso.md.
 
 Uso:
   python3 _tooling/servidor_mcp.py            # servidor MCP (lee JSON-RPC de stdin, responde en stdout)
@@ -35,6 +35,7 @@ from graphrag import retrieve
 from politicas import evaluar, load_policy
 from identidad import principal_desde_entorno, AutenticacionError
 import contador
+import proceso
 
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_INFO = {"name": "brain-eudi", "version": "0.1.0"}
@@ -66,6 +67,7 @@ TOOLS = [
                 "rol": {"type": "string", "description": "Rol del consumidor (p. ej. desarrollador, validador, copiloto-ciudadano). Si se omite, se usa el del principal."},
                 "dominio": {"type": "string", "description": "Dominio opcional para el presupuesto (p. ej. firma)."},
                 "paso": {"type": "string", "description": "Id de nodo Proceso/CasoDeUso que sesga la consulta."},
+                "callback_url": {"type": "string", "description": "Opcional (http/https): si se indica, además de la respuesta síncrona se hace POST best-effort del mismo Context Product a esa URL (enganche a proceso, sin reintentos)."},
                 "usar_cache": {"type": "boolean", "description": "Usar la caché local (por defecto true)."},
             },
             "required": ["intencion"],
@@ -153,7 +155,13 @@ def tool_ensamblar_contexto(args):
         sit["dominio"] = args["dominio"]
     if args.get("paso"):
         sit["paso"] = args["paso"]
-    return _servir_con_cuota(sit, usar_cache=args.get("usar_cache", True))
+    prod = _servir_con_cuota(sit, usar_cache=args.get("usar_cache", True))
+    # Enganche a proceso: POST best-effort del MISMO producto síncrono (sin mutarlo) si hay callback_url.
+    # No se entrega si se excedió la cuota (no hay Context Product que entregar).
+    cb = args.get("callback_url")
+    if cb and prod.get("veredicto") != "CUOTA_EXCEDIDA":
+        proceso.entregar(prod, cb)
+    return prod
 
 
 def tool_recuperar_contexto(args):

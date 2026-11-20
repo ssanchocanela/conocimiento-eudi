@@ -1,6 +1,6 @@
 ---
 tema: ADR-009 Servicio, identidad y proceso — el brain punta a punta (Fase 4)
-estado: aceptada
+estado: implementada
 actualizado: 2026-11-20
 responsable: (por asignar)
 tags: [decision, arquitectura, brain, fase-4, mcp, identidad, tenant, cuotas, callback, proceso, servicio]
@@ -10,7 +10,10 @@ capa: interno
 # ADR-009 — Servicio, identidad y proceso (Fase 4)
 
 ## Estado
-aceptada · **decisión fijada, implementación pendiente** (este ADR cierra el diseño antes de picar código).
+implementada · Fase 4 cerrada en `_tooling/` (stdlib): `servidor_mcp.py` (transporte MCP),
+`identidad.py` (consumidor→Principal), `contador.py` (contador+cuotas por tenant) y `proceso.py`
+(callback). Preguntas-oro **19-22** pasan sobre el corpus/servidor reales. Pendiente **Fase 4b**:
+servidor de red HTTP con auth por petición; identidad EUDI real sigue siendo costura.
 
 ## Contexto
 Con las Fases 1-3 el brain es una **librería gobernada** stdlib: `ensamblar(situación)` compone

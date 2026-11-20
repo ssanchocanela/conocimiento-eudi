@@ -51,7 +51,8 @@ aplicaba en prosa. Es la Fase 2 del brain (ver [`../20-decisiones/adr-007-puerta
   (proxy de tokens); en Fase 4 el **contador por tenant** (`contador.py`) añade **contabilidad + cuotas
   diarias** (`cuotas` en este JSON) exigidas en la capa de servicio → `CUOTA_EXCEDIDA`. Sigue siendo
   proxy, no euros.
-- **Fase 4 (en curso)**: servicio **MCP** (`servidor_mcp.py`), **identidad** consumidor→rol/tenant
-  (`identidad.py` + `consumidores.json`) y **contador + cuotas** por tenant — **hechos**; **callback** de
-  proceso pendiente. Ver [`../20-decisiones/adr-009-servicio-identidad-proceso.md`](../20-decisiones/adr-009-servicio-identidad-proceso.md).
+- **Fase 4 (cerrada)**: servicio **MCP** (`servidor_mcp.py`), **identidad** consumidor→rol/tenant
+  (`identidad.py` + `consumidores.json`), **contador + cuotas** por tenant y **callback** de proceso
+  (`proceso.py`, arg `callback_url`) — **hechos** (preguntas-oro 19-22). Pendiente **Fase 4b**: servidor de
+  red HTTP (auth por petición). Ver [`../20-decisiones/adr-009-servicio-identidad-proceso.md`](../20-decisiones/adr-009-servicio-identidad-proceso.md).
 - No sustituye el juicio humano para obligaciones legales concretas (ver `humano_requerido`).
