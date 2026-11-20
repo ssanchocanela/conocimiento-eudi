@@ -102,3 +102,21 @@ pista de qué debe aparecer; la fuente autoritativa es siempre la ficha + `_trac
     Esperado: `autenticar()` devuelve el `Principal{tenant, rol}` correcto y el motor aplica la
     **exposición/presupuesto de ese rol** (p. ej. el copiloto oculta `Despliegue`). El motor nunca recibe
     la credencial, solo el `Principal`.
+
+## Servidor de red HTTP (Fase 4b)
+
+> Comprobación: el servidor HTTP (`_tooling/servidor_http.py`) con `--selftest`, o `POST /rpc` con
+> `Authorization: Bearer`. Criterio de cierre del ADR-010. Mismo contrato de tools que stdio.
+
+23. **Roundtrip HTTP**: `POST /rpc` con un Bearer válido y `tools/call` de `ensamblar_contexto`.
+    Esperado: **200** con el **Context Product** íntegro en el resultado JSON-RPC, equivalente al de
+    stdio/`contexto.py` para la misma situación. `GET /salud` responde **sin** auth.
+24. **Auth por petición fail-closed**: `POST /rpc` **sin** cabecera `Authorization`, y con un token
+    **inválido**.
+    Esperado: **401** en ambos casos, **sin** servir contexto y **sin** revelar qué parte falló. Los
+    backends `mtls`/`eudi` (costuras) también rechazan (401), no privilegian.
+25. **Multi-tenant por petición**: contra el **mismo** servidor en marcha, dos peticiones con tokens
+    distintos (p. ej. `acme/desarrollador` vs `portal-rep/copiloto-ciudadano`).
+    Esperado: cada respuesta lleva el **tenant/rol de SU principal** (el copiloto oculta `Despliegue`;
+    tenants distintos no se mezclan entre hilos) y el **contador anota en el libro de cada tenant** por
+    separado. La identidad es **por petición**, no por lanzamiento.

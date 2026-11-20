@@ -53,6 +53,9 @@ aplicaba en prosa. Es la Fase 2 del brain (ver [`../20-decisiones/adr-007-puerta
   proxy, no euros.
 - **Fase 4 (cerrada)**: servicio **MCP** (`servidor_mcp.py`), **identidad** consumidor→rol/tenant
   (`identidad.py` + `consumidores.json`), **contador + cuotas** por tenant y **callback** de proceso
-  (`proceso.py`, arg `callback_url`) — **hechos** (preguntas-oro 19-22). Pendiente **Fase 4b**: servidor de
-  red HTTP (auth por petición). Ver [`../20-decisiones/adr-009-servicio-identidad-proceso.md`](../20-decisiones/adr-009-servicio-identidad-proceso.md).
+  (`proceso.py`, arg `callback_url`) — **hechos** (preguntas-oro 19-22). Ver [`../20-decisiones/adr-009-servicio-identidad-proceso.md`](../20-decisiones/adr-009-servicio-identidad-proceso.md).
+- **Fase 4b (hecha)**: servidor de red **HTTP** (`servidor_http.py`) con **auth por petición**
+  (`Authorization: Bearer` → `Principal`, 401 fail-closed) sobre el mismo núcleo; cuota por tenant y
+  exposición por rol salen gratis (preguntas-oro 23-25). Sin TLS en el proceso (tras proxy inverso);
+  mTLS/EUDI siguen siendo costuras. Ver [`../20-decisiones/adr-010-servidor-de-red-http.md`](../20-decisiones/adr-010-servidor-de-red-http.md).
 - No sustituye el juicio humano para obligaciones legales concretas (ver `humano_requerido`).

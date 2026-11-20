@@ -24,7 +24,7 @@ Uso:
   python3 _tooling/servidor_mcp.py --selftest # roundtrip local sin cliente MCP (criterio golden #19)
   BRAIN_ROL=copiloto-ciudadano python3 _tooling/servidor_mcp.py   # fija el rol del principal
 """
-import os, sys, json, io
+import os, sys, json, io, contextvars
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -46,11 +46,34 @@ def log(*a):
     print("[servidor_mcp]", *a, file=sys.stderr, flush=True)
 
 
-# --- IDENTIDAD (Fase 4) -----------------------------------------------------------
+# --- IDENTIDAD (Fase 4 / 4b) ------------------------------------------------------
+# Costura de dos regímenes de confianza sobre una sola resolución de identidad:
+#  - stdio (Fase 4): principal POR LANZAMIENTO desde el entorno (ContextVar vacío).
+#  - HTTP (Fase 4b): el servidor de red fija el principal POR PETICIÓN en este ContextVar.
+_principal_ctx = contextvars.ContextVar("brain_principal", default=None)
+
+
 def principal_actual():
-    """Principal resuelto por lanzamiento, delegado en identidad.py (backend token + costuras
-    mTLS/EUDI). Orden: BRAIN_TOKEN → BRAIN_TENANT/BRAIN_ROL → anónimo. El motor solo ve {tenant, rol}."""
+    """Principal efectivo. Si el transporte fijó uno POR PETICIÓN (HTTP, `fijar_principal`), ese manda;
+    si no, se resuelve POR LANZAMIENTO desde el entorno vía identidad.py (backend token + costuras
+    mTLS/EUDI). Orden del entorno: BRAIN_TOKEN → BRAIN_TENANT/BRAIN_ROL → anónimo. El motor solo ve
+    {tenant, rol}."""
+    forzado = _principal_ctx.get()
+    if forzado is not None:
+        return forzado
     return principal_desde_entorno()
+
+
+def fijar_principal(principal):
+    """Fija el principal de la petición en curso (lo usa `servidor_http.py`). Devuelve el token de
+    `contextvars` para resetearlo luego con `soltar_principal`. Estado POR PETICIÓN: fijar/resetear con
+    disciplina para no filtrar identidad entre hilos."""
+    return _principal_ctx.set(principal)
+
+
+def soltar_principal(token):
+    """Resetea el principal de la petición (par de `fijar_principal`)."""
+    _principal_ctx.reset(token)
 
 
 # --- DEFINICIÓN DE HERRAMIENTAS ---------------------------------------------------
