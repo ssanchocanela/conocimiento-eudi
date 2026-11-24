@@ -178,7 +178,9 @@ def _verificar_credencial(sdjwt, trust, exigir_firma, ahora=None):
             *trust.get("vct_rol", {}), VCT_MANDATO):
         # vct desconocido no es fatal para un mandato; para credencial principal avisamos pero no rompemos
         _log(f"aviso: vct sin mapeo de rol en la trust-list: {claims.get('vct')}")
-    firma_ok = _verificar_firma(sdjwt, cab, payload, meta, exigir_firma)
+    # La firma del issuer cubre SOLO el JWT (header.payload.sig), no las disclosures ni el kb-jwt.
+    jwt_compacto = sdjwt.split("~")[0]
+    firma_ok = _verificar_firma(jwt_compacto, cab, payload, meta, exigir_firma)
     return claims, firma_ok, meta
 
 
@@ -294,8 +296,9 @@ def autenticar_eudi(presentacion, trust=None, exigir_firma=None, ahora=None):
 
 # --- Emisor de DEMO (self-contained para golden/CLI; NO firma de verdad) -----------
 def emitir_sdjwt_vc(iss, sub, vct, claims_divulgables=None, claims_visibles=None,
-                    exp_en=3600, nbf_en=0, alg="ES256"):
-    """Acuña un SD-JWT VC de DEMO (firma placeholder, el hook no la verificará). Para pruebas."""
+                    exp_en=3600, nbf_en=0, alg="ES256", firmar=None):
+    """Acuña un SD-JWT VC de DEMO. Si `firmar` (callable(signing_input_str)->sig_b64) se da, la firma es
+    REAL (p. ej. `eudi_firma.firmar_es256` con una clave); si no, un placeholder que el hook no validará."""
     ahora = int(time.time())
     payload = {"iss": iss, "sub": sub, "vct": vct, "iat": ahora,
                "nbf": ahora + nbf_en, "exp": ahora + exp_en, "_sd_alg": "sha-256", "_sd": []}
@@ -308,7 +311,9 @@ def emitir_sdjwt_vc(iss, sub, vct, claims_divulgables=None, claims_visibles=None
         payload["_sd"].append(b64u_enc(h(d.encode("ascii")).digest()))
         disclosures.append(d)
     cabecera = {"typ": "dc+sd-jwt", "alg": alg}
-    jwt = ".".join([_b64u_json(cabecera), _b64u_json(payload), "DEMO-NO-FIRMA"])
+    signing_input = _b64u_json(cabecera) + "." + _b64u_json(payload)
+    sig = firmar(signing_input) if firmar else "DEMO-NO-FIRMA"
+    jwt = signing_input + "." + sig
     return "~".join([jwt, *disclosures]) + "~"
 
 

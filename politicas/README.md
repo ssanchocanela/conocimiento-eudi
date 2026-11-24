@@ -63,4 +63,9 @@ aplicaba en prosa. Es la Fase 2 del brain (ver [`../20-decisiones/adr-007-puerta
   EUDI y los mapeos `vct_rol`/`poder_rol` van en `trust_eudi.json` (gitignored; `.sample` versionado).
   Verificación real salvo la **firma** (hook; por defecto no verificada, `exigir_firma` para fail-closed).
   Preguntas-oro 26-29. Ver [`../20-decisiones/adr-011-costura-identidad-eudi.md`](../20-decisiones/adr-011-costura-identidad-eudi.md).
+- **Verificador de firma ES256 (hecho, ADR-012)**: `eudi_firma.py` implementa **ECDSA P-256 en Python
+  puro** (sin dependencias) y cierra el hook de firma: `activar(trust)` + `exigir_firma=True` → el
+  `Principal` solo si la firma del issuer confiable valida (`firma_verificada=true`). La clave pública del
+  issuer va en `trust_eudi.json` (`issuers[iss].clave`, JWK). Solo ES256. Preguntas-oro 30-31. Ver
+  [`../20-decisiones/adr-012-verificador-firma-es256.md`](../20-decisiones/adr-012-verificador-firma-es256.md).
 - No sustituye el juicio humano para obligaciones legales concretas (ver `humano_requerido`).

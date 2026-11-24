@@ -141,3 +141,17 @@ pista de qué debe aparecer; la fuente autoritativa es siempre la ficha + `_trac
 29. **End-to-end identidad→motor**: `identidad.autenticar(pres, modo="eudi")` → el motor recibe **solo**
     `{tenant, rol}` y aplica la **exposición de ese rol** (el copiloto oculta `Despliegue`). La
     credencial nunca llega al motor.
+
+## Verificador de firma ES256 (ADR-012)
+
+> Comprobación: `_tooling/eudi_firma.py --selftest`, o `eudi_firma.activar(trust)` + `exigir_firma=True`.
+> ES256 (ECDSA P-256) en Python puro, sin dependencias.
+
+30. **Firma ES256 real + `exigir_firma=True`**: trust-list con la **clave pública** del issuer;
+    credencial + mandato **firmados** con la privada (demo); `eudi_firma.activar(trust)` enchufa el hook.
+    Esperado: `autenticar_eudi(..., exigir_firma=True)` devuelve el Principal con **`firma_verificada=true`**
+    (y el rol del mandato). El roundtrip firmar→verificar cuadra.
+31. **Manipulación / clave equivocada → rechazo**: (a) alterar el `payload` del JWT firmado sin refirmar;
+    (b) poner en la trust-list una **clave distinta** a la que firmó.
+    Esperado: con `exigir_firma=True`, ambos → **rechazo** ("firma inválida"). Sin `activar` (por
+    defecto), la firma **no** se verifica (`firma_verificada=false`), como en ADR-011.
