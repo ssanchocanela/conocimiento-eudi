@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consola del brain EUDI</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#fff; --ink:#1b1f24; --muted:#5b6672; --line:#e3e7ec;
+    --accent:#2d6cdf; --ok:#1f9d57; --warn:#b8860b; --bad:#c0392b; --chip:#eef2f7;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#0f1317; --panel:#171c22; --ink:#e7ecf2; --muted:#9aa6b2; --line:#272e36;
+    --accent:#5b9bff; --ok:#49c07d; --warn:#e0b84a; --bad:#ef6a5a; --chip:#1e252d;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#0f1317; --panel:#171c22; --ink:#e7ecf2; --muted:#9aa6b2; --line:#272e36;
+    --accent:#5b9bff; --ok:#49c07d; --warn:#e0b84a; --bad:#ef6a5a; --chip:#1e252d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0}
+  header .sub{color:var(--muted);font-size:13px}
+  header .estado{margin-left:auto;font-size:12px;color:var(--muted)}
+  .wrap{max-width:1040px;margin:0 auto;padding:16px}
+  form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+  input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+  textarea{min-height:58px;resize:vertical;font-family:inherit}
+  .acciones{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button{font:inherit;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+  button.sec{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+  .hint{color:var(--muted);font-size:12px}
+  .out{margin-top:16px;display:grid;gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
+  .badge.ok{color:#fff;background:var(--ok);border-color:transparent}
+  .badge.warn{color:#241c00;background:var(--warn);border-color:transparent}
+  .badge.bad{color:#fff;background:var(--bad);border-color:transparent}
+  .seed{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+  .seed .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .seed .id{font-family:var(--mono);font-size:13px;font-weight:700}
+  .tier{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line)}
+  .tier.vinculante,.tier.tecnico-mandado{background:var(--ok);color:#fff;border-color:transparent}
+  .tier.tecnico,.tier.operativo{background:var(--chip)}
+  .tier.borrador,.tier.exploratorio{background:var(--warn);color:#241c00;border-color:transparent}
+  .meta{color:var(--muted);font-size:12px}
+  .req{font-size:13px;padding:6px 0;border-top:1px dashed var(--line)}
+  .req.anulado{color:var(--bad)}
+  .bar{height:10px;border-radius:999px;background:var(--chip);overflow:hidden;border:1px solid var(--line)}
+  .bar > i{display:block;height:100%;background:var(--accent)}
+  .bar.over > i{background:var(--bad)}
+  .kv{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+  .kv b{font-weight:700}
+  ul.tags{margin:6px 0 0;padding-left:18px}
+  ul.tags li{margin:3px 0;font-size:13px}
+  pre{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-family:var(--mono);font-size:12px;margin:0}
+  details summary{cursor:pointer;color:var(--muted);font-size:12px}
+  .err{color:var(--bad);font-weight:600}
+  code{font-family:var(--mono);background:var(--chip);padding:1px 5px;border-radius:5px;font-size:.9em}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 Consola del brain EUDI</h1>
+  <span class="sub">capa gobernada en vivo · puertas · rol · presupuesto · cuota</span>
+  <span class="estado" id="estado">comprobando servidor…</span>
+</header>
+
+<div class="wrap">
+  <form id="f">
+    <label>Intención / consulta
+      <textarea id="intencion" placeholder="p. ej. grants de emisión y su vigencia">grants de emisión y su vigencia</textarea>
+    </label>
+    <div class="row">
+      <label>Herramienta
+        <select id="tool">
+          <option value="ensamblar_contexto">ensamblar_contexto (Context Product)</option>
+          <option value="recuperar_contexto">recuperar_contexto (solo recuperación)</option>
+          <option value="aplicar_politicas">aplicar_politicas (solo puertas)</option>
+          <option value="validar_artefacto">validar_artefacto</option>
+        </select>
+      </label>
+      <label>Rol (opcional, pisa al del token)
+        <select id="rol">
+          <option value="">(del principal)</option>
+          <option>desarrollador</option>
+          <option>validador</option>
+          <option>copiloto-ciudadano</option>
+        </select>
+      </label>
+      <label>Token (Bearer)
+        <input id="token" value="demo-dev-0000" placeholder="token de consumidores.json">
+      </label>
+      <label>Dominio (opcional)
+        <input id="dominio" placeholder="p. ej. firma">
+      </label>
+    </div>
+    <div class="acciones">
+      <button type="submit" id="go">Ensamblar</button>
+      <button type="button" class="sec" id="toggleTheme">◐ tema</button>
+      <span class="hint">Llama a <code>POST /rpc</code> del servidor (Fase 4b). El token resuelve tenant/rol; el servidor aplica cuota y exposición.</span>
+    </div>
+  </form>
+
+  <div class="out" id="out"></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const RPC = "/rpc";
+const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function salud(){
+  try{
+    const r = await fetch("/salud"); const d = await r.json();
+    $("#estado").textContent = d.ok ? ("servidor ✓ · "+ (d.server?.name||"brain") +" "+(d.server?.version||"")) : "sin salud";
+  }catch(e){ $("#estado").innerHTML = '<span class="err">servidor no accesible — arranca <code>python3 _tooling/servidor_http.py</code></span>'; }
+}
+salud();
+
+$("#toggleTheme").onclick = ()=>{
+  const r = document.documentElement;
+  const now = r.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+  r.setAttribute("data-theme", now==="dark"?"light":"dark");
+};
+
+async function rpc(token, msg){
+  const r = await fetch(RPC, {method:"POST",
+    headers:{"Content-Type":"application/json", ...(token?{"Authorization":"Bearer "+token}:{})},
+    body: JSON.stringify(msg)});
+  if(r.status===401) throw new Error("401 no autorizado — revisa el token (consumidores.json).");
+  const d = await r.json();
+  if(d.error) throw new Error(d.error.message || JSON.stringify(d.error));
+  const res = d.result || {};
+  if(res.isError) throw new Error((res.content&&res.content[0]&&res.content[0].text) || "error de herramienta");
+  return res.structuredContent;
+}
+
+function badgeVeredicto(v){
+  const map = {OK:"ok", OK_CON_MARCAS:"warn", RECHAZA:"bad", RECHAZA_SIN_EVIDENCIA:"bad", CUOTA_EXCEDIDA:"bad"};
+  return `<span class="badge ${map[v]||''}">${esc(v||"—")}</span>`;
+}
+function badgeConf(c){
+  const map={ALTA:"ok",MEDIA:"warn",BAJA:"bad"};
+  return `<span class="badge ${map[c]||''}">confianza ${esc(c||"—")}</span>`;
+}
+
+function render(tool, d){
+  const out = $("#out");
+  if(d && d.veredicto === "CUOTA_EXCEDIDA"){
+    out.innerHTML = `<div class="card"><h2>Cuota</h2><div class="badges">${badgeVeredicto("CUOTA_EXCEDIDA")}
+      <span class="badge">tenant ${esc(d.tenant)}</span></div>
+      <p class="meta">${esc(d.motivo)} · uso ${esc(JSON.stringify(d.uso))} · cuota ${esc(JSON.stringify(d.cuota))}</p></div>`;
+    return;
+  }
+  if(tool!=="ensamblar_contexto"){
+    out.innerHTML = `<div class="card"><h2>${esc(tool)}</h2><pre>${esc(JSON.stringify(d,null,2))}</pre></div>`;
+    return;
+  }
+  const p = d.puertas||{}, ex = d.exposicion||{}, pr = d.presupuesto||{}, ctx = d.contexto||{};
+  const autoridad = Object.fromEntries((p.autoridad_por_semilla||[]).map(a=>[a.id,a]));
+  const pct = pr.tope ? Math.min(100, Math.round(100*pr.estimado/pr.tope)) : 0;
+
+  let html = "";
+  // Cabecera de puertas
+  html += `<div class="card"><h2>Puertas</h2><div class="badges">
+    ${badgeVeredicto(p.veredicto)} ${badgeConf(p.confianza)}
+    ${d.tenant?`<span class="badge">tenant ${esc(d.tenant)}</span>`:""}
+    <span class="badge">rol ${esc(ex.rol||"—")}</span>
+    <span class="badge">intención: ${esc(d.intencion_detectada||"—")}</span></div>`;
+  if((p.etiquetas||[]).length){ html += `<ul class="tags">${p.etiquetas.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`; }
+  html += `</div>`;
+
+  // Semillas
+  const seeds = ctx.seeds||[];
+  const reqs = ctx.requisitos||[];
+  const reqsPor = {};
+  reqs.forEach(r=>{ (reqsPor[r.ficha]=reqsPor[r.ficha]||[]).push(r); });
+  html += `<div class="card"><h2>Semillas (${seeds.length})</h2>`;
+  seeds.forEach(s=>{
+    const a = autoridad[s.id]||{};
+    const tier = a.tier||"";
+    html += `<div class="seed"><div class="top">
+      <span class="id">${esc(s.id)}</span>
+      ${tier?`<span class="tier ${esc(tier)}">${esc(tier)}</span>`:""}
+      <span class="meta">${esc(s.node_type||"")} · ${esc(s.fuente||"")}</span></div>
+      <div class="meta"><code>${esc(s.ruta||"")}</code></div>`;
+    (reqsPor[s.id]||[]).forEach(r=>{
+      const an = !r.en_vigor || r.anulado_por;
+      html += `<div class="req ${an?'anulado':''}">${an?'⛔':'✓'} <b>${esc(r.clausula)}</b> ${esc(r.enunciado)}
+        ${r.anulado_por?`<span class="meta">· anulado_por ${esc(r.anulado_por)}</span>`:""}</div>`;
+    });
+    html += `</div>`;
+  });
+  html += `</div>`;
+
+  // Exposición + presupuesto + cache
+  const ocultas = ex.semillas_ocultadas||[];
+  html += `<div class="card"><h2>Exposición por rol · presupuesto</h2>
+    <div class="kv"><b>Rol:</b> ${esc(ex.rol||"—")} · <b>semillas ocultadas:</b> ${ocultas.length}
+      ${ocultas.length?`(${ocultas.map(esc).join(", ")})`:""}</div>
+    <div class="kv" style="margin-top:8px"><b>Presupuesto:</b> ${esc(pr.estimado)} / ${esc(pr.tope)} ${esc(pr.unidad||"")}
+      · ${pr.dentro?'dentro':'<span class="err">fuera</span>'} ${pr.recortado?'· <b>recortado</b>':''}</div>
+    <div class="bar ${pr.dentro?'':'over'}" style="margin-top:6px"><i style="width:${pct}%"></i></div>
+    <div class="kv" style="margin-top:8px"><b>Caché:</b> ${d.cache?.hit?'hit':'miss'} · versión corpus ${esc(d.cache?.version_corpus||"—")}</div>
+  </div>`;
+
+  // JSON crudo
+  html += `<div class="card"><details><summary>Context Product (JSON crudo)</summary>
+    <pre>${esc(JSON.stringify(d,null,2))}</pre></details></div>`;
+
+  out.innerHTML = html;
+}
+
+$("#f").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const tool = $("#tool").value;
+  const intencion = $("#intencion").value.trim();
+  const rol = $("#rol").value, token = $("#token").value.trim(), dominio = $("#dominio").value.trim();
+  $("#go").disabled = true; $("#out").innerHTML = `<div class="card meta">Ensamblando…</div>`;
+  // argumentos según herramienta
+  let args = {};
+  if(tool==="ensamblar_contexto"){ args = {intencion}; if(rol)args.rol=rol; if(dominio)args.dominio=dominio; }
+  else if(tool==="validar_artefacto"){ args = {artefacto:intencion}; if(rol)args.rol=rol; if(dominio)args.dominio=dominio; }
+  else { args = {query:intencion}; }
+  try{
+    const d = await rpc(token, {jsonrpc:"2.0",id:1,method:"tools/call",params:{name:tool,arguments:args}});
+    render(tool, d);
+  }catch(err){
+    $("#out").innerHTML = `<div class="card"><span class="err">⚠ ${esc(err.message)}</span></div>`;
+  }finally{ $("#go").disabled = false; }
+});
+</script>
+</body>
+</html>

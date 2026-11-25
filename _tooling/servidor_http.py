@@ -6,8 +6,9 @@ trae su credencial: multi-tenant real. El transporte es `http.server` (stdlib, s
 dispatch de tools se **reutiliza** de `servidor_mcp.handle()` (mismo contrato JSON-RPC, dos transportes).
 
 Rutas:
-  POST /rpc    — cuerpo = UN mensaje JSON-RPC 2.0. Requiere `Authorization: Bearer <token>`.
-  GET  /salud  — sondeo de vida, SIN auth (no toca el corpus).
+  GET  /          — consola web del brain (`consola.html`) para navegar la capa gobernada.
+  POST /rpc       — cuerpo = UN mensaje JSON-RPC 2.0. Requiere `Authorization: Bearer <token>`.
+  GET  /salud     — sondeo de vida, SIN auth (no toca el corpus).
 
 Auth: `Authorization: Bearer <token>` → `identidad.autenticar(token, "estatico")` → Principal. El
 servidor lo fija en el `contextvar` de `servidor_mcp` SOLO durante la petición (fijar/soltar). Sin
@@ -46,13 +47,33 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "brain-eudi-http/0.1"
 
     # --- utilidades de respuesta ---
+    def _cors(self):
+        # Dev local: permite abrir la consola desde file:// u otro origen. El servidor va en 127.0.0.1.
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+
     def _json(self, status, obj):
         cuerpo = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(cuerpo)))
+        self._cors()
         self.end_headers()
         self.wfile.write(cuerpo)
+
+    def _bytes(self, status, cuerpo, ctype):
+        self.send_response(status)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self._cors()
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self._cors()
+        self.end_headers()
 
     def _principal_de_cabecera(self):
         """Autentica la petición por `Authorization: Bearer`. Devuelve Principal o lanza
@@ -71,9 +92,17 @@ class Handler(BaseHTTPRequestHandler):
 
     # --- rutas ---
     def do_GET(self):
-        if self.path.split("?")[0] == "/salud":
+        ruta = self.path.split("?")[0]
+        if ruta == "/salud":
             self._json(200, {"ok": True, "server": mcp.SERVER_INFO,
                              "protocol": mcp.PROTOCOL_VERSION, "transporte": "http"})
+        elif ruta in ("/", "/consola.html"):
+            html = os.path.join(HERE, "consola.html")
+            if os.path.exists(html):
+                with open(html, "rb") as f:
+                    self._bytes(200, f.read(), "text/html; charset=utf-8")
+            else:
+                self._json(404, {"error": "consola.html no encontrada"})
         else:
             self._json(404, {"error": "ruta no encontrada"})
 
@@ -124,7 +153,7 @@ def construir_servidor(host=HOST_DEFAULT, port=PORT_DEFAULT):
 def serve(host=HOST_DEFAULT, port=PORT_DEFAULT):
     srv = construir_servidor(host, port)
     h, p = srv.server_address
-    log(f"brain HTTP escuchando en http://{h}:{p}  ·  POST /rpc (Bearer) · GET /salud")
+    log(f"brain HTTP escuchando en http://{h}:{p}  ·  consola: http://{h}:{p}/  ·  POST /rpc (Bearer) · GET /salud")
     log("recordatorio: sin TLS en el proceso; expón tras un proxy inverso con TLS. Ctrl-C para parar.")
     try:
         srv.serve_forever()
