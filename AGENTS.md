@@ -72,6 +72,57 @@ Las cuatro tools (sobre `contexto.ensamblar`): `ensamblar_contexto`, `recuperar_
 `aplicar_politicas`, `validar_artefacto`. Los **skills** (procedimientos con contrato) están en
 `_tooling/skills/` para quien ejecuta a mano (Read/Grep/Glob) en vez de Python.
 
+## Indexación (para Codex)
+
+Hay **dos caminos**. Elige según lo que necesite el brain corporativo.
+
+### Camino A — reutilizar el índice gobernado (recomendado)
+
+**No construyas un índice nuevo.** El brain ya tiene recuperación gobernada (léxico + travesía de grafo)
+sobre un índice versionado. Codex solo **llama** al contrato:
+
+- Por servicio: `POST /rpc` a `ensamblar_contexto` (o `recuperar_contexto`), o `python3 _tooling/contexto.py "<intención>" --json`.
+- Qué devuelve: semillas + relaciones + validez por cláusula + puertas + `citar`. Úsalo y **cita fuente+versión**.
+
+El "índice" son 3 TSV versionados + las fichas, y se regeneran desde el Markdown:
+- `graph/nodes.tsv` — `id · node_type · in_force · provenance_o_eli · ruta · label`
+- `graph/edges.tsv` — `src · tipo · dst` (tipos: `mandata` · `mandatado-por` · `perfila` · `perfilado-por` · `usa` · `ancla-en` · `referencia`)
+- `graph/requisitos.tsv` — `ficha · clausula · en_vigor · anulado_por · enunciado` (validez a nivel cláusula)
+- Regenerar tras editar fichas: `python3 _tooling/emit_graph.py` (necesita `pyyaml`, `rdflib`).
+
+### Camino B — índice vectorial / RAG propio (solo si el stack corporativo lo exige)
+
+Si Codex **debe** cargar esto en su propio vector store, sigue estas reglas (si no, usa el Camino A):
+
+1. **Indexa fichas, NO los PDFs.** La verdad curada son los `.md` bajo `10-normas/` y `40-curado/`. Los
+   originales (SharePoint / `fuentes-brain-eudi/`) son materia prima; indéxalos aparte y con **menor
+   autoridad** (solo para verificar citas o full-text de respaldo), nunca por encima de la ficha.
+2. **Respeta las capas. Indexa** `10-normas/`, `40-curado/` y, si quieres el porqué, `20-decisiones/`.
+   **Excluye** `30-interno/`, `00-extraccion-companero/`, `_bundle-claude-project/` (crudo/no publicable).
+3. **Chunking por concepto.** Un fichero = un tema. Trocea por encabezado (`##`) y **adjunta el
+   front-matter a cada chunk** como metadatos filtrables: `id`, `node_type`, `estado`, `version_norma`,
+   `fuente`, `in_force`, `tags`, `actualizado`, `provenance`.
+4. **Validez a nivel cláusula (crítico).** Lleva `en_vigor` y `anulado_por` de `graph/requisitos.tsv` al
+   metadato del chunk. **Nunca** devuelvas una cláusula `en_vigor=false` como vigente; cita `anulado_por`.
+5. **Relaciones del grafo.** Carga `graph/edges.tsv` como aristas para travesía/rerank y para exigir que
+   un claim **vinculante** tenga arista `mandatado-por` a un `InstrumentoLegal`.
+6. **Conserva la cita.** Cada chunk guarda `fuente` + `version_norma`. Para el original, enlaza vía
+   `fuentes-brain-eudi/MANIFIESTO.tsv` (columnas `ficha_principal`/`otras_fichas`): de ficha → fichero fuente.
+7. **Autoridad derivada.** Deriva el tier (`vinculante` · `tecnico-mandado` · `tecnico` · `operativo` ·
+   `borrador` · `exploratorio`) de `provenance` + `node_type` + aristas `mandatado-por`, con los marcadores
+   de `politicas/politicas.json`. No hay campo de autoridad en el front-matter.
+8. **Mantén las puertas.** Aunque la recuperación sea tuya, pasa los resultados por las puertas
+   (evidencia · validez · autoridad · confianza · coste) de `politicas.py` **antes de responder**, y
+   aplica la exposición por rol. Un índice sin puertas no es este brain.
+9. **Re-indexa** cuando cambie una ficha o se destile una fuente nueva. El Markdown es la fuente de
+   verdad; todo lo demás (TSV, TTL, vectores) es derivado.
+
+**Vocabularios** (para facetas/filtros): `node_type` ∈ {Estandar, InstrumentoLegal, Perfil, Concepto,
+Lista, CasoDeUso, Proceso, Despliegue}; `estado` ∈ {borrador, revisado, curado}.
+
+> Regla de oro para ambos caminos: la respuesta sale **con** su etiqueta de confianza/validez y su cita;
+> si el veredicto es `RECHAZA`, no se responde de memoria.
+
 ## Mapa de piezas (`_tooling/`)
 
 | Pieza | Qué hace | Deps |
