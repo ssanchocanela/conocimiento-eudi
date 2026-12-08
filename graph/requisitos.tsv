@@ -1,4 +1,47 @@
 ficha	clausula	en_vigor	anulado_por	enunciado
+ccn-stic-2020-certificacion-eudiw	1.9.1	true		certificado único global: solo se emite si ambas dimensiones (funcional y ciberseguridad) tienen veredicto positivo en sus informes
+ccn-stic-2020-certificacion-eudiw	2.2.2	true		criterios de aceptación: todos los informes de subesquema 'Conforme', sin no conformidades mayores ni vulnerabilidades críticas activas, con certificados base vigentes
+ccn-stic-2020-certificacion-eudiw	2.5.2	true		validez estándar del certificado = 4 años; evaluación de vulnerabilidades cada 2 años; vigilancia anual; recertificación en el año 4
+ccn-stic-2020-certificacion-eudiw	2.5.3	true		extensión excepcional de validez hasta 5 años, solo con autorización expresa de la ANCC
+ccn-stic-2020-certificacion-eudiw	2.7	true		suspensión: medida temporal, máx. 42 días; prórrogas de la ANCC hasta 1 año acumulado
+ccn-stic-2020-certificacion-eudiw	2.8	true		retirada: definitiva e irreversible; baja en el eIDAS Dashboard; conservación de datos ≥10 años
+ccn-stic-2020-certificacion-eudiw	3.1	true		la evaluación la realiza un OEC acreditado ISO/IEC 17065 (por ENAC) y aprobado por la ANCC, con este esquema en su alcance
+ccn-stic-2020-certificacion-eudiw	5.4.2	true		informe preliminar de una vulnerabilidad explotada en un máximo de 3 días desde su identificación
+ccn-stic-2021-alcance-certificacion	2.2	true		solo el Wallet Provider y el PID Provider son entidades certificables; EAA providers, proveedores de atributos, partes usuarias e infraestructura externa de confianza quedan fuera del objeto de certificación
+ccn-stic-2021-alcance-certificacion	2.2.1	true		el Wallet Provider es el titular del certificado global y el solicitante de la certificación
+ccn-stic-2021-alcance-certificacion	2.2.1-activacion	true		la Wallet Unit queda activada solo tras la provisión de un PID válido
+ccn-stic-2021-alcance-certificacion	2.2.1-ens	true		los servicios se operan desde un sistema certificado ENS categoría Alta (o perfil de cumplimiento específico) con SGSI
+ccn-stic-2021-alcance-certificacion	2.4.1	true		el alcance del subesquema eID se limita al DNI/DNIe (eID de nivel alto); tres métodos de verificación (presencial, electrónica con certificados DNIe, vídeo-identificación)
+ccn-stic-2021-alcance-certificacion	2.4.1-video	true		la vídeo-identificación exige producto en el catálogo CPSTIC evaluado por CCN-IT-014; si no cumple, no sirve para emitir el PID
+ccn-stic-2022-eval-ciberseguridad	2.2	true		la evaluación la hace un OEC acreditado ISO/IEC 17065 y aprobado por la ANCC; el informe de ciberseguridad solo es positivo si todos los subesquemas son conformes
+ccn-stic-2022-eval-ciberseguridad	2.3	true		la Cartera es un medio de identificación electrónica de nivel Alto (eIDAS art. 5a/8); sus componentes aplican controles de nivel alto salvo los no críticos
+ccn-stic-2022-eval-ciberseguridad	2.3.2.1	true		productos críticos (WSCA, WSCD): nivel Alto con resistencia a potencial de ataque alto (AVA_VAN.5)
+ccn-stic-2022-eval-ciberseguridad	2.3.2.2	true		productos no críticos (aplicación de cartera, plataforma/dispositivo): nivel Sustancial (CSA art. 52.6)
+ccn-stic-2022-eval-ciberseguridad	2.3.3.1	true		servicios TIC críticos (subesquemas Cartera e eID): nivel Alto, operados desde sistemas certificados ENS categoría Alta
+ccn-stic-2022-eval-ciberseguridad	2.3.4	true		el nivel bajo (CSA art. 52.5) y la autoevaluación de conformidad (art. 53) NO están autorizados; toda evaluación la hace una tercera parte independiente
+ccn-stic-2022-eval-ciberseguridad	2.4	true		el esquema NO evalúa el cumplimiento del RGPD; lo toma como hipótesis de partida, fuera de alcance
+ccn-stic-2022-eval-ciberseguridad	3.2	true		metodologías admitidas: CC/EUCC (ISO/IEC 15408+18045) para productos críticos; LINCE para menor criticidad; ENS (RD 311/2022) para servicios TIC
+ccn-stic-2022-eval-ciberseguridad	3.3.1	true		ciclo de vida y cadena de suministro: desarrollo seguro, gestión de vulnerabilidades (ISO/IEC 30111/29147) y SBOM actualizado
+ccn-stic-2023-objeto-ciberseguridad	2.1	true		todos los productos de la cartera son 'productos con elementos digitales' del CRA; el proveedor aporta al OEC un mapeo certificados↔CRA
+ccn-stic-2023-objeto-ciberseguridad	2.2	true		neutralidad arquitectónica (modelos local/integrado, híbrido/distribuido, remoto/centralizado); límites del TOE y supuestos de confianza documentados
+ccn-stic-2023-objeto-ciberseguridad	2.3.5	true		WSCA: certificación EUCC AVA_VAN.5 o CC nacional EAL4+ AVA_VAN.5, con el PP de WSCA; AVA_VAN.2 solo si actúa como proxy sin acceso a activos críticos
+ccn-stic-2023-objeto-ciberseguridad	2.4.5	true		WSCD: certificación EUCC/CC AVA_VAN.5 con PP EN 419221-5 (también BSI-CC-PP-0084/-0117/-0104-2019); resistencia a atacante de potencial alto
+ccn-stic-2023-objeto-ciberseguridad	2.5.6	true		aplicación de cartera (Wallet Instance): nivel Sustancial; producto CPSTIC + LINCE o PP EN 17640 (FiT CEM) con declaración de seguridad
+ccn-stic-2023-objeto-ciberseguridad	2.6.6	true		plataforma/dispositivo: nivel Sustancial; EUCC según CCN-STIC-140 Anexo M.1 (NIAP MDF o CCN-PP-TP_EAL2), o EAL2 con declaración ETSI TS 103 932-1/103 732-1/-2
+ccn-stic-2023-objeto-ciberseguridad	2.7.1	true		los servicios gestionados se operan desde sistema ENS categoría Alta con SGSI, sin exclusiones de alcance
+ccn-stic-2023-objeto-ciberseguridad	2.7.2	true		la Wallet Unit Attestation (WUA) solo se emite si la certificación de Aplicación, WSCA, WSCD y plataforma está vigente
+ccn-stic-2024-registro-riesgos	2	true		[informativo] catálogo base de 14 riesgos de nivel alto (R1-R14) + 3 riesgos de sistema (SR1-SR3); cada componente recibe una relevancia (Baja/Media/Alta/Muy alta) por riesgo
+ccn-stic-2024-registro-riesgos	3.2	true		las claves privadas no abandonan el perímetro seguro del WSCD; entorno aislado y resistente a manipulación (por remisión a CCN-STIC-2023)
+ccn-stic-2024-registro-riesgos	5.3	true		en la presentación de atributos ante una parte usuaria, la vigilancia (R14: identificadores persistentes, sobre-divulgación, correlación) es el riesgo más característico
+ccn-stic-2024-registro-riesgos	7	true		[informativo] anexo de amenazas a las carteras (TR1-TR133), selección no exhaustiva; el proveedor responde solo de los componentes dentro de su ámbito de certificación
+ccn-stic-2025-eval-funcional	1.1	true		la evaluación funcional la realiza un OEC acreditado ISO/IEC 17065 (17025 para ensayos); acreditación según el Anexo 9 de CCN-STIC-2020
+ccn-stic-2025-eval-funcional	2.2.3	true		el informe global funcional es la base documental de la dimensión funcional del certificado único (junto con la de ciberseguridad)
+ccn-stic-2025-eval-funcional	2.3	true		no hay niveles de garantía: un incumplimiento Crítico impide 'Conforme'; los Mayores obligan a subsanar; los Menores solo son compatibles con Conforme si están resueltos o con plan validado
+ccn-stic-2025-eval-funcional	2.3.1	true		el solicitante diseña y ejecuta las pruebas y aporta casos y resultados; no es una declaración de conformidad: el OEC verifica adecuación, autenticidad y suficiencia y puede reproducirlas
+ccn-stic-2025-eval-funcional	2.4	true		no es una evaluación del RGPD ni certificación de QTSP/QSCD; solo se evalúan los requisitos funcionales (consentimiento, divulgación selectiva, control del usuario, funciones de firma)
+ccn-stic-2025-eval-funcional	3.2.3.1	true		los objetivos de requisitos incondicionales siempre aplican y no admiten declaración de no aplicabilidad; la no aplicabilidad de opcionales debe justificarse y trazarse
+ccn-stic-2025-eval-funcional	3.2.3.2	true		la clasificación Crítico/Mayor/Menor es una propiedad fija del objetivo, no depende del resultado de la evaluación concreta
+ccn-stic-2025-eval-funcional	3.2.4	true		[condicional] FCAF (Functional Conformance Assessment Framework) es referencia opcional; se admiten métodos alternativos justificados, identificando método y versión
 etsi-119-472-3-emision	gen-req-4.1-03	true		la wallet soporta ambos grants (authz y pre-auth)
 etsi-119-472-3-emision	gen-req-4.1-04	true		el provider soporta al menos un grant
 etsi-119-472-3-emision	gen-req-4.1-05	false	reg-2026-1731	descartaba pre-auth para emision presencial / LoA alto

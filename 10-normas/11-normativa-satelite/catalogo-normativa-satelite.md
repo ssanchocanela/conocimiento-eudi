@@ -34,6 +34,12 @@ relations:
   - { tipo: referencia, destino: ccn-stic-esquema-nacional }
   - { tipo: referencia, destino: guia-privacidad-seguridad-internet }
   - { tipo: referencia, destino: diseno-hoja-ruta-tratamiento }
+  - { tipo: referencia, destino: ccn-stic-2020-certificacion-eudiw }
+  - { tipo: referencia, destino: ccn-stic-2021-alcance-certificacion }
+  - { tipo: referencia, destino: ccn-stic-2022-eval-ciberseguridad }
+  - { tipo: referencia, destino: ccn-stic-2023-objeto-ciberseguridad }
+  - { tipo: referencia, destino: ccn-stic-2024-registro-riesgos }
+  - { tipo: referencia, destino: ccn-stic-2025-eval-funcional }
 ---
 
 # Catálogo de normativa satélite del ecosistema EUDI
@@ -70,6 +76,19 @@ El corpus técnico (ETSI/ISO/IETF/OpenID + actos UE) dice **cómo** construir wa
 | Seguridad | CCN-STIC (guías ENS) | [[ccn-stic-esquema-nacional]] | Implantación/auditoría del ENS |
 | Divulgación | AEPD/INCIBE — privacidad | [[guia-privacidad-seguridad-internet]] | Buenas prácticas usuario |
 | Protección datos | Guía — hoja de ruta | [[diseno-hoja-ruta-tratamiento]] | Plantilla de cumplimiento |
+
+### Certificación nacional de la EUDI Wallet (serie CCN-STIC 2020-2025)
+
+Esquema español para **certificar la cartera**, que desarrolla eIDAS 2 + Reglamento de Ejecución (UE) 2024/2981. Cabecera en [[ccn-stic-2020-certificacion-eudiw]].
+
+| Pieza | Papel | Ficha |
+|---|---|---|
+| CCN-STIC-2020 | Marco: proceso, actores (ANCC/OEC), certificado único, validez | [[ccn-stic-2020-certificacion-eudiw]] |
+| CCN-STIC-2021 | Alcance: subesquemas (Cartera/eID) y entidades certificables | [[ccn-stic-2021-alcance-certificacion]] |
+| CCN-STIC-2022 | Evaluación de **ciberseguridad**: metodologías y niveles de garantía | [[ccn-stic-2022-eval-ciberseguridad]] |
+| CCN-STIC-2023 | **Objeto/TOE**: WSCA, WSCD, Wallet Instance, plataforma | [[ccn-stic-2023-objeto-ciberseguridad]] |
+| CCN-STIC-2024 | Registro de **riesgos** y amenazas (R1-R14, TT, TR) | [[ccn-stic-2024-registro-riesgos]] |
+| CCN-STIC-2025 | Evaluación **funcional** (v01): objetivos y casos de prueba | [[ccn-stic-2025-eval-funcional]] |
 
 ## Cómo se relaciona con el núcleo
 - **Identidad/PID:** [[rd-255-2025-dni]] + [[lo-4-2015-seguridad-ciudadana-dni]] ↔ [[arf-rulebook-pid]], [[caso-pid-identificacion]], [[eidas2-reglamento]].
